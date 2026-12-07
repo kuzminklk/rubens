@@ -32,10 +32,24 @@ export default function MobileMenu({open, onClose, id}: MobileMenuProps) {
 		const previouslyFocused = document.activeElement as HTMLElement | null;
 		const getFocusable = () =>
 			Array.from(
-				panel?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? [],
+				panel?.querySelectorAll<HTMLElement>(
+					'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+				) ?? [],
 			);
 
-		getFocusable()[0]?.focus();
+		// The panel's `visibility` flips when the open state renders; focus only
+		// after that frame so the browser does not silently reject the call on a
+		// still-hidden element. Retry once in case styles are recomputed late.
+		let frame = 0;
+		let retry = 0;
+		frame = window.requestAnimationFrame(() => {
+			const first = getFocusable()[0];
+			if (!first) return;
+			first.focus();
+			if (document.activeElement !== first) {
+				retry = window.setTimeout(() => getFocusable()[0]?.focus(), 50);
+			}
+		});
 
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key === 'Escape') {
@@ -70,6 +84,8 @@ export default function MobileMenu({open, onClose, id}: MobileMenuProps) {
 		desktop.addEventListener('change', onBreakpoint);
 
 		return () => {
+			window.cancelAnimationFrame(frame);
+			window.clearTimeout(retry);
 			document.removeEventListener('keydown', onKeyDown);
 			desktop.removeEventListener('change', onBreakpoint);
 			document.body.style.overflow = previousOverflow;

@@ -16,13 +16,17 @@
 	transition:
 		opacity var(--dur) var(--ease-out),
 		transform var(--dur) var(--ease-out),
-		visibility var(--dur) var(--ease-out);
+		visibility 0s linear var(--dur);
 }
 
 .panel[data-open='true'] {
 	opacity: 1;
 	visibility: visible;
 	transform: none;
+	transition:
+		opacity var(--dur) var(--ease-out),
+		transform var(--dur) var(--ease-out),
+		visibility 0s linear 0s;
 }
 
 .inner {
