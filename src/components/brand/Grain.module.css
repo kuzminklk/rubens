@@ -1,0 +1,17 @@
+.grain {
+	position: fixed;
+	inset: 0;
+	z-index: var(--z-grain);
+	pointer-events: none;
+	background-image: url('/brand/grain.png');
+	background-repeat: repeat;
+	background-size: var(--grain-size) var(--grain-size);
+	opacity: var(--grain-opacity);
+	mix-blend-mode: multiply;
+}
+
+@media print {
+	.grain {
+		display: none;
+	}
+}

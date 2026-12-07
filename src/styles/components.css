@@ -1,0 +1,351 @@
+/* Shared component primitives — Rubens «art of travel».
+   Section-specific styles live in CSS Modules next to their component. */
+
+/* Labels & editorial helpers --------------------------------------------- */
+
+.eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-family: var(--font-brand);
+	font-size: var(--text-micro);
+	font-weight: 500;
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.eyebrow::before {
+	display: inline-block;
+	width: 1.75rem;
+	height: 1px;
+	background: currentColor;
+	content: '';
+}
+
+.eyebrow--plain::before {
+	display: none;
+}
+
+.display {
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: var(--text-display);
+	line-height: var(--leading-display);
+	letter-spacing: -0.015em;
+	text-transform: uppercase;
+}
+
+.hero-title {
+	font-family: var(--font-display);
+	font-size: var(--text-hero);
+	font-weight: 400;
+	line-height: var(--leading-display);
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+}
+
+.script {
+	font-family: var(--font-script);
+	font-size: clamp(1.5rem, 3vw, 2.25rem);
+	font-weight: 500;
+	line-height: 1.1;
+	color: var(--accent);
+}
+
+.rule {
+	display: block;
+	width: 100%;
+	height: 1px;
+	background: var(--line);
+	border: 0;
+}
+
+.mono-label {
+	font-family: var(--font-brand);
+	font-size: 0.6875rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--fg-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Buttons ----------------------------------------------------------------- */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-3);
+	min-height: 3.25rem;
+	padding: 0.9rem 1.6rem;
+	border: 1px solid transparent;
+	border-radius: var(--radius-pill);
+	font-family: var(--font-brand);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-decoration: none;
+	white-space: nowrap;
+	transition:
+		background-color var(--dur) var(--ease),
+		border-color var(--dur) var(--ease),
+		color var(--dur) var(--ease),
+		transform var(--dur) var(--ease);
+}
+
+.btn svg {
+	flex: none;
+	transition: transform var(--dur) var(--ease);
+}
+
+.btn:hover svg {
+	transform: translate(3px, -3px);
+}
+
+.btn--primary {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-contrast);
+}
+
+.btn--primary:hover {
+	background: var(--accent-hover);
+	border-color: var(--accent-hover);
+	color: var(--accent-contrast);
+	transform: translateY(-1px);
+}
+
+.btn--outline {
+	border-color: var(--line-strong);
+	color: var(--fg);
+}
+
+.btn--outline:hover {
+	background: var(--fg);
+	border-color: var(--fg);
+	color: var(--bg);
+}
+
+.btn--ink {
+	background: var(--fg);
+	border-color: var(--fg);
+	color: var(--bg);
+}
+
+.btn--ink:hover {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-contrast);
+}
+
+.btn--small {
+	min-height: 2.5rem;
+	padding: 0.55rem 1rem;
+	font-size: 0.6875rem;
+}
+
+.btn--ghost {
+	padding-inline: 0;
+	border: 0;
+	border-bottom: 1px solid var(--line-strong);
+	border-radius: 0;
+	color: var(--fg);
+}
+
+.btn--ghost:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+/* Tags & stamps ----------------------------------------------------------- */
+
+.tag {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: 0.32rem 0.7rem;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius-pill);
+	font-family: var(--font-brand);
+	font-size: 0.625rem;
+	line-height: 1.2;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.tag--accent {
+	border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+	color: var(--accent);
+}
+
+.tag--solid {
+	background: var(--fg);
+	border-color: var(--fg);
+	color: var(--bg);
+}
+
+.stamp {
+	display: inline-grid;
+	place-items: center;
+	width: 5.5rem;
+	height: 5.5rem;
+	border: 1px solid var(--accent);
+	border-radius: 50%;
+	font-family: var(--font-brand);
+	font-size: 0.5625rem;
+	line-height: 1.3;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	text-align: center;
+	color: var(--accent);
+	transform: rotate(-8deg);
+}
+
+/* Panels & frames --------------------------------------------------------- */
+
+.panel {
+	background: var(--bg-alt);
+	border: 1px solid var(--line);
+	padding: var(--space-6);
+}
+
+.frame {
+	position: relative;
+	border: 1px solid var(--line-strong);
+	padding: var(--space-3);
+	background: var(--bg);
+}
+
+.frame::after {
+	position: absolute;
+	inset: var(--space-2);
+	border: 1px solid var(--line);
+	pointer-events: none;
+	content: '';
+}
+
+/* Forms ------------------------------------------------------------------- */
+
+.field {
+	display: grid;
+	gap: var(--space-2);
+}
+
+.field label,
+.field-label {
+	font-family: var(--font-brand);
+	font-size: var(--text-micro);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.field input,
+.field textarea,
+.field select {
+	width: 100%;
+	padding: 0.8rem 0.9rem;
+	background: transparent;
+	border: 1px solid var(--line-strong);
+	border-radius: 0;
+	color: var(--fg);
+	transition:
+		border-color var(--dur) var(--ease),
+		background-color var(--dur) var(--ease);
+}
+
+.field input:hover,
+.field textarea:hover,
+.field select:hover {
+	border-color: var(--fg-muted);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.field select:focus-visible {
+	border-color: var(--accent);
+	background: color-mix(in srgb, var(--bg) 70%, var(--bg-alt));
+	outline: none;
+	box-shadow: none;
+}
+
+.field textarea {
+	min-height: 7rem;
+	resize: vertical;
+}
+
+/* Inline links ------------------------------------------------------------ */
+
+.link-arrow {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-family: var(--font-brand);
+	font-size: 0.75rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--fg);
+}
+
+.link-arrow svg {
+	transition: transform var(--dur) var(--ease);
+}
+
+.link-arrow:hover {
+	color: var(--accent);
+}
+
+.link-arrow:hover svg {
+	transform: translateX(3px);
+}
+
+/* Marquee ----------------------------------------------------------------- */
+
+.marquee {
+	display: flex;
+	overflow: hidden;
+	border-block: 1px solid var(--line);
+	padding-block: var(--space-3);
+	user-select: none;
+}
+
+.marquee__track {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--space-6);
+	padding-right: var(--space-6);
+	animation: marquee-scroll 42s linear infinite;
+}
+
+.marquee__track > span {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-6);
+	font-family: var(--font-brand);
+	font-size: var(--text-micro);
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--fg-muted);
+}
+
+@keyframes marquee-scroll {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-100%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.marquee__track {
+		animation: none;
+	}
+}
