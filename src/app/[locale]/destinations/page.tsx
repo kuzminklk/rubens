@@ -1,0 +1,118 @@
+import type {Metadata} from 'next';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
+import type {Locale} from '@/i18n/routing';
+import {Link} from '@/i18n/navigation';
+import {DESTINATIONS} from '@/content/pages';
+import {pageMetadata} from '@/lib/seo';
+import {ArrowIcon, ArtPlate, CtaBand, PageHero, Reveal} from '@/components/ui';
+import styles from './destinations.module.css';
+
+type DestinationsPageProps = {params: Promise<{locale: string}>};
+
+type FormatItem = {id: string; title: string; text: string; tag: string};
+type DestinationCopy = {title: string; tagline: string; season: string};
+
+export async function generateMetadata({params}: DestinationsPageProps): Promise<Metadata> {
+	const {locale: requested} = await params;
+	const locale = requested as Locale;
+	const pages = await getTranslations({locale, namespace: 'pages'});
+
+	return pageMetadata({
+		locale,
+		path: '/destinations',
+		title: pages('destinations.title'),
+		description: pages('destinations.intro'),
+	});
+}
+
+export default async function DestinationsPage({params}: DestinationsPageProps) {
+	const {locale: requested} = await params;
+	const locale = requested as Locale;
+	setRequestLocale(locale);
+
+	const [t, destinations, destinationPages, formats, nav] = await Promise.all([
+		getTranslations('destinationsPage'),
+		getTranslations('destinations'),
+		getTranslations('destinationPages'),
+		getTranslations('formats'),
+		getTranslations('nav'),
+	]);
+
+	const formatItems = formats.raw('items') as FormatItem[];
+	const formatById = new Map(formatItems.map((item) => [item.id, item.title]));
+
+	return (
+		<>
+			<PageHero
+				breadcrumbs={[{label: nav('destinations')}]}
+				eyebrow={t('heroEyebrow')}
+				title={t('heroTitle')}
+				accent={t('heroTitleAccent')}
+				lead={t('heroLead')}
+				aside={t('heroAside')}
+			/>
+
+			<section className={`section ${styles.gridSection}`} aria-label={t('title')}>
+				<div className="container">
+					<ul className={styles.grid} role="list">
+						{DESTINATIONS.map((destination, index) => {
+							const copy = destinationPages.raw(
+								destination.slug,
+							) as DestinationCopy;
+							const formatTitle = formatById.get(destination.format);
+
+							return (
+								<li key={destination.slug} className={styles.cell}>
+									<Reveal delay={(index % 3) * 70} className={styles.revealCard}>
+										<Link
+											href={`/destinations/${destination.slug}`}
+											className={styles.card}
+										>
+											<div className={styles.artFrame}>
+												<ArtPlate
+													name={destination.art}
+													className={styles.art}
+												/>
+												<span className={styles.cardIndex}>
+													{String(index + 1).padStart(2, '0')}
+												</span>
+											</div>
+											<div className={styles.cardBody}>
+												<h2 className={styles.cardTitle}>
+													{copy.title}
+												</h2>
+												<p className={styles.cardTagline}>
+													{copy.tagline}
+												</p>
+												<dl className={styles.facts}>
+													<div className={styles.fact}>
+														<dt>{destinations('seasonLabel')}</dt>
+														<dd>{copy.season}</dd>
+													</div>
+													{formatTitle ? (
+														<div className={styles.fact}>
+															<dt>{destinations('formatLabel')}</dt>
+															<dd>{formatTitle}</dd>
+														</div>
+													) : null}
+												</dl>
+												<span className={styles.cardCta}>
+													{destinations('requestCta')}
+													<ArrowIcon size={12} />
+												</span>
+											</div>
+										</Link>
+									</Reveal>
+								</li>
+							);
+						})}
+					</ul>
+
+					<p className={styles.note}>{destinations('note')}</p>
+				</div>
+			</section>
+
+			<CtaBand />
+		</>
+	);
+}

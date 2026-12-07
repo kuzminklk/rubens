@@ -1,0 +1,316 @@
+.story {
+	background: var(--bg);
+}
+
+.storyLayout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+	gap: clamp(2rem, 5vw, 5rem);
+	align-items: start;
+}
+
+.sectionTitle {
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: var(--text-h2);
+	line-height: var(--leading-heading);
+	text-transform: uppercase;
+	color: var(--fg);
+}
+
+.storyCopy {
+	display: grid;
+	gap: var(--space-5);
+}
+
+.prose {
+	display: grid;
+	gap: var(--space-4);
+	max-width: 60ch;
+}
+
+.prose p {
+	font-size: var(--text-body);
+	line-height: var(--leading-body);
+	color: var(--fg-soft);
+}
+
+.storyAside {
+	display: grid;
+	gap: var(--space-3);
+	min-width: 0;
+}
+
+.artFrame {
+	padding: var(--space-2);
+	border: 1px solid var(--line-strong);
+	background: var(--bg-alt);
+}
+
+.signature {
+	font-family: var(--font-script);
+	font-size: clamp(1.5rem, 2.2vw, 2rem);
+	line-height: var(--leading-script);
+	color: var(--accent);
+}
+
+.values {
+	background: var(--bg-alt);
+	border-block: 1px solid var(--line);
+}
+
+.head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.valuesGrid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.valueCard {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	height: 100%;
+	padding-top: var(--space-4);
+	border-top: 1px solid var(--line-strong);
+}
+
+.valueNum {
+	font-family: var(--font-brand);
+	font-size: var(--text-h4);
+	line-height: 1;
+	color: var(--accent);
+	font-variant-numeric: tabular-nums;
+}
+
+.valueTitle {
+	margin-top: var(--space-2);
+	font-family: var(--font-body);
+	font-size: var(--text-h4);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--fg);
+}
+
+.valueText {
+	font-size: var(--text-small);
+	line-height: 1.6;
+	color: var(--fg-soft);
+}
+
+.teamLayout {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: clamp(2rem, 5vw, 5rem);
+	align-items: start;
+}
+
+.teamHead {
+	display: grid;
+	gap: var(--space-4);
+}
+
+.teamIntro {
+	max-width: 40ch;
+	font-size: var(--text-body);
+	line-height: var(--leading-body);
+	color: var(--fg-soft);
+}
+
+.teamGrid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(1.5rem, 3vw, 2.5rem);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.teamCard {
+	display: grid;
+	gap: var(--space-4);
+	padding: var(--space-5);
+	border: 1px solid var(--line);
+	background: var(--bg-alt);
+}
+
+.avatar {
+	display: grid;
+	place-items: center;
+	width: 4.5rem;
+	height: 4.5rem;
+	border: 1px solid var(--line-strong);
+	border-radius: 50%;
+	font-family: var(--font-brand);
+	font-size: var(--text-h4);
+	letter-spacing: 0.08em;
+	color: var(--accent);
+}
+
+.teamBody {
+	display: grid;
+	gap: var(--space-1);
+}
+
+.teamName {
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: var(--text-h3);
+	line-height: var(--leading-heading);
+	text-transform: uppercase;
+	color: var(--fg);
+}
+
+.teamRole {
+	font-family: var(--font-brand);
+	font-size: var(--text-nano);
+	letter-spacing: var(--tracking-micro);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.teamNote {
+	margin-top: var(--space-2);
+	font-size: var(--text-small);
+	line-height: 1.6;
+	color: var(--fg-soft);
+}
+
+.how {
+	border-top: 1px solid var(--line);
+}
+
+.howLayout {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: clamp(2rem, 5vw, 5rem);
+	align-items: start;
+}
+
+.howLayout .prose {
+	gap: var(--space-4);
+}
+
+.howLayout .prose .btn {
+	justify-self: start;
+	margin-top: var(--space-2);
+}
+
+.legal {
+	border-top: 1px solid var(--line);
+	background: var(--bg-alt);
+}
+
+.legalLayout {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: clamp(2rem, 5vw, 5rem);
+	align-items: start;
+}
+
+.legalCopy {
+	display: grid;
+	gap: var(--space-3);
+	justify-items: start;
+}
+
+.legalNote {
+	max-width: 38ch;
+	font-size: var(--text-small);
+	line-height: 1.6;
+	color: var(--fg-muted);
+}
+
+.legalLink {
+	color: var(--fg-soft);
+}
+
+.legalList {
+	display: grid;
+	gap: var(--space-4);
+}
+
+.legalName {
+	font-family: var(--font-brand);
+	font-size: var(--text-micro);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg);
+}
+
+.legalRows {
+	display: grid;
+	gap: 0;
+	margin: 0;
+}
+
+.legalRow {
+	display: grid;
+	grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+	gap: var(--space-3) var(--space-5);
+	padding-block: var(--space-3);
+	border-top: 1px solid var(--line);
+}
+
+.legalRow dt {
+	font-family: var(--font-brand);
+	font-size: var(--text-nano);
+	letter-spacing: var(--tracking-micro);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.legalRow dd {
+	margin: 0;
+	font-size: var(--text-small);
+	line-height: 1.5;
+	color: var(--fg-soft);
+}
+
+.legalRow dd a {
+	color: var(--fg);
+}
+
+@media (max-width: 1024px) {
+	.valuesGrid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.storyLayout,
+	.teamLayout,
+	.howLayout,
+	.legalLayout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.storyAside {
+		grid-template-columns: minmax(0, 0.6fr) minmax(0, 0.4fr);
+		align-items: center;
+	}
+}
+
+@media (max-width: 640px) {
+	.valuesGrid,
+	.teamGrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.storyAside {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.legalRow {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-1);
+	}
+}

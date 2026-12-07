@@ -1,0 +1,31 @@
+.listSection {
+	border-top: 1px solid var(--line);
+}
+
+.srTitle {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.more {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-5);
+	margin-top: clamp(2.5rem, 5vw, 4rem);
+	padding-top: var(--space-5);
+	border-top: 1px solid var(--line-strong);
+}
+
+.moreText {
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	line-height: var(--leading-heading);
+	text-transform: uppercase;
+	color: var(--fg);
+}
