@@ -107,7 +107,7 @@
 .addressNote {
 	font-size: var(--text-small);
 	line-height: 1.7;
-	color: var(--fg-muted);
+	color: var(--fg-soft);
 }
 
 .hoursBlock {
@@ -124,7 +124,7 @@
 	font-weight: 500;
 	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
-	color: var(--fg-muted);
+	color: var(--fg-soft);
 }
 
 .hoursValue {
@@ -139,7 +139,7 @@
 	margin-top: var(--space-2);
 	font-size: var(--text-small);
 	line-height: 1.7;
-	color: var(--fg-muted);
+	color: var(--fg-soft);
 }
 
 .map {
