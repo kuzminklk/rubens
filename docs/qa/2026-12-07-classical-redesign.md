@@ -225,3 +225,13 @@ fixed by the Lead before the release commit rather than accepted: `contact.modul
 (`#3b352c`) on the warm ivory panel, measured at **9.34:1**. No visual language change, no copy or
 layout change; the rest of the palette and the verified release evidence remain valid. This
 resolves C1 — the release has no accepted contrast exceptions.
+
+### C1 follow-up — muted ink token darkened
+
+The same AA edge existed for `--fg-muted` on the warm mobile-menu plate and any other warm
+surface. Rather than patch individual rules, `--raw-ink-muted` was darkened from `#6e6456` to
+`#665c4e`, lifting muted text to **5.04:1** on warm ivory (`--bg-alt`) and keeping the tertiary
+hierarchy distinct from `--fg-soft`. The earlier per-component `--fg-soft` fixes on the contact
+page and MapCard stay (they read as captions, not tertiary labels). Re-verified after deployment
+with computed-style contrast measurements: every rendered caption on the contact page and mobile
+menu now measures ≥5.04:1 on warm ivory; no accepted contrast exceptions remain.
