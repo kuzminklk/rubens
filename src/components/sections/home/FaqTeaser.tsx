@@ -1,8 +1,7 @@
 import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {sectionIds} from '@/lib/site';
-import {Accordion, ArrowIcon} from '@/components/ui';
-import {Postmark, Sparkle} from './BrandArt';
+import {Accordion, ArrowIcon, SectionHeading} from '@/components/ui';
 import styles from './FaqTeaser.module.css';
 
 type FaqItem = {
@@ -11,34 +10,28 @@ type FaqItem = {
 };
 
 /**
- * Three most frequent questions as an accessible accordion, with a link to
- * the full FAQ page.
+ * Three most frequent questions: the catalogue masthead, then the shared
+ * accordion on a quieter secondary wall. No decoration beyond the hairlines.
  */
 export default async function FaqTeaser() {
 	const t = await getTranslations('faqTeaser');
 	const items = t.raw('items') as FaqItem[];
 
 	return (
-		<section id={sectionIds.faq} className={`section ${styles.faq}`}>
-			<div className={`container ${styles.layout}`}>
-				<div className={styles.head}>
-					<p className={styles.meta}>
-						<span className={styles.index}>{t('index')}</span>
-						<span className={styles.rule} aria-hidden="true" />
-						<span className={styles.label}>{t('label')}</span>
-					</p>
-					<h2 className={styles.title}>
-						{t('title')}
-						<span className={styles.accent}> {t('titleAccent')}</span>
-					</h2>
-					<p className={styles.intro}>{t('intro')}</p>
+		<section id={sectionIds.faq} className={styles.faq}>
+			<div className="container">
+				<SectionHeading
+					index={t('index')}
+					label={t('label')}
+					title={t('title')}
+					accent={t('titleAccent')}
+					intro={t('intro')}
+				>
 					<Link href="/faq" className={`link-arrow ${styles.more}`}>
 						{t('more')}
-						<ArrowIcon />
+						<ArrowIcon size={14} />
 					</Link>
-					<Postmark className={styles.postmark} />
-					<Sparkle className={styles.sparkle} />
-				</div>
+				</SectionHeading>
 
 				<Accordion
 					items={items}

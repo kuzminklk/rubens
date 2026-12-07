@@ -1,18 +1,19 @@
 import {getTranslations} from 'next-intl/server';
 import {sectionIds} from '@/lib/site';
 import {SectionHeading} from '@/components/ui';
-import {ArrowDoodle, CircleFrame, Deer} from './BrandArt';
+import {Plate} from '@/components/brand';
+import {ART} from '@/content/art';
 import styles from './Manifesto.module.css';
 
 /**
- * Manifesto: the agency's editorial statement — a small Volkovysk office
- * with a wide world on its doorstep.
+ * Manifesto as a museum wall: wall text and signature on the left, a framed
+ * Rubens self-portrait plate with its catalogue label on the right.
  */
 export default async function Manifesto() {
 	const t = await getTranslations('manifesto');
 
 	return (
-		<section id={sectionIds.manifesto} className={`section ${styles.manifesto}`}>
+		<section id={sectionIds.manifesto} className={styles.manifesto}>
 			<div className="container">
 				<SectionHeading
 					index={t('index')}
@@ -22,23 +23,26 @@ export default async function Manifesto() {
 				/>
 
 				<div className={styles.layout}>
-					<div className={styles.body}>
+					<div className={styles.copy}>
 						<p className={styles.body1}>{t('body1')}</p>
 						<p className={styles.body2}>{t('body2')}</p>
 
+						<blockquote className={styles.aside}>{t('aside')}</blockquote>
+
 						<footer className={styles.signature}>
-							<span className={`script ${styles.signatureName}`}>{t('signature')}</span>
-							<span className="mono-label">{t('signatureRole')}</span>
+							<span className={styles.signatureName}>{t('signature')}</span>
+							<span className="label">{t('signatureRole')}</span>
 						</footer>
 					</div>
 
-					<aside className={styles.aside}>
-						<CircleFrame size="lg" ticked className={styles.plate}>
-							<Deer className={styles.deer} />
-						</CircleFrame>
-						<p className={`script ${styles.asideText}`}>{t('aside')}</p>
-						<ArrowDoodle className={styles.doodle} />
-					</aside>
+					<Plate
+						art={ART['self-portrait']}
+						ratio="3 / 4"
+						credit
+						alt=""
+						sizes="(max-width: 54rem) 100vw, 34vw"
+						className={styles.plate}
+					/>
 				</div>
 			</div>
 		</section>

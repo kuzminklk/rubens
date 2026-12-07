@@ -1,154 +1,118 @@
-# Rubens — ornament and motifs
+# Rubens — ornament and motifs (v2, The Classical Gallery)
 
-Status: v1 · 2026-12-07 · owner: designer · approver: Lead.
-The recurring decorative language that makes a page feel like a printed travel journal in a
-museum shop. Every motif below has an implementation path; nothing in this document is a
-placeholder. Related: [visual-language.md](visual-language.md),
-[illustration.md](illustration.md), [brief.md](brief.md).
+Status: v2 · 2026-12-07 · owner: designer · approver: Lead.
+The classical vocabulary that makes a page feel like a museum catalogue: hairlines, plates,
+circular buttons, Roman numerals, fleurons, black rooms. All v1 playful motifs are retired.
+Related: [visual-language.md](visual-language.md), [gallery-plates.md](gallery-plates.md),
+[typography.md](typography.md).
 
 ## 1. Motif inventory
 
-| #   | Motif                       | Implementation                                                            | Tokens / classes                                          |
-| --- | --------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------- |
-| 1   | Hairline rules              | `.rule`, `.rule--strong`, `.rule--accent`; 1 px borders everywhere        | `--line`, `--line-strong`, `--line-inverse`               |
-| 2   | Gallery plate / frame       | `.frame` (inner offset hairline), `.panel`, `<ArtPlate>`                  | `--bg`, `--line`, `--line-strong`                         |
-| 3   | Circular hairline frame     | `<CircleFrame size="sm\|md\|lg" ticked?>` (HTML/CSS, two rings + ticks)   | `--circle-size`, `--line`, `--line-strong`                |
-| 4   | Circular stamp              | `.stamp` + `--solid` `--ochre` `--sm` `--lg`, `<PassportStamp>`           | `--accent`, `--accent-2-text`, rotate −8°                 |
-| 5   | Postmark / cancellation     | `<Postmark>`                                                              | `--illustration-crimson`                                  |
-| 6   | Ticket stub                 | `<Ticket code="001">`                                                     | `--illustration-*`                                        |
-| 7   | Dashed route lines          | `<RouteLine animated>`, `<PlaneLoop animated>`; SVG `stroke-dasharray`    | dash patterns `6 8`, `0.1 9`, `2 6`                       |
-| 8   | Paper grain                 | `<Grain>` fixed overlay (`public/brand/grain.png`)                        | `--grain-opacity` .05, `--grain-size` 160 px, `--z-grain` |
-| 9   | Paper vignette              | `background-image: var(--paper-vignette)` on cover/hero sections          | `--paper-vignette`                                        |
-| 10  | Numbered sections           | eyebrow with a real number string `01 — …` in `messages`; no CSS counters | `.eyebrow`, `--fg-muted`                                  |
-| 11  | Marquee ticker              | `.marquee` + `.marquee__track` (42 s), duplicate track `aria-hidden`      | `--dur-*`, `--line`                                       |
-| 12  | Hand-drawn annotation arrow | `<ArrowDoodle>` next to `.annotation`                                     | `--illustration-ink`, `--illustration-crimson`            |
-| 13  | Star sprinkle               | `<Sparkle tone="crimson\|ochre\|ink">`                                    | `--illustration-*`                                        |
+| #   | Motif                     | Implementation                                            | Tokens / classes                              |
+| --- | ------------------------- | --------------------------------------------------------- | --------------------------------------------- |
+| 1   | Hairline rules            | `.rule` (+ `--strong`, `--gilt`, `--short`), 1 px borders | `--line`, `--line-strong`, `--line-inverse`   |
+| 2   | Double hairline frame     | `.frame` (outer 1 px + inset 1 px)                        | `--line`, `--line-strong`                     |
+| 3   | Painting plate            | `<Plate>` + `.plate*` classes                             | `--plate-*` tokens                            |
+| 4   | Circular outline button   | `.btn--circle` (+ `--circle-sm/--circle-lg`)              | `--line-strong`, `--accent` on hover          |
+| 5   | Catalogue label           | `.label` (+ `--rule`, `--accent`, `--gilt`)               | `--text-micro`, `--tracking-label`            |
+| 6   | Roman / catalogue numeral | `.numeral` (+ `--sm`, `--muted`) — Cormorant italic       | `--font-accent`                               |
+| 7   | Engraved fleuron          | `<Fleuron tone="ink\|inverse\|gilt\|muted">`              | `--gilt`, `--line`                            |
+| 8   | Black room                | `.on-ink` full-bleed section                              | `--bg-ink`, `--line-inverse`, `--gilt`        |
+| 9   | Paper grain               | `<Grain>` fixed overlay                                   | `--grain-opacity` .035, `--grain-size` 180 px |
+| 10  | Paper vignette            | `background-image: var(--paper-vignette)`                 | extremely subtle, hero/cover only             |
+| 11  | Numbered section head     | `.section-heading` + `__meta/__title/__intro`             | `--text-h2`, `--rule`                         |
 
-## 2. Hairlines and rules
+Removed from the product: stamps, postmarks, tickets, luggage tags, stickers, cartoon
+illustrations, handwritten annotations, dashed route lines, marquees, playful tilts. Do not
+resurrect them under another name.
 
-- All rules are **1 px**. Use `.rule` for section separators, `border-top: 1px solid
-var(--line)` for the split inside a header, and `--line-strong` only for interactive or
-  attention borders (form fields, active outlines).
-- Rules span the container edge-to-edge by default; short rules (1.75 rem) are part of
-  `.eyebrow::before` and must not be re-implemented.
-- On ink plates, `.on-ink` swaps `--line`/`--line-strong` to their inverse values — never set a
-  raw `rgb()` hairline in a module.
-- Do not use rules as decoration around every block; the editorial rhythm comes from **one**
-  rule between zones, not from boxed cards.
+## 2. Hairlines
 
-## 3. Frames and plates
+- Every rule is **1 px**. Use `.rule` between zones, `border-top: 1px solid var(--line)` for
+  header splits, `--line-strong` only for interactive/attention borders (plates, form underlines).
+- On black rooms `.on-ink` flips `--line`/`--line-strong` to ivory values; never hardcode an
+  `rgb()` hairline in a module.
+- One rule between zones, not frames around every block. Whitespace is the preferred separator.
 
-- `.frame` = gallery plate: a 1 px `--line-strong` border with an inset 1 px `--line` hairline
-  (`::after` inset `--space-2`). Use for postcard-like photography/illustration plates.
-- `.panel` = flat paper block (`--bg-alt`, 1 px `--line`, `--space-6` padding). Use for quiet
-  content blocks, not for every card.
-- `<ArtPlate>` = the destination-card convention: square-ish plate with a circular hairline
-  ring (`border-radius: 50%`, `1px --line`) behind a brand illustration. One illustration per
-  plate; plate background `--bg` on paper sections, `--bg-alt` on deep paper.
-- Corners: `--radius: 2px` maximum. Stamps and circular frames are the only circles.
+## 3. Frames
 
-## 4. Circular hairline frames (CANTO)
+- `.frame` = double hairline frame (1 px outer, 1 px inset at `--space-2`). Use sparingly — for a
+  hero plate or a quote panel. The painting plates have their own mat + single hairline; do not
+  combine a `.frame` with a `<Plate>`.
+- `.panel` = flat ivory-warm block with a 1 px border and `--space-6` padding. Not a card deck.
+- Corners: `--radius: 0`. Rectangles are square; only buttons/medallions are circular.
 
-`<CircleFrame>` renders two concentric circles (solid outer, dashed inner at 0.35 rem inset)
-with optional compass tick marks. Use it for:
+## 4. Circular outline buttons (CANTO)
 
-- round "смотреть" links on the destinations hub;
-- big section numbers (`01`) as gallery plaques;
-- a quote mark or a small label in a section corner.
+`.btn--circle` is the signature CTA: a 1 px hairline circle with tiny uppercase label centred,
+`clamp(4.5rem, 7vw, 6.5rem)` diameter. Variants `--circle-sm` (inline link) and `--circle-lg`
+(hero). One circular CTA per view alongside a `.link-arrow`; hover changes border/text to gallery
+red (ivory/gilt in black rooms via `.on-ink`). The language switcher in the header is the same
+circle idea, smaller. Do not fill the circle.
 
-Sizes: `sm` for inline links, `md` for card CTAs, `lg` for one hero-adjacent element per page.
-Never nest a circle frame inside a diamond or rotate the whole frame; content inside is centred
-and set in Unbounded micro caps (`--text-nano`, `--tracking-label`). The old hero asterisk-like
-ring after a title line is done with a CSS `::after` dot — do not add more of those.
+## 5. Labels and numerals
 
-## 5. Stamps and postmarks
+- `.label` is the small-caps catalogue voice: Golos 500, `--text-micro`, `--tracking-label`,
+  `--fg-muted`; `--rule` adds a short 1.75 rem hairline before the text. `--accent` red for
+  active/eyebrow uses; `--gilt` (gilt-deep) for rare metallic labels.
+- Numerals: section indexes use roman numerals in real copy (`I — Манифест`) with `.numeral`
+  where a large decorative number is wanted; plate numbers (`01`) sit in `.plate__number` or
+  `.tag` meta. Numbers are content strings from `messages/*.json`, not CSS counters.
+- One label per zone; labels never replace headings.
 
-- `.stamp` is circular text: 5.5 rem default, rotated −8°, 1 px accent border.
-  Variants: `--solid` (crimson fill, parchment text), `--ochre` (ochre border, ochre-deep
-  text), `--sm` 4 rem, `--lg` 7.5 rem.
-- `<PassportStamp>` is the illustrated rectangular stamp (double frame, dashed ring, jet,
-  `VOLKOVYSK`); rotate between −14° and −4° with the consumer class.
-- `<Postmark>` is the cancellation mark; it already carries a −5° rotation and should sit near
-  a stamp or a postcard corner.
-- Budget: **maximum two stamps/postmarks per viewport**, never next to a button or over text.
-- Do not fabricate dates, arrival/departure stamps or passport numbers — the text inside stamps
-  is a decorative brand label only (`VOLKOVYSK`, `РУБЕНС`, `ART OF TRAVEL`).
+## 6. Fleuron
 
-## 6. Ticket stubs
+`<Fleuron>` is the only ornament: two hairlines meeting a small engraved lozenge with a dot,
+`max-width: 16rem`. Use it to close a black-room section, under a cover headline, or above the
+footer colophon. Tones: `ink` on ivory, `inverse` on ink, `gilt` for a rare metallic accent,
+`muted` as the default quiet divider. Never more than one fleuron per view.
 
-`<Ticket>` is the "this is a journey, not a transaction" motif: a torn-stub silhouette with a
-perforation line, dotted route, micro stamp, barcode and the `code` prop (decorative, e.g.
-`001`). Use it in the hero facts row, on the "how it works" band, or as a quiet accent on the
-contact page. It is always decorative — never put real prices, dates or order numbers in it.
+## 7. Black rooms
 
-## 7. Dashed route lines
+`.on-ink` is the classical dramatic move: a full-bleed ink section with one large plate, ivory
+type, ivory hairlines and gilt accents. Rules:
 
-Three dash patterns are allowed, and they are part of the identity:
+- At most one black room per page (CTA band or feature); never two adjacent.
+- Gallery red never carries text on ink (2.2:1) — accents become `--gilt` (5.5:1) or ivory.
+- A `.btn--solid` inside `.on-ink` inverts automatically to ivory-on-ink; keep it as the single
+  primary action.
+- Plate frames and captions inside a black room use the `.plate--room` variant; captions stay
+  ivory, credits muted ivory.
 
-| Motif                     | Pattern                             | Component                      |
-| ------------------------- | ----------------------------------- | ------------------------------ |
-| Dotted travel trail       | `stroke-dasharray="0.1 9"`          | `RouteLine`                    |
-| Long dashed flight path   | `stroke-dasharray="6 8"`            | `PlaneLoop`                    |
-| Dashed stamp ring / frame | `stroke-dasharray="2 6"`, `1.6 2.4` | `PassportStamp`, `CircleFrame` |
+## 8. Grain and vignette
 
-Routes connect facts, not decoration: put `RouteLine` under a hero fact row or between two
-numbered zones, keep it horizontal, and never let it cross text. `PlaneLoop` is the only wide
-arc and belongs to the hero. Both are `animated` only in the hero/cover; elsewhere keep them
-static.
+`<Grain>` is a fixed, static, pointer-events-none overlay (160 px deterministic tile at
+`--grain-opacity` .035, multiply). It is mounted once by the layout, not per section, and adds a
+printed-paper feel without texture noise. `--paper-vignette` is an extremely subtle radial
+gradient used once on hero/cover sections only. No other gradients exist in the system.
 
-## 8. Paper grain and vignette
+## 9. Editorial rhythm
 
-- `<Grain>` is mounted **once** in the locale layout, after the page content. It is a fixed,
-  full-viewport, `pointer-events: none` overlay with `opacity: var(--grain-opacity)` (0.05) and
-  `mix-blend-mode: multiply`, above content (`--z-grain: 200`) but below overlays
-  (`--z-overlay: 300`). No animation, no JS, no filter.
-- The tile is deterministic (`public/brand/grain.png`, 160×160, generated by
-  `scripts/generate-brand-assets.py`) — never a live `feTurbulence` filter.
-- `--paper-vignette` is a single radial gradient used as a `background-image` on the hero and
-  other cover sections only. No other gradient exists in the system.
-- Print: `.grain` hides under `@media print`.
+- Sections alternate `--bg` and `--bg-alt`; black rooms punctuate every few sections.
+- Section headers follow one pattern: `.section-heading` with a label + catalogue number in the
+  meta row, Prata title, optional intro, 1 px rule underneath.
+- Generous margins, few elements, one plate as the focal point per section.
+- The header keeps a single hairline rule; the footer is a catalogue colophon (contacts, hours,
+  legal, language, credit) separated by hairlines.
 
-## 9. Numbered sections and editorial punctuation
+## 10. Motion
 
-- Section headers follow one pattern: `.eyebrow` micro-label with a real number and a short
-  rule, Prata display heading, optional one-sentence intro, then a 1 px rule before the body.
-  Example: `01 — Форматы` / `01 — Фарматы` / `01 — Formats`.
-- Numbers are translated copy (`*.index` strings in `messages`), not CSS counters, so they can
-  be renamed per locale and read correctly by screen readers.
-- Index labels use `--font-brand`, `--text-micro`, `--tracking-label`, `--fg-muted`; the
-  em dash is spaced (`01 — Форматы`).
+Only slow fades and hairline draws: `--dur-slow` 800 ms fades for plates/sections, `--dur` 280 ms
+for hover colour/rule changes, `--ease` / `--ease-out`. No marquee, no tilts, no parallax, no
+animated grain. Every animation must have a `prefers-reduced-motion: reduce` path.
 
-## 10. Ticker and editorial motion
-
-- `.marquee` is the only full-bleed moving element: a 42 s linear ticker of destination words,
-  separated by a rotated ochre dot. It pauses on hover/focus (`animation-play-state: paused`),
-  the duplicate track is `aria-hidden`, and reduced motion stops it (the duplicate is hidden).
-- No other loop may repeat for more than a few seconds, and none may sit next to body copy.
-
-## 11. Motifs that are deliberately not used
-
-- **Arched text (Crave).** The reference uses arched and curved typography. We did not ship it:
-  an SVG `textPath` needs an `id`, which violates the no-ids rule and breaks RTL/duplication
-  safety, and CSS `offset-path` on text is poorly supported. The circular `CircleFrame` and the
-  stamp/postmark set carry that "badge" energy instead. If a future section truly needs arched
-  text, implement it as a component with `useId()` and document it here first.
-- **Torn/cut paper edges.** Allowed by the brief as decorative masks; not shipped — grain and
-  plates already give the paper feel, and torn edges cheapen small screens.
-- **Drop shadows on cards.** Forbidden. The only shadows are `--shadow-stamp` (floating stamps)
-  and `--shadow-plate` (one gallery plate, optional).
-
-## 12. Do / don't
+## 11. Do / don't
 
 **Do**
 
-- Use one motif family per section: rules + plate, or stamps + route, not all at once.
-- Rotate stamps −14…−4°, keep text horizontal, and leave breathing room around them.
-- Keep decorative elements `aria-hidden` and out of the tab order.
-- Put small accents (sparkle, dot, ticket) near the edge of a block, never over the text.
+- Use white space, one hairline and one plate to carry a section.
+- Keep the circular CTA as the only "loud" round element; everything else is rectangular.
+- Use one fleuron maximum, one red accent family, one gilt accent.
+- Make black rooms a single dramatic statement per page.
 
 **Don't**
 
-- Don't use a stamp as a UI button, badge for a status, or the only label of anything.
-- Don't create new dash patterns, angles or border widths outside the table above.
-- Don't animate grain, add glow, use more than one vignette, or stack two ink plates.
-- Don't invent passport/date/price text for stamps and tickets.
+- Don't use stamps, tickets, stickers, postmarks, doodles, marquees, playful tilts or gradients.
+- Don't fill circular CTA or blocks with red/gilt.
+- Don't stack frames (`.frame` + plate frame) or decorate every panel.
+- Don't animate grain or add more than one vignette section.

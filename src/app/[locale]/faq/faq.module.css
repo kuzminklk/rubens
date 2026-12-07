@@ -1,5 +1,9 @@
 .listSection {
-	border-top: 1px solid var(--line);
+	border-top: 1px solid var(--line-strong);
+}
+
+.layout {
+	max-width: var(--container-narrow);
 }
 
 .srTitle {

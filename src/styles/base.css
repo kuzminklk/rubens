@@ -1,4 +1,5 @@
-/* Base layer — reset, typography and global behaviours. */
+/* Base layer — reset, museum typography and global behaviours.
+   The page is an ivory wall; every element either sits on it or in a black room. */
 
 *,
 *::before,
@@ -13,8 +14,8 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
-	scroll-behavior: smooth;
 	color-scheme: light;
+	scroll-behavior: smooth;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -34,6 +35,7 @@ body {
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	overflow-x: clip;
 }
 
 img,
@@ -46,6 +48,18 @@ canvas {
 
 svg {
 	height: auto;
+}
+
+figure {
+	margin: 0;
+}
+
+figcaption {
+	font-family: var(--font-accent);
+	font-size: var(--text-caption);
+	font-style: italic;
+	line-height: var(--leading-caption);
+	color: var(--fg-muted);
 }
 
 input,
@@ -64,9 +78,12 @@ button {
 
 a {
 	color: inherit;
-	text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-	text-underline-offset: 0.18em;
-	transition: color var(--dur) var(--ease);
+	text-decoration-color: color-mix(in srgb, currentColor 36%, transparent);
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1px;
+	transition:
+		color var(--dur) var(--ease),
+		border-color var(--dur) var(--ease);
 }
 
 a:hover {
@@ -79,6 +96,10 @@ ol[role='list'] {
 	list-style: none;
 }
 
+hr {
+	border: 0;
+}
+
 h1,
 h2,
 h3,
@@ -86,11 +107,25 @@ h4 {
 	font-family: var(--font-display);
 	font-weight: 400;
 	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-display);
 	text-wrap: balance;
+}
+
+h1 {
+	font-size: var(--text-display);
 }
 
 p {
 	text-wrap: pretty;
+}
+
+blockquote,
+q {
+	font-family: var(--font-accent);
+	font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+	font-style: italic;
+	line-height: 1.25;
+	text-wrap: balance;
 }
 
 ::selection {
@@ -103,25 +138,7 @@ p {
 	box-shadow: var(--focus-ring);
 }
 
-.skip-link {
-	position: fixed;
-	top: var(--space-3);
-	left: var(--space-3);
-	z-index: 100;
-	padding: var(--space-2) var(--space-4);
-	background: var(--fg);
-	color: var(--bg);
-	font-family: var(--font-brand);
-	font-size: var(--text-micro);
-	letter-spacing: var(--tracking-label);
-	text-transform: uppercase;
-	transform: translateY(-200%);
-	transition: transform var(--dur) var(--ease);
-}
-
-.skip-link:focus-visible {
-	transform: translateY(0);
-}
+/* Accessibility helpers --------------------------------------------------- */
 
 .sr-only {
 	position: absolute;
@@ -135,7 +152,29 @@ p {
 	border: 0;
 }
 
-/* Shared layout primitives ------------------------------------------------ */
+.skip-link {
+	position: fixed;
+	top: var(--space-3);
+	left: var(--space-3);
+	z-index: var(--z-overlay);
+	padding: var(--space-2) var(--space-4);
+	background: var(--fg);
+	color: var(--bg);
+	font-family: var(--font-body);
+	font-size: var(--text-nano);
+	font-weight: 500;
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	text-decoration: none;
+	transform: translateY(-200%);
+	transition: transform var(--dur) var(--ease);
+}
+
+.skip-link:focus-visible {
+	transform: translateY(0);
+}
+
+/* Layout primitives -------------------------------------------------------- */
 
 .container {
 	width: min(100% - 2 * var(--gutter), var(--container));
@@ -152,42 +191,58 @@ p {
 }
 
 .section--tight {
-	padding-block: clamp(2.5rem, 4vw, 4rem);
+	padding-block: clamp(2.5rem, 4.5vw, 4.5rem);
 }
 
-/* Ink plates: one class inverts the semantic surface for dark sections so
-   shared primitives (.btn--outline, .tag--solid, .rule, .stamp) keep working
-   without per-section overrides. Accent text switches to ochre: crimson on ink
-   is only 2.9:1 and must never carry text or the focus ring. */
+/* Full-bleed escape hatch for painting plates and black rooms. Pair with
+   `.container` on the inner content, never on the same element. */
+.bleed {
+	width: 100vw;
+	max-width: 100vw;
+	margin-inline: calc(50% - 50vw);
+}
+
+/* Black room: one class inverts the semantic surface for full-bleed dark
+   sections. Ivory text, ivory hairlines, gilt accents — gallery red never
+   carries text on ink (2.2:1). */
 .on-ink {
 	--bg: var(--bg-ink);
-	--bg-alt: color-mix(in srgb, var(--fg-inverse) 7%, var(--bg-ink));
-	--bg-deep: color-mix(in srgb, var(--fg-inverse) 13%, var(--bg-ink));
+	--bg-alt: color-mix(in srgb, var(--fg-inverse) 6%, var(--bg-ink));
+	--bg-deep: color-mix(in srgb, var(--fg-inverse) 11%, var(--bg-ink));
 	--fg: var(--fg-inverse);
-	--fg-soft: color-mix(in srgb, var(--fg-inverse) 82%, transparent);
-	--fg-muted: color-mix(in srgb, var(--fg-inverse) 62%, transparent);
+	--fg-soft: color-mix(in srgb, var(--fg-inverse) 84%, transparent);
+	--fg-muted: color-mix(in srgb, var(--fg-inverse) 64%, transparent);
 	--line: var(--line-inverse);
-	--line-strong: rgb(242 233 218 / 34%);
+	--line-strong: rgb(242 237 227 / 36%);
 	background: var(--bg-ink);
 	color: var(--fg-inverse);
 }
 
 .on-ink a:hover,
 .on-ink .link-arrow:hover {
-	color: var(--accent-2);
+	color: var(--gilt);
 }
 
 .on-ink .link-arrow {
 	color: var(--fg-inverse);
 }
 
-.on-ink .tag--accent {
-	border-color: color-mix(in srgb, var(--accent-2) 60%, transparent);
-	color: var(--accent-2);
+/* Gallery red on ink is 2.2:1 — accent text and marks turn to gilt in black rooms. */
+.on-ink .accent-italic,
+.on-ink .label--accent,
+.on-ink .quote {
+	color: var(--gilt);
 }
 
 .on-ink :focus-visible {
 	box-shadow: var(--focus-ring-ink);
+}
+
+@media print {
+	body {
+		background: #fff;
+		color: #000;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

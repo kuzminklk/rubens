@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
 """Generate the per-locale Open Graph images: public/og/{ru,be,en}.png (1200x630).
 
-Composition: parchment field, hairline gallery frame, the Rubens seal + chunky
-wordmark, a Prata all-caps tagline («Искусство путешествовать» / «Мастацтва
-вандраваць» / «The art of travel»), a Caveat «since 2012» annotation and the
-compass-sun illustration — the same identity the site renders in the hero.
+Classical-gallery composition: ivory wall, hairline frame, the engraved seal and
+Prata wordmark, the locale tagline in large Prata caps, and a framed plate of
+Rubens' «Landscape with a Rainbow» with its Latin museum-label caption in
+Cormorant Garamond italic. No cartoon, no gradients, no external requests.
 
-This script reuses the monogram geometry from scripts/generate-brand-assets.py
-(loaded by path) so the OG seal, the favicon and src/components/brand/RubensMark
-stay one drawing.
+Artwork metadata is read from the committed ``src/content/art.ts`` (single
+source of truth for the plate); fonts are the three OFL families the site self-
+hosts, downloaded once into ``.cache/og-fonts`` (gitignored). Set OG_FONT_DIR to
+a directory containing prata.ttf, golos.ttf, cormorant.ttf and
+cormorant-italic.ttf to build offline. Fonts are only used at generation time —
+the website serves its own webfonts via next/font.
 
-Fonts are the four self-hosted Google Fonts of the site (Prata, Unbounded, Golos
-Text, Caveat — all OFL, all with Cyrillic coverage). They are cached in
-.cache/og-fonts and downloaded from the google/fonts repository on first run;
-set OG_FONT_DIR to a directory with prata.ttf, unbounded.ttf, golos.ttf and
-caveat.ttf to build offline. Fonts are never shipped as webfonts by this script:
-the live site loads them through next/font/google at build time.
+Seal geometry is imported from ``scripts/generate-brand-assets.py`` so the OG
+seal, the favicon and ``src/components/brand/Seal.tsx`` stay one drawing.
 
 Run:  python3 scripts/generate-og.py
 """
@@ -25,16 +24,17 @@ from __future__ import annotations
 import importlib.util
 import math
 import os
+import re
 import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "og"
 CACHE = ROOT / ".cache" / "og-fonts"
 
-# Shared brand geometry (single source of truth for the monogram).
+# Shared seal geometry (single source of truth).
 _spec = importlib.util.spec_from_file_location(
     "rubens_brand_assets", ROOT / "scripts" / "generate-brand-assets.py"
 )
@@ -42,41 +42,41 @@ assert _spec and _spec.loader
 brand = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(brand)
 
-PARCHMENT = (242, 233, 218)
-INK = (23, 19, 14)
-CRIMSON = (166, 61, 42)
-OCHRE = (217, 163, 59)
-PAPER_WARM = (237, 225, 205)
-OLIVE = (94, 98, 71)
-PINE = (31, 59, 51)
+IVORY = (242, 237, 227)
+IVORY_WARM = (233, 225, 210)
+INK = (20, 18, 16)
+INK_MUTED = (110, 100, 86)
+RED = (138, 46, 34)
+GILT = (169, 133, 79)
 
 WIDTH, HEIGHT = 1200, 630
-MARGIN = 36
-FRAME = 36
+MARGIN = 28
 LEFT = 88
-RIGHT = WIDTH - LEFT
-BASE = 556  # bottom meta row baseline
-BOTTOM_RULE = 522
+RIGHT = WIDTH - 88
+PLATE_X = 700
+PLATE_Y = 74
+PLATE_W = 448
+MAT = 12
 
 FONTS = {
     "prata": (
         "prata.ttf",
         "https://raw.githubusercontent.com/google/fonts/main/ofl/prata/Prata-Regular.ttf",
     ),
-    "unbounded": (
-        "unbounded.ttf",
-        "https://raw.githubusercontent.com/google/fonts/main/ofl/unbounded/"
-        "Unbounded%5Bwght%5D.ttf",
-    ),
     "golos": (
         "golos.ttf",
         "https://raw.githubusercontent.com/google/fonts/main/ofl/golostext/"
         "GolosText%5Bwght%5D.ttf",
     ),
-    "caveat": (
-        "caveat.ttf",
-        "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/"
-        "Caveat%5Bwght%5D.ttf",
+    "cormorant": (
+        "cormorant.ttf",
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/"
+        "CormorantGaramond%5Bwght%5D.ttf",
+    ),
+    "cormorant-italic": (
+        "cormorant-italic.ttf",
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/"
+        "CormorantGaramond-Italic%5Bwght%5D.ttf",
     ),
 }
 
@@ -85,7 +85,6 @@ COPY = {
         "wordmark": "РУБЕНС",
         "eyebrow": "ТУРАГЕНТСТВО · ВОЛКОВЫСК",
         "tagline": ["ИСКУССТВО", "ПУТЕШЕСТВОВАТЬ"],
-        "script": "с 2012",
         "legal": "ООО «Рубенс» · УНП 591407841",
         "code": "RU / 001",
     },
@@ -93,7 +92,6 @@ COPY = {
         "wordmark": "РУБЕНС",
         "eyebrow": "ТУРАГЕНЦТВА · ВАЎКАВЫСК",
         "tagline": ["МАСТАЦТВА", "ВАНДРАВАЦЬ"],
-        "script": "з 2012",
         "legal": "ТАА «Рубенс» · УНП 591407841",
         "code": "BE / 001",
     },
@@ -101,8 +99,7 @@ COPY = {
         "wordmark": "RUBENS",
         "eyebrow": "TRAVEL AGENCY · VOLKOVYSK",
         "tagline": ["THE ART", "OF TRAVEL"],
-        "script": "since 2012",
-        "legal": "RUBENS LLC · UNP 591407841",
+        "legal": "Rubens LLC · UNP 591407841",
         "code": "EN / 001",
     },
 }
@@ -145,16 +142,11 @@ def load(paths: dict[str, Path], key: str, size: int, weight: int = 400):
 
 
 def mix(colour: tuple[int, int, int], alpha: float) -> tuple[int, int, int]:
-    """Blend ink over parchment at `alpha` for hairlines and faded marks."""
-    return tuple(
-        round(INK[index] * alpha + PARCHMENT[index] * (1 - alpha)) for index in range(3)
-    )
+    return tuple(round(INK[i] * alpha + IVORY[i] * (1 - alpha)) for i in range(3))
 
 
 def tracked_width(draw: ImageDraw.ImageDraw, text: str, font, tracking: float) -> float:
-    return sum(draw.textlength(char, font=font) for char in text) + tracking * (
-        len(text) - 1
-    )
+    return sum(draw.textlength(char, font=font) for char in text) + tracking * (len(text) - 1)
 
 
 def tracked_text(
@@ -171,6 +163,18 @@ def tracked_text(
         x += draw.textlength(char, font=font) + tracking
 
 
+def tracked_text_right(
+    draw: ImageDraw.ImageDraw,
+    xy: tuple[float, float],
+    text: str,
+    font,
+    fill,
+    tracking: float,
+) -> None:
+    width = tracked_width(draw, text, font, tracking)
+    tracked_text(draw, (xy[0] - width, xy[1]), text, font, fill, tracking)
+
+
 def fit_size(
     paths: dict[str, Path],
     key: str,
@@ -178,310 +182,206 @@ def fit_size(
     text: str,
     max_width: float,
     start_size: int,
-    tracking: float = 0.0,
 ) -> int:
     scratch = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     size = start_size
     while size > 8:
-        font = load(paths, key, size, weight)
-        if tracked_width(scratch, text, font, tracking * size / start_size) <= max_width:
+        if tracked_width(scratch, text, load(paths, key, size, weight), 0) <= max_width:
             return size
-        size -= 2
+        size -= 1
     return size
 
 
-def bezier(
-    p0: tuple[float, float],
-    p1: tuple[float, float],
-    p2: tuple[float, float],
-    steps: int = 64,
-) -> list[tuple[float, float]]:
-    points = []
-    for index in range(steps + 1):
-        t = index / steps
-        x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0]
-        y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]
-        points.append((x, y))
-    return points
+def read_hero() -> dict:
+    """Read the hero artwork metadata from src/content/art.ts (typed, generated)."""
+    source = (ROOT / "src" / "content" / "art.ts").read_text(encoding="utf-8")
+    match = re.search(r"""["\']hero["\']:\s*\{(.*?)\n\t\},""", source, re.S)
+    if not match:
+        raise SystemExit("hero entry not found in src/content/art.ts")
+    block = match.group(1)
+
+    def field(name: str, pattern: str) -> str:
+        found = re.search(rf"{name}:\s*{pattern}", block)
+        if not found:
+            raise SystemExit(f"hero.{name} not found in src/content/art.ts")
+        return found.group(1)
+
+    return {
+        "src": field("src", r"'([^']+)'"),
+        "width": int(field("width", r"(\d+)")),
+        "height": int(field("height", r"(\d+)")),
+        "focal": field("focal", r"'([^']+)'"),
+        "caption": field("caption", r'"([^"]+)"'),
+        "credit": field("credit", r'"([^"]+)"'),
+    }
 
 
-def dashed_bezier(
-    draw: ImageDraw.ImageDraw,
-    p0,
-    p1,
-    p2,
-    *,
-    fill,
-    width: int,
-    dash: float = 7,
-    gap: float = 9,
-) -> None:
-    points = bezier(p0, p1, p2)
-    distance = 0.0
-    drawing = True
-    for index in range(1, len(points)):
-        x0, y0 = points[index - 1]
-        x1, y1 = points[index]
-        segment = math.hypot(x1 - x0, y1 - y0)
-        if segment == 0:
-            continue
-        start = 0.0
-        while start < segment:
-            end = start + (dash if drawing else gap)
-            if drawing:
-                a = start / segment
-                b = min(1.0, end / segment)
-                draw.line(
-                    [
-                        (x0 + (x1 - x0) * a, y0 + (y1 - y0) * a),
-                        (x0 + (x1 - x0) * b, y0 + (y1 - y0) * b),
-                    ],
-                    fill=fill,
-                    width=width,
-                )
-            start = end
-            distance += end - max(0.0, start - (end - (dash if drawing else gap)))
-            drawing = not drawing
-
-
-def dashed_circle(
-    draw: ImageDraw.ImageDraw,
-    cx: float,
-    cy: float,
-    radius: float,
-    *,
-    fill,
-    width: int,
-    dash_deg: float = 4,
-    gap_deg: float = 6,
-) -> None:
-    angle = 0.0
-    while angle < 360:
-        draw.arc(
-            [cx - radius, cy - radius, cx + radius, cy + radius],
-            start=angle,
-            end=angle + dash_deg,
-            fill=fill,
-            width=width,
-        )
-        angle += dash_deg + gap_deg
-
-
-def star_points(
-    cx: float,
-    cy: float,
-    outer: float,
-    inner: float,
-    offset_deg: float = -90,
-) -> list[tuple[float, float]]:
-    points = []
-    for index in range(8):
-        angle = math.radians(offset_deg + index * 45)
-        radius = outer if index % 2 == 0 else inner
-        points.append((cx + radius * math.cos(angle), cy + radius * math.sin(angle)))
-    return points
-
-
-def draw_seal(
-    canvas: Image.Image,
-    x: float,
-    y: float,
-    size: float,
-    *,
-    ring_colour=CRIMSON,
-    mark_colour=INK,
-    dot_colour=OCHRE,
-) -> None:
+def draw_seal(canvas: Image.Image, x: int, y: int, size: int) -> None:
+    """Paint the engraved seal at (x, y) with the given square size."""
     draw = ImageDraw.Draw(canvas)
-    cx, cy = x + size / 2, y + size / 2
-    radius = size / 2 - 2
-    draw.ellipse(
-        [cx - radius, cy - radius, cx + radius, cy + radius],
-        outline=ring_colour,
-        width=3,
-    )
-    dashed_circle(
-        draw,
-        cx,
-        cy,
-        radius * 0.886,
-        fill=mix(1, 0.55) if ring_colour == INK else mix(ring_colour, 0.55),
-        width=2,
-        dash_deg=5,
-        gap_deg=7,
-    )
-    scale = size / 64 * 0.96
-    for poly in brand.monogram_fills():
-        points = [
-            (
-                cx + (px + brand.NUDGE[0] - 32) * scale,
-                cy + (py + brand.NUDGE[1] - 32) * scale,
-            )
-            for px, py in poly
-        ]
-        draw.polygon(points, fill=mark_colour)
-    dot_x, dot_y, dot_radius = brand.DOT
-    dot_x += brand.NUDGE[0]
-    dot_y += brand.NUDGE[1]
-    draw.ellipse(
-        [
-            cx + (dot_x - 32) * scale - dot_radius * scale,
-            cy + (dot_y - 32) * scale - dot_radius * scale,
-            cx + (dot_x - 32) * scale + dot_radius * scale,
-            cy + (dot_y - 32) * scale + dot_radius * scale,
-        ],
-        fill=dot_colour,
-    )
+    scale = size / 64
 
+    def point(px: float, py: float) -> tuple[float, float]:
+        return (x + px * scale, y + py * scale)
 
-def draw_compass_sun(canvas: Image.Image, cx: float, cy: float, radius: float) -> None:
-    draw = ImageDraw.Draw(canvas)
-
-    # Dashed orbit + twelve tick marks.
-    dashed_circle(draw, cx, cy, radius * 1.4, fill=mix(1, 0.42), width=3, dash_deg=3, gap_deg=5)
-    for index in range(12):
-        angle = math.radians(index * 30 - 90)
-        inner = radius * 1.07
-        outer = radius * 1.22
-        draw.line(
+    centre = point(32, 32)
+    for radius, width in ((30, 1.1), (26.6, 0.6)):
+        radius_px = radius * scale
+        draw.ellipse(
             [
-                (cx + inner * math.cos(angle), cy + inner * math.sin(angle)),
-                (cx + outer * math.cos(angle), cy + outer * math.sin(angle)),
+                centre[0] - radius_px,
+                centre[1] - radius_px,
+                centre[0] + radius_px,
+                centre[1] + radius_px,
             ],
-            fill=INK,
-            width=3,
+            outline=INK,
+            width=max(1, round(width * scale)),
         )
-
-    # Sun disc.
-    draw.ellipse(
-        [cx - radius, cy - radius, cx + radius, cy + radius],
-        fill=OCHRE,
-        outline=INK,
-        width=4,
-    )
-
-    # Cardinal (parchment) and intercardinal (crimson) compass points.
-    draw.polygon(
-        star_points(cx, cy, radius * 0.94, radius * 0.26),
-        fill=PARCHMENT,
-        outline=INK,
-        width=4,
-    )
-    draw.polygon(
-        star_points(cx, cy, radius * 0.56, radius * 0.2, offset_deg=-45),
-        fill=CRIMSON,
-        outline=INK,
-        width=3,
-    )
-    draw.ellipse(
-        [cx - 12, cy - 12, cx + 12, cy + 12],
-        fill=INK,
-        outline=INK,
-        width=2,
-    )
-    draw.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=PARCHMENT)
-
-    # Two sprinkle stars.
-    draw.polygon(
-        star_points(1128, 104, 22, 6),
-        fill=CRIMSON,
-        outline=INK,
-        width=2,
-    )
+    for poly in brand.monogram_fills():
+        draw.polygon([point(px, py) for px, py in poly], fill=INK)
+    draw.polygon([point(px, py) for px, py in brand.LOZENGE], fill=RED)
 
 
-def rotated_text(
-    text: str, font, fill, angle: float, padding: int = 24
-) -> Image.Image:
-    scratch = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
-    left, top, right, bottom = scratch.textbbox((0, 0), text, font=font)
-    width = right - left + padding * 2
-    height = bottom - top + padding * 2
-    layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    ImageDraw.Draw(layer).text(
-        (padding - left, padding - top), text, font=font, fill=fill
-    )
-    return layer.rotate(angle, expand=True, resample=Image.BICUBIC)
+def focal_crop(image: Image.Image, width: int, height: int, focal: str) -> Image.Image:
+    x_text, y_text = focal.replace("%", "").split()
+    centering = (float(x_text) / 100, float(y_text) / 100)
+    return ImageOps.fit(image, (width, height), method=Image.LANCZOS, centering=centering)
 
 
-def render(locale: str, paths: dict[str, Path]) -> None:
+def render(locale: str, paths: dict[str, Path], hero: dict) -> None:
     copy = COPY[locale]
-    canvas = Image.new("RGB", (WIDTH, HEIGHT), PARCHMENT)
+    canvas = Image.new("RGB", (WIDTH, HEIGHT), IVORY)
+
+    # Extreme-subtle paper grain, identical in spirit to the site overlay.
+    noise = Image.effect_noise((WIDTH, HEIGHT), 12).convert("RGB")
+    canvas = Image.blend(canvas, noise, 0.03)
     draw = ImageDraw.Draw(canvas)
 
-    # Paper grain: a deterministic fine noise, multiplied at very low strength.
-    noise = Image.effect_noise((WIDTH, HEIGHT), 14).convert("RGB")
-    canvas = Image.blend(canvas, noise, 0.035)
-    draw = ImageDraw.Draw(canvas)
-
-    # Hairline frame + corner cross-hairs.
+    # Hairline gallery frame.
     draw.rectangle(
-        [FRAME, FRAME, WIDTH - FRAME, HEIGHT - FRAME],
-        outline=mix(1, 0.55),
-        width=2,
+        [MARGIN, MARGIN, WIDTH - MARGIN, HEIGHT - MARGIN],
+        outline=mix(1, 0.45),
+        width=1,
     )
-    for x, y in [
-        (FRAME, FRAME),
-        (WIDTH - FRAME, FRAME),
-        (FRAME, HEIGHT - FRAME),
-        (WIDTH - FRAME, HEIGHT - FRAME),
-    ]:
-        draw.line([(x - 7, y), (x + 7, y)], fill=INK, width=2)
-        draw.line([(x, y - 7), (x, y + 7)], fill=INK, width=2)
 
-    # Header: seal + wordmark + microline.
-    draw_seal(canvas, LEFT, 74, 88)
-    font_wordmark = load(paths, "unbounded", 46, 700)
-    draw.text((LEFT + 112, 126), copy["wordmark"], font=font_wordmark, fill=INK, anchor="ls")
-    font_micro = load(paths, "unbounded", 12, 400)
+    # Header: seal + wordmark + rule + catalogue micro-line.
+    draw_seal(canvas, LEFT, 70, 62)
+    font_wordmark = load(paths, "prata", 40, 400)
+    tracked_text(draw, (LEFT + 82, 116), copy["wordmark"], font_wordmark, INK, 6.2)
+    rule_width = tracked_width(draw, copy["wordmark"], font_wordmark, 6.2)
+    draw.line(
+        [(LEFT + 82, 132), (LEFT + 82 + rule_width, 132)],
+        fill=mix(1, 0.32),
+        width=1,
+    )
+    font_label = load(paths, "golos", 10, 500)
     tracked_text(
         draw,
-        (LEFT + 114, 154),
+        (LEFT + 84, 152),
         "VOLKOVYSK · BELARUS · SINCE 2012",
-        font_micro,
-        mix(1, 0.62),
-        3.1,
+        font_label,
+        INK_MUTED,
+        2.6,
     )
 
-    # Eyebrow.
-    font_eyebrow = load(paths, "unbounded", 13, 500)
-    tracked_text(draw, (LEFT, 236), copy["eyebrow"], font_eyebrow, CRIMSON, 4.2)
+    # Top-right catalogue label.
+    font_top = load(paths, "golos", 9, 500)
+    tracked_text_right(
+        draw,
+        (RIGHT, 56),
+        "CATALOGUE · 001",
+        font_top,
+        mix(1, 0.55),
+        2.4,
+    )
 
-    # Prata all-caps tagline, scaled to fit the left column.
-    max_width = 640
-    line_sizes = [
-        fit_size(paths, "prata", 400, line, max_width, 82) for line in copy["tagline"]
-    ]
-    font_tagline = load(paths, "prata", min(line_sizes))
-    baseline = 332
+    # Eyebrow + large Prata tagline.
+    font_eyebrow = load(paths, "golos", 11, 500)
+    tracked_text(draw, (LEFT, 246), copy["eyebrow"], font_eyebrow, RED, 3.4)
+
+    max_width = PLATE_X - LEFT - 48
+    tagline_size = min(
+        fit_size(paths, "prata", 400, line, max_width, 62) for line in copy["tagline"]
+    )
+    font_tagline = load(paths, "prata", tagline_size, 400)
+    baseline = 330
     for line in copy["tagline"]:
-        draw.text((LEFT, baseline), line, font=font_tagline, fill=INK, anchor="ls")
-        baseline += 86
+        tracked_text(draw, (LEFT, baseline), line, font_tagline, INK, 0.8)
+        baseline += int(tagline_size * 1.06)
 
-    # Caveat annotation + hand-drawn underline.
-    font_script = load(paths, "caveat", 54, 600)
-    annotation = rotated_text(copy["script"], font_script, CRIMSON, -7)
-    canvas.paste(annotation, (LEFT - 8, 438), annotation)
-    swoosh = bezier((LEFT + 10, 507), (LEFT + 95, 517), (LEFT + 190, 494))
-    draw.line(swoosh, fill=mix(CRIMSON, 0.55), width=3, joint="curve")
+    # A short gilt fleuron under the tagline.
+    fleuron_y = baseline + 8
+    draw.line([(LEFT, fleuron_y), (LEFT + 96, fleuron_y)], fill=mix(1, 0.25), width=1)
+    draw.polygon(
+        [
+            (LEFT + 106, fleuron_y),
+            (LEFT + 112, fleuron_y - 4),
+            (LEFT + 118, fleuron_y),
+            (LEFT + 112, fleuron_y + 4),
+        ],
+        outline=GILT,
+    )
+    draw.line([(LEFT + 128, fleuron_y), (LEFT + 224, fleuron_y)], fill=mix(1, 0.25), width=1)
 
-    # Bottom meta row.
-    draw.line([(LEFT, BOTTOM_RULE), (RIGHT, BOTTOM_RULE)], fill=mix(1, 0.3), width=2)
-    font_meta = load(paths, "unbounded", 11, 400)
+    # Painting plate: framed crop of the hero artwork + museum label.
+    plate_image = Image.open(ROOT / "public" / hero["src"].lstrip("/")).convert("RGB")
+    plate_h = round(PLATE_W * 0.66)
+    cropped = focal_crop(plate_image, PLATE_W, plate_h, hero["focal"])
+    frame_w = PLATE_W + MAT * 2
+    frame_h = plate_h + MAT * 2
+    draw.rectangle(
+        [PLATE_X - 1, PLATE_Y - 1, PLATE_X + frame_w, PLATE_Y + frame_h],
+        outline=mix(1, 0.55),
+        width=1,
+    )
+    canvas.paste(cropped, (PLATE_X + MAT, PLATE_Y + MAT))
+    draw.rectangle(
+        [PLATE_X + MAT, PLATE_Y + MAT, PLATE_X + MAT + PLATE_W - 1, PLATE_Y + MAT + plate_h - 1],
+        outline=mix(1, 0.22),
+        width=1,
+    )
+
+    font_caption = load(paths, "cormorant-italic", 19, 500)
+    draw.text(
+        (PLATE_X, PLATE_Y + frame_h + 24),
+        hero["caption"],
+        font=font_caption,
+        fill=INK,
+        anchor="ls",
+    )
+    font_credit = load(paths, "golos", 9, 400)
     tracked_text(
         draw,
-        (LEFT, BASE),
-        "VOLKOVYSK · BELARUS",
-        font_meta,
-        mix(1, 0.68),
-        3.4,
+        (PLATE_X, PLATE_Y + frame_h + 46),
+        hero["credit"].upper(),
+        font_credit,
+        INK_MUTED,
+        1.8,
     )
-    font_legal = load(paths, "golos", 15, 400)
-    draw.text((WIDTH / 2, BASE), copy["legal"], font=font_legal, fill=mix(1, 0.72), anchor="ms")
-    tracked_text(draw, (RIGHT, BASE), copy["code"], font_meta, mix(1, 0.68), 3.4)
+    tracked_text_right(
+        draw,
+        (PLATE_X + frame_w, PLATE_Y + frame_h + 46),
+        "PLATE I",
+        font_credit,
+        INK_MUTED,
+        1.8,
+    )
 
-    # Compass-sun: the hero focal illustration.
-    draw_compass_sun(canvas, 942, 300, 142)
+    # Bottom catalogue line: legal data, place, locale code.
+    draw.line([(LEFT, 540), (RIGHT, 540)], fill=mix(1, 0.28), width=1)
+    font_meta = load(paths, "golos", 11, 400)
+    draw.text((LEFT, 572), copy["legal"], font=font_meta, fill=mix(1, 0.72), anchor="ls")
+    tracked_text(draw, (LEFT, 596), "", font_meta, INK_MUTED, 0)
+    font_code = load(paths, "golos", 10, 500)
+    tracked_text_right(draw, (RIGHT, 572), copy["code"], font_code, mix(1, 0.6), 2.4)
+    tracked_text_right(
+        draw,
+        (RIGHT, 596),
+        "GALLERY · VOLKOVYSK",
+        font_code,
+        mix(1, 0.45),
+        2.4,
+    )
 
     OUT.mkdir(parents=True, exist_ok=True)
     canvas.save(OUT / f"{locale}.png", optimize=True)
@@ -490,8 +390,9 @@ def render(locale: str, paths: dict[str, Path]) -> None:
 
 def main() -> None:
     paths = ensure_fonts()
+    hero = read_hero()
     for locale in COPY:
-        render(locale, paths)
+        render(locale, paths, hero)
 
 
 if __name__ == "__main__":

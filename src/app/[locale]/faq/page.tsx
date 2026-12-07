@@ -3,7 +3,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import type {Locale} from '@/i18n/routing';
 import {Link} from '@/i18n/navigation';
 import {pageMetadata} from '@/lib/seo';
-import {Accordion, ArrowIcon, CtaBand, PageHero} from '@/components/ui';
+import {Accordion, CtaBand, PageHero} from '@/components/ui';
 import styles from './faq.module.css';
 
 type FaqPageProps = {params: Promise<{locale: string}>};
@@ -28,16 +28,14 @@ export default async function FaqPage({params}: FaqPageProps) {
 	const locale = requested as Locale;
 	setRequestLocale(locale);
 
-	const [t, nav] = await Promise.all([
-		getTranslations('faq'),
-		getTranslations('nav'),
-	]);
+	const [t, nav] = await Promise.all([getTranslations('faq'), getTranslations('nav')]);
 
 	const items = t.raw('items') as FaqItem[];
 
 	return (
 		<>
 			<PageHero
+				numeral={t('index')}
 				breadcrumbs={[{label: nav('faq')}]}
 				eyebrow={t('label')}
 				title={t('title')}
@@ -46,7 +44,7 @@ export default async function FaqPage({params}: FaqPageProps) {
 			/>
 
 			<section className={`section ${styles.listSection}`} aria-labelledby="faq-list">
-				<div className="container">
+				<div className={`container ${styles.layout}`}>
 					<h2 id="faq-list" className={styles.srTitle}>
 						{t('label')}
 					</h2>
@@ -55,9 +53,8 @@ export default async function FaqPage({params}: FaqPageProps) {
 
 					<div className={styles.more}>
 						<p className={styles.moreText}>{t('more')}</p>
-						<Link href="/contact" className="btn btn--primary">
+						<Link href="/contact" className="btn btn--solid">
 							{t('moreLink')}
-							<ArrowIcon />
 						</Link>
 					</div>
 				</div>

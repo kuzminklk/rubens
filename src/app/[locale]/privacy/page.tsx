@@ -44,7 +44,6 @@ export default async function PrivacyPage({params}: PrivacyPageProps) {
 				breadcrumbs={[{label: t('title')}]}
 				title={t('title')}
 				lead={t('intro')}
-				aside={t('updated')}
 			/>
 
 			<section className={`section ${styles.content}`} aria-label={t('title')}>
@@ -63,13 +62,13 @@ export default async function PrivacyPage({params}: PrivacyPageProps) {
 						))}
 					</ol>
 
-					<div className={styles.aside}>
+					<aside className={styles.aside}>
 						<p className={styles.asideText}>{t('updated')}</p>
-						<Link href="/contact" className={`link-arrow ${styles.asideLink}`}>
+						<Link href="/contact" className="link-arrow">
 							{common('ctaContact')}
 							<ArrowIcon size={12} />
 						</Link>
-					</div>
+					</aside>
 				</div>
 			</section>
 

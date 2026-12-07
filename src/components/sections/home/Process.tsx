@@ -1,7 +1,6 @@
 import {getTranslations} from 'next-intl/server';
 import {sectionIds} from '@/lib/site';
-import {Reveal, SectionHeading} from '@/components/ui';
-import {RouteLine} from './BrandArt';
+import {Reveal, SectionHeading, toRoman} from '@/components/ui';
 import styles from './Process.module.css';
 
 type ProcessStep = {
@@ -12,15 +11,15 @@ type ProcessStep = {
 };
 
 /**
- * Four-step process drawn along a dashed route line — from the first
- * conversation to the road itself.
+ * Four steps along an engraved rule: catalogue numerals, duration labels,
+ * Prata titles and wall text in four quiet columns.
  */
 export default async function Process() {
 	const t = await getTranslations('process');
 	const steps = t.raw('steps') as ProcessStep[];
 
 	return (
-		<section id={sectionIds.process} className={`section ${styles.process}`}>
+		<section id={sectionIds.process} className={styles.process}>
 			<div className="container">
 				<SectionHeading
 					index={t('index')}
@@ -30,17 +29,15 @@ export default async function Process() {
 					intro={t('intro')}
 				/>
 
-				<div className={styles.rail} aria-hidden="true">
-					<RouteLine className={styles.route} />
-				</div>
+				<div className={styles.rule} aria-hidden="true" />
 
 				<ol role="list" className={styles.steps}>
 					{steps.map((step, index) => (
 						<li key={step.num} className={styles.step}>
 							<Reveal delay={index * 70}>
-								<div className={styles.stepTop}>
-									<span className={styles.num}>{step.num}</span>
-									<span className={`mono-label ${styles.duration}`}>
+								<div className={styles.head}>
+									<span className={`numeral ${styles.num}`}>{toRoman(step.num)}</span>
+									<span className={`label ${styles.duration}`}>
 										{step.duration}
 									</span>
 								</div>

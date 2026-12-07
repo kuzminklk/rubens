@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useId, useRef, useState} from 'react';
+import {toRoman} from './numerals';
 import styles from './Accordion.module.css';
 
 export type AccordionItem = {
@@ -85,8 +86,8 @@ export default function Accordion({
 								aria-controls={panelId}
 								onClick={(event) => toggle(event, index)}
 							>
-								<span className={styles.number}>
-									{String(index + 1).padStart(2, '0')}
+								<span className={styles.number} aria-hidden="true">
+									{toRoman(String(index + 1))}
 								</span>
 								<span className={styles.question}>{item.question}</span>
 								<span className={styles.indicator} aria-hidden="true">

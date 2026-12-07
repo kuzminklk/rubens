@@ -4,7 +4,6 @@ import {useId, useState, type FormEvent} from 'react';
 import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 import {site} from '@/lib/site';
-import ArrowIcon from './ArrowIcon';
 import styles from './ContactForm.module.css';
 
 type FormStatus = 'idle' | 'copied' | 'error';
@@ -90,7 +89,7 @@ export default function ContactForm() {
 				</p>
 
 				<div className={styles.grid}>
-					<div className={`field ${styles.field}`}>
+					<div className="field">
 						<label htmlFor={`${fieldId}-name`}>{t('formName')}</label>
 						<input
 							id={`${fieldId}-name`}
@@ -104,7 +103,7 @@ export default function ContactForm() {
 						/>
 					</div>
 
-					<div className={`field ${styles.field}`}>
+					<div className="field">
 						<label htmlFor={`${fieldId}-contact`}>{t('formContact')}</label>
 						<input
 							id={`${fieldId}-contact`}
@@ -118,7 +117,7 @@ export default function ContactForm() {
 						/>
 					</div>
 
-					<div className={`field ${styles.field}`}>
+					<div className="field">
 						<label htmlFor={`${fieldId}-format`}>{t('formFormat')}</label>
 						<select
 							id={`${fieldId}-format`}
@@ -135,7 +134,7 @@ export default function ContactForm() {
 						</select>
 					</div>
 
-					<div className={`field ${styles.field}`}>
+					<div className="field">
 						<label htmlFor={`${fieldId}-dates`}>{t('formDates')}</label>
 						<input
 							id={`${fieldId}-dates`}
@@ -147,7 +146,7 @@ export default function ContactForm() {
 						/>
 					</div>
 
-					<div className={`field ${styles.field} ${styles.full}`}>
+					<div className={`field ${styles.full}`}>
 						<label htmlFor={`${fieldId}-message`}>{t('formMessage')}</label>
 						<textarea
 							id={`${fieldId}-message`}
@@ -161,15 +160,10 @@ export default function ContactForm() {
 				</div>
 
 				<div className={styles.actions}>
-					<button type="submit" className="btn btn--primary">
+					<button type="submit" className="btn btn--solid">
 						{t('formSubmit')}
-						<ArrowIcon />
 					</button>
-					<button
-						type="button"
-						className="btn btn--outline"
-						onClick={copyRequest}
-					>
+					<button type="button" className="btn btn--ghost" onClick={copyRequest}>
 						{t('formCopy')}
 					</button>
 				</div>

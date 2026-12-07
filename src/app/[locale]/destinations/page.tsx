@@ -2,15 +2,26 @@ import type {Metadata} from 'next';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import type {Locale} from '@/i18n/routing';
 import {Link} from '@/i18n/navigation';
-import {DESTINATIONS} from '@/content/pages';
+import {DESTINATIONS, type DestinationSlug} from '@/content/pages';
+import {ART, type ArtId} from '@/content/art';
 import {pageMetadata} from '@/lib/seo';
-import {ArrowIcon, ArtPlate, CtaBand, PageHero, Reveal} from '@/components/ui';
+import {Plate} from '@/components/brand';
+import {ArrowIcon, CtaBand, PageHero, Reveal} from '@/components/ui';
 import styles from './destinations.module.css';
 
 type DestinationsPageProps = {params: Promise<{locale: string}>};
 
 type FormatItem = {id: string; title: string; text: string; tag: string};
 type DestinationCopy = {title: string; tagline: string; season: string};
+
+const DESTINATION_ART: Record<DestinationSlug, ArtId> = {
+	turkey: 'turkey',
+	egypt: 'egypt',
+	poland: 'poland',
+	georgia: 'georgia',
+	'europe-by-bus': 'europe',
+	belarus: 'belarus',
+};
 
 export async function generateMetadata({params}: DestinationsPageProps): Promise<Metadata> {
 	const {locale: requested} = await params;
@@ -60,24 +71,28 @@ export default async function DestinationsPage({params}: DestinationsPageProps) 
 								destination.slug,
 							) as DestinationCopy;
 							const formatTitle = formatById.get(destination.format);
+							const numeral = String(index + 1).padStart(2, '0');
 
 							return (
 								<li key={destination.slug} className={styles.cell}>
-									<Reveal delay={(index % 3) * 70} className={styles.revealCard}>
+									<Reveal delay={(index % 2) * 60} className={styles.revealCard}>
 										<Link
 											href={`/destinations/${destination.slug}`}
 											className={styles.card}
 										>
-											<div className={styles.artFrame}>
-												<ArtPlate
-													name={destination.art}
-													className={styles.art}
-												/>
-												<span className={styles.cardIndex}>
-													{String(index + 1).padStart(2, '0')}
-												</span>
-											</div>
+											<Plate
+												art={ART[DESTINATION_ART[destination.slug]]}
+												ratio="4 / 3"
+												credit
+												sizes="(min-width: 1024px) 46vw, 100vw"
+											/>
 											<div className={styles.cardBody}>
+												<span
+													className={styles.cardIndex}
+													aria-hidden="true"
+												>
+													{numeral}
+												</span>
 												<h2 className={styles.cardTitle}>
 													{copy.title}
 												</h2>

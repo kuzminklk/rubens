@@ -2,15 +2,24 @@ import type {Metadata} from 'next';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import type {Locale} from '@/i18n/routing';
 import {Link} from '@/i18n/navigation';
-import {EXCURSIONS} from '@/content/pages';
+import {EXCURSIONS, type ExcursionId} from '@/content/pages';
+import {ART, type ArtId} from '@/content/art';
 import {pageMetadata} from '@/lib/seo';
-import {ArrowIcon, ArtPlate, CtaBand, PageHero, Reveal} from '@/components/ui';
+import {Plate} from '@/components/brand';
+import {ArrowIcon, CtaBand, PageHero, Reveal} from '@/components/ui';
 import styles from './excursions.module.css';
 
 type ExcursionsPageProps = {params: Promise<{locale: string}>};
 
 type ExcursionItem = {title: string; text: string; tag: string; meta: string};
 type HowStep = {num: string; title: string; text: string};
+
+const EXCURSION_ART: Partial<Record<ExcursionId, ArtId>> = {
+	volkovysk: 'local',
+	grodno: 'grodno',
+	'mir-nesvizh': 'nesvizh',
+	belovezha: 'belovezha',
+};
 
 export async function generateMetadata({params}: ExcursionsPageProps): Promise<Metadata> {
 	const {locale: requested} = await params;
@@ -52,38 +61,53 @@ export default async function ExcursionsPage({params}: ExcursionsPageProps) {
 
 			<section className={`section ${styles.itemsSection}`} aria-labelledby="excursions-items">
 				<div className="container">
-					<header className={styles.sectionHead}>
+					<div className={styles.sectionHead}>
 						<h2 id="excursions-items" className={styles.sectionTitle}>
 							{t('itemsTitle')}
 						</h2>
 						<p className={styles.sectionIntro}>{t('itemsIntro')}</p>
-					</header>
+					</div>
 
 					<ul className={styles.grid} role="list">
 						{EXCURSIONS.map((excursion, index) => {
 							const item = items[index];
 							if (!item) return null;
+							const art = EXCURSION_ART[excursion.id];
+							const numeral = String(index + 1).padStart(2, '0');
 
 							return (
 								<li key={excursion.id} className={styles.cell}>
-									<Reveal delay={(index % 3) * 70} className={styles.revealCard}>
+									<Reveal delay={(index % 2) * 60} className={styles.revealCard}>
 										<article className={styles.card}>
-											<div className={styles.artFrame}>
-												<ArtPlate
-													name={excursion.art}
-													className={styles.art}
+											{art ? (
+												<Plate
+													art={ART[art]}
+													ratio="4 / 3"
+													credit
+													sizes="(min-width: 1024px) 46vw, 100vw"
 												/>
-												<span className={styles.cardIndex}>
-													{String(index + 1).padStart(2, '0')}
-												</span>
-											</div>
+											) : (
+												<div className={styles.typePlate}>
+													<span
+														className={styles.typePlateNumeral}
+														aria-hidden="true"
+													>
+														{String(index + 1).padStart(2, '0')}
+													</span>
+													<span className={styles.typePlateRule} aria-hidden="true" />
+												</div>
+											)}
 											<div className={styles.cardBody}>
-												<span className="tag tag--accent">
-													{item.tag}
-												</span>
-												<h3 className={styles.cardTitle}>
-													{item.title}
-												</h3>
+												{art ? (
+													<span
+														className={styles.cardIndex}
+														aria-hidden="true"
+													>
+														{numeral}
+													</span>
+												) : null}
+												<span className="label">{item.tag}</span>
+												<h3 className={styles.cardTitle}>{item.title}</h3>
 												<p className={styles.cardText}>{item.text}</p>
 												<p className={styles.cardMeta}>{item.meta}</p>
 											</div>
@@ -100,15 +124,15 @@ export default async function ExcursionsPage({params}: ExcursionsPageProps) {
 
 			<section className={`section ${styles.howSection}`} aria-labelledby="excursions-how">
 				<div className="container">
-					<header className={styles.howHead}>
+					<div className={styles.howHead}>
 						<h2 id="excursions-how" className={styles.sectionTitle}>
 							{t('howTitle')}
 						</h2>
-						<Link href="/contact" className={`link-arrow ${styles.howCta}`}>
+						<Link href="/contact" className="link-arrow">
 							{common('ctaSelect')}
 							<ArrowIcon size={12} />
 						</Link>
-					</header>
+					</div>
 
 					<ol className={styles.steps} role="list">
 						{steps.map((step) => (
@@ -124,11 +148,7 @@ export default async function ExcursionsPage({params}: ExcursionsPageProps) {
 				</div>
 			</section>
 
-			<CtaBand
-				title={t('ctaTitle')}
-				accent=""
-				text={t('ctaText')}
-			/>
+			<CtaBand title={t('ctaTitle')} accent="" text={t('ctaText')} />
 		</>
 	);
 }

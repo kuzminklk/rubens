@@ -1,0 +1,54 @@
+.strip {
+	padding-block: clamp(0.85rem, 1.5vw, 1.15rem);
+	border-block: 1px solid var(--line);
+	background: var(--bg);
+}
+
+.list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0;
+	margin: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.item {
+	display: inline-flex;
+	align-items: center;
+	font-family: var(--font-body);
+	font-size: var(--text-nano);
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--fg-muted);
+	white-space: nowrap;
+}
+
+.item + .item::before {
+	display: inline-block;
+	width: 1px;
+	height: 0.6rem;
+	margin-inline: clamp(0.65rem, 1.6vw, 1.35rem);
+	background: var(--line-strong);
+	content: '';
+}
+
+@media (max-width: 40rem) {
+	.list {
+		gap: 0.5rem 0.9rem;
+	}
+
+	.item {
+		font-size: var(--text-nano);
+		letter-spacing: 0.14em;
+	}
+
+	/* Vertical rules read as leading pipes once the list wraps. */
+	.item + .item::before {
+		display: none;
+	}
+}

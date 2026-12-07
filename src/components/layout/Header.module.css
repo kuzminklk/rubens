@@ -3,14 +3,13 @@
 	top: 0;
 	z-index: var(--z-header);
 	background: var(--bg);
-	border-bottom: 1px solid var(--line);
-	transition:
-		background-color var(--dur) var(--ease),
-		border-color var(--dur) var(--ease);
+	border-top: 1px solid var(--line-strong);
+	border-bottom: 1px solid var(--line-strong);
+	transition: border-color var(--dur) var(--ease);
 }
 
 .header[data-scrolled='true'] {
-	border-bottom-color: var(--line-strong);
+	border-bottom-color: var(--fg);
 }
 
 .inner {
@@ -18,7 +17,7 @@
 	z-index: 1;
 	display: flex;
 	align-items: center;
-	gap: clamp(1rem, 2.5vw, 2.5rem);
+	gap: clamp(1.25rem, 2.6vw, 3rem);
 	width: 100%;
 	max-width: var(--container);
 	min-height: var(--header-h);
@@ -27,17 +26,20 @@
 	background: var(--bg);
 }
 
+/* Wordmark ----------------------------------------------------------------- */
+
 .brand {
 	display: inline-flex;
 	flex: none;
-	align-items: center;
-	text-decoration: none;
 	color: var(--fg);
+	text-decoration: none;
 }
 
 .brand:hover {
 	color: var(--fg);
 }
+
+/* Catalogue navigation ------------------------------------------------------ */
 
 .nav {
 	margin-inline: auto;
@@ -46,7 +48,7 @@
 .navList {
 	display: flex;
 	align-items: center;
-	gap: clamp(0.9rem, 1.9vw, 1.9rem);
+	gap: clamp(1rem, 1.9vw, 2rem);
 	padding: 0;
 	margin: 0;
 	list-style: none;
@@ -56,29 +58,29 @@
 	position: relative;
 	display: inline-block;
 	padding-block: var(--space-2);
-	font-family: var(--font-brand);
-	font-size: var(--text-nano);
+	font-family: var(--font-body);
+	font-size: 0.6875rem;
 	font-weight: 500;
 	line-height: 1.4;
-	letter-spacing: var(--tracking-label);
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
 	text-decoration: none;
 	white-space: nowrap;
-	color: var(--fg-soft);
+	color: var(--fg-muted);
 	transition: color var(--dur) var(--ease);
 }
 
 .navLink::after {
 	position: absolute;
 	right: 0;
-	bottom: 0;
+	bottom: 0.1rem;
 	left: 0;
 	height: 1px;
 	background: var(--accent);
 	content: '';
 	transform: scaleX(0);
 	transform-origin: right;
-	transition: transform var(--dur) var(--ease-out);
+	transition: transform var(--dur) var(--ease);
 }
 
 .navLink:hover {
@@ -98,55 +100,79 @@
 	transform: scaleX(1);
 }
 
+/* Actions ------------------------------------------------------------------- */
+
 .actions {
 	display: flex;
 	flex: none;
 	align-items: center;
-	gap: clamp(0.5rem, 1.2vw, 1rem);
+	gap: clamp(0.75rem, 1.3vw, 1.25rem);
 	margin-left: auto;
 }
 
 .languages {
-	margin-right: var(--space-2);
+	margin-right: var(--space-1);
+}
+
+.verticalRule {
+	display: block;
+	width: 1px;
+	height: 1.35rem;
+	background: var(--line);
 }
 
 .phone {
 	display: inline-flex;
 	align-items: center;
 	gap: var(--space-2);
-	padding: var(--space-2);
-	font-family: var(--font-brand);
-	font-size: var(--text-micro);
-	letter-spacing: 0.04em;
 	text-decoration: none;
 	color: var(--fg);
-	border-bottom: 1px solid transparent;
-	transition:
-		color var(--dur) var(--ease),
-		border-color var(--dur) var(--ease);
+	transition: color var(--dur) var(--ease);
 }
 
 .phone:hover {
-	border-bottom-color: var(--accent);
 	color: var(--accent);
 }
 
 .phoneIcon {
 	flex: none;
+	color: var(--fg-muted);
+}
+
+.phoneText {
+	display: grid;
+	gap: 0.1rem;
 }
 
 .phoneNumber {
+	font-family: var(--font-body);
+	font-size: 0.8125rem;
+	line-height: 1.2;
+	letter-spacing: 0.04em;
 	white-space: nowrap;
 }
 
+.phoneLabel {
+	font-family: var(--font-body);
+	font-size: 0.5625rem;
+	line-height: 1.2;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+/* Menu trigger -------------------------------------------------------------- */
+
 .toggle {
+	position: relative;
 	display: none;
-	place-items: center;
-	width: 2.5rem;
-	height: 2.5rem;
+	width: 2.6rem;
+	height: 2.6rem;
 	border: 1px solid var(--line-strong);
-	border-radius: var(--radius-pill);
-	transition: border-color var(--dur) var(--ease);
+	border-radius: 50%;
+	transition:
+		border-color var(--dur) var(--ease),
+		color var(--dur) var(--ease);
 }
 
 .toggle:hover {
@@ -154,31 +180,56 @@
 }
 
 .toggleBar {
+	position: absolute;
+	top: 50%;
+	left: 50%;
 	display: block;
-	width: 1.05rem;
+	width: 0.95rem;
 	height: 1px;
-	margin: 2.5px auto;
 	background: var(--fg);
 	transition: transform var(--dur) var(--ease-out);
 }
 
+.toggleBar:first-child {
+	transform: translate(-50%, calc(-50% - 3px));
+}
+
+.toggleBar:last-child {
+	transform: translate(-50%, calc(-50% + 3px));
+}
+
 .header[data-open='true'] .toggleBar:first-child {
-	transform: translateY(3px) rotate(45deg);
+	transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .header[data-open='true'] .toggleBar:last-child {
-	transform: translateY(-3px) rotate(-45deg);
+	transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-@media (max-width: 1300px) {
-	.navList {
-		gap: 1rem;
+/* Responsive ---------------------------------------------------------------- */
+
+@media (max-width: 1399px) {
+	.phoneLabel {
+		display: none;
 	}
 }
 
 @media (max-width: 1199px) {
-	.phoneNumber {
+	.verticalRule {
 		display: none;
+	}
+
+	.phoneText {
+		display: none;
+	}
+
+	.phoneIcon {
+		display: grid;
+		place-items: center;
+		width: 2.6rem;
+		height: 2.6rem;
+		border: 1px solid var(--line);
+		border-radius: 50%;
 	}
 }
 
@@ -187,17 +238,17 @@
 		display: none;
 	}
 
-	.toggle {
-		display: grid;
-	}
-
 	.languages {
 		display: none;
 	}
+
+	.toggle {
+		display: grid;
+	}
 }
 
-@media (max-width: 767px) {
-	.header[data-open='true'] {
-		background: var(--bg);
+@media (max-width: 1300px) and (min-width: 1120px) {
+	.navList {
+		gap: 1rem;
 	}
 }

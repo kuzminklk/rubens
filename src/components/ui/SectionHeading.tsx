@@ -1,14 +1,15 @@
 import type {ReactNode} from 'react';
 import Reveal from './Reveal';
+import {toRoman} from './numerals';
 import styles from './SectionHeading.module.css';
 
 type SectionHeadingProps = {
-	/** Two-digit section index, e.g. `03`. */
+	/** Catalogue number, e.g. `03`; numeric input is converted to Roman numerals. */
 	index: string;
-	/** Tiny uppercase section label, e.g. `Направления`. */
+	/** Tiny uppercase section label. */
 	label: string;
 	title: string;
-	/** Second half of the statement, rendered in the accent colour. */
+	/** Second, italic half of the statement. */
 	accent?: string;
 	intro?: string;
 	/** `stack` puts the meta line above the title instead of beside it. */
@@ -17,7 +18,7 @@ type SectionHeadingProps = {
 	children?: ReactNode;
 };
 
-/** Consistent section masthead: numbered index, label and display statement. */
+/** Catalogue section masthead: numeral, label, Prata statement, optional intro. */
 export default function SectionHeading({
 	index,
 	label,
@@ -35,8 +36,10 @@ export default function SectionHeading({
 				className={align === 'stack' ? `${styles.head} ${styles.stack}` : styles.head}
 			>
 				<p className={styles.meta}>
-					<span className={styles.index}>{index}</span>
-					<span className={styles.rule} aria-hidden="true" />
+					<span className={styles.numeral} aria-hidden="true">
+						{toRoman(index)}
+					</span>
+					<span className={styles.metaRule} aria-hidden="true" />
 					<span className={styles.label}>{label}</span>
 				</p>
 				<div className={styles.main}>

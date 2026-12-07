@@ -1,16 +1,14 @@
 /**
- * Shared UI barrel for the Rubens site.
+ * Shared UI barrel for the classical-gallery site.
  *
  * Server components: SectionHeading, PageHero, CtaBand, Breadcrumbs, MapCard,
- * ArtPlate, JsonLd.
+ * JsonLd. Page/section plates come from `@/components/brand` (<Plate>).
  * Client components (`'use client'`): Reveal, Accordion, ContactForm,
  * LanguageSwitcher, MobileMenu.
  */
 export {default as Accordion} from './Accordion';
 export type {AccordionItem} from './Accordion';
 export {default as ArrowIcon} from './ArrowIcon';
-export {default as ArtPlate} from './ArtPlate';
-export type {ArtName} from './ArtPlate';
 export {default as Breadcrumbs} from './Breadcrumbs';
 export type {Crumb} from './Breadcrumbs';
 export {default as ContactForm} from './ContactForm';
@@ -22,3 +20,4 @@ export {default as MobileMenu} from './MobileMenu';
 export {default as PageHero} from './PageHero';
 export {default as Reveal} from './Reveal';
 export {default as SectionHeading} from './SectionHeading';
+export {toRoman} from './numerals';

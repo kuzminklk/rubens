@@ -1,117 +1,115 @@
 .mark {
 	display: inline-flex;
 	align-items: center;
-	gap: var(--mark-gap);
 	color: var(--fg);
 	font-style: normal;
 	line-height: 1;
-	text-transform: uppercase;
 }
 
 .sm {
-	--mark-seal: 1.75rem;
-	--mark-word: 0.95rem;
-	--mark-gap: var(--space-2);
+	--mark-word: 0.9375rem;
+	--mark-rule-gap: 0.35rem;
+	--mark-micro: 0.5625rem;
+	--mark-seal: 2rem;
 }
 
 .md {
-	--mark-seal: 2.5rem;
-	--mark-word: 1.35rem;
-	--mark-gap: var(--space-3);
+	--mark-word: 1.25rem;
+	--mark-rule-gap: 0.45rem;
+	--mark-micro: 0.625rem;
+	--mark-seal: 2.75rem;
 }
 
 .lg {
-	--mark-seal: 3.75rem;
-	--mark-word: 2.15rem;
-	--mark-gap: var(--space-4);
+	--mark-word: 2rem;
+	--mark-rule-gap: 0.65rem;
+	--mark-micro: 0.6875rem;
+	--mark-seal: 4rem;
 }
 
 .inverse {
 	color: var(--fg-inverse);
+	--mark-rule: rgb(242 237 227 / 32%);
+}
+
+.ink {
+	--mark-rule: rgb(20 18 16 / 26%);
 }
 
 .accent {
 	color: var(--accent);
+	--mark-rule: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
-.seal {
-	flex: none;
+.sealSize {
 	width: var(--mark-seal);
-	height: auto;
-	overflow: visible;
-	transition: transform var(--dur) var(--ease-spring);
+	height: var(--mark-seal);
 }
 
-.mark:hover .seal {
-	transform: rotate(-5deg);
+.layoutWordmark {
+	gap: 0;
 }
 
-.ring {
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 1;
+.layoutSeal {
+	justify-content: center;
 }
 
-.ringDashed {
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 0.8;
-	stroke-dasharray: 2 3.2;
-	opacity: 0.55;
-}
-
-.monogram {
-	fill: currentColor;
-}
-
-.leg {
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 6;
-	stroke-linecap: butt;
-}
-
-.dot {
-	fill: var(--accent-2);
-	stroke: currentColor;
-	stroke-width: 1.4;
-}
-
-.seal .dot {
-	transform: translate(2.4px, -0.6px);
+/* Wordmark layout: type — rule — catalogue line. */
+.wordmark {
+	min-width: 0;
 }
 
 .wordBlock {
 	display: grid;
-	gap: 0.3em;
-	text-align: left;
+	gap: var(--mark-rule-gap);
+	justify-items: stretch;
 }
 
 .wordmark {
-	font-family: var(--font-brand);
+	font-family: var(--font-display);
 	font-size: var(--mark-word);
-	font-weight: 600;
-	line-height: 0.9;
-	letter-spacing: 0.05em;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+.rule {
+	display: block;
+	width: 100%;
+	height: 1px;
+	background: var(--mark-rule);
 }
 
 .microline {
-	color: currentColor;
-	font-family: var(--font-brand);
-	font-size: calc(var(--mark-word) * 0.36);
-	font-weight: 400;
-	line-height: 1;
-	letter-spacing: var(--tracking-micro);
-	opacity: 0.62;
+	font-family: var(--font-body);
+	font-size: var(--mark-micro);
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: var(--tracking-wide);
+	text-transform: uppercase;
+	opacity: 0.72;
 	white-space: nowrap;
 }
 
-.sm .microline {
-	display: none;
+/* Vertical lockup: seal above the wordmark block. */
+.layoutLockup {
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-3);
+	text-align: center;
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.mark:hover .seal {
-		transform: none;
+.layoutLockup .wordBlock {
+	justify-items: center;
+}
+
+.layoutLockup .rule {
+	width: min(100%, 12rem);
+}
+
+@media (max-width: 26rem) {
+	.md {
+		--mark-word: 1.0625rem;
 	}
 }

@@ -1,5 +1,5 @@
 .channels {
-	border-top: 1px solid var(--line);
+	border-top: 1px solid var(--line-strong);
 }
 
 .channelsHead {
@@ -7,7 +7,9 @@
 	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 	align-items: end;
 	gap: clamp(1.5rem, 4vw, 4rem);
-	margin-bottom: clamp(2rem, 4vw, 3rem);
+	margin-bottom: clamp(2.5rem, 5vw, 4rem);
+	padding-bottom: var(--space-4);
+	border-bottom: 1px solid var(--line-strong);
 }
 
 .sectionTitle {
@@ -15,6 +17,7 @@
 	font-weight: 400;
 	font-size: var(--text-h2);
 	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-display);
 	text-transform: uppercase;
 	color: var(--fg);
 }
@@ -22,7 +25,7 @@
 .sectionNote {
 	max-width: 44ch;
 	font-size: var(--text-small);
-	line-height: 1.6;
+	line-height: 1.7;
 	color: var(--fg-muted);
 }
 
@@ -44,17 +47,18 @@
 }
 
 .channelLabel {
-	font-family: var(--font-brand);
+	font-family: var(--font-body);
 	font-size: var(--text-nano);
-	letter-spacing: var(--tracking-micro);
+	font-weight: 500;
+	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 	color: var(--fg-muted);
 }
 
 .channelValue {
 	font-family: var(--font-display);
-	font-size: clamp(1.05rem, 1.6vw, 1.45rem);
-	line-height: 1.25;
+	font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+	line-height: 1.3;
 	text-decoration: none;
 	color: var(--fg);
 	overflow-wrap: anywhere;
@@ -69,7 +73,7 @@
 	max-width: 56ch;
 	margin-top: var(--space-5);
 	font-size: var(--text-small);
-	line-height: 1.6;
+	line-height: 1.7;
 	color: var(--fg-muted);
 }
 
@@ -80,7 +84,7 @@
 
 .visitLayout {
 	display: grid;
-	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
 	gap: clamp(2rem, 5vw, 5rem);
 	align-items: start;
 }
@@ -96,12 +100,13 @@
 	margin-top: var(--space-3);
 	font-family: var(--font-display);
 	font-size: var(--text-h3);
-	line-height: 1.2;
+	line-height: 1.25;
 	color: var(--fg);
 }
 
 .addressNote {
 	font-size: var(--text-small);
+	line-height: 1.7;
 	color: var(--fg-muted);
 }
 
@@ -114,22 +119,26 @@
 }
 
 .hoursLabel {
-	font-family: var(--font-brand);
+	font-family: var(--font-body);
 	font-size: var(--text-nano);
-	letter-spacing: var(--tracking-micro);
+	font-weight: 500;
+	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 	color: var(--fg-muted);
 }
 
 .hoursValue {
-	font-size: var(--text-body);
+	font-family: var(--font-accent);
+	font-size: var(--text-caption);
+	font-style: italic;
+	line-height: var(--leading-caption);
 	color: var(--fg);
 }
 
 .hoursNote {
 	margin-top: var(--space-2);
 	font-size: var(--text-small);
-	line-height: 1.6;
+	line-height: 1.7;
 	color: var(--fg-muted);
 }
 
@@ -138,12 +147,12 @@
 }
 
 .enquiry {
-	border-top: 1px solid var(--line);
+	border-top: 1px solid var(--line-strong);
 }
 
 .enquiryLayout {
 	display: grid;
-	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
 	gap: clamp(2rem, 5vw, 5rem);
 	align-items: start;
 }
@@ -152,7 +161,7 @@
 	display: grid;
 	gap: var(--space-5);
 	align-content: start;
-	max-width: 34ch;
+	max-width: 36ch;
 }
 
 .social {
@@ -163,16 +172,17 @@
 }
 
 .socialLabel {
-	font-family: var(--font-brand);
+	font-family: var(--font-body);
 	font-size: var(--text-nano);
-	letter-spacing: var(--tracking-micro);
+	font-weight: 500;
+	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 	color: var(--fg-muted);
 }
 
 .socialNote {
 	font-size: var(--text-small);
-	line-height: 1.6;
+	line-height: 1.7;
 	color: var(--fg-soft);
 }
 
@@ -185,25 +195,33 @@
 }
 
 .socialLink {
-	font-size: var(--text-small);
+	font-family: var(--font-accent);
+	font-size: var(--text-caption);
+	font-style: italic;
 	color: var(--fg);
+	text-decoration: none;
+	border-bottom: 1px solid var(--line);
+	padding-bottom: 1px;
 }
 
-.privacyLink {
+.socialLink:hover {
+	color: var(--accent);
+}
+
+.legalLine {
 	font-size: var(--text-micro);
-	line-height: 1.7;
+	line-height: 1.8;
 	color: var(--fg-muted);
 }
 
-.privacyLink a {
+.legalLine a {
 	color: var(--fg-soft);
 }
 
 .formColumn {
 	min-width: 0;
 	padding: clamp(1.25rem, 3vw, 2.5rem);
-	background: var(--bg-alt);
-	border: 1px solid var(--line);
+	border: 1px solid var(--line-strong);
 }
 
 @media (max-width: 1024px) {

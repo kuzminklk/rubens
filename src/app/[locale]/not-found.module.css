@@ -1,31 +1,33 @@
 .wrap {
-	position: relative;
 	display: grid;
-	align-items: center;
-	min-height: 70vh;
-	padding-block: clamp(3rem, 8vw, 7rem);
-	overflow: hidden;
+	align-items: start;
+	padding-block: clamp(2.5rem, 6vw, 5rem);
+	border-top: 1px solid var(--line-strong);
 }
 
 .inner {
 	display: grid;
-	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-	align-items: center;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	align-items: start;
 	gap: clamp(2rem, 6vw, 6rem);
 }
 
-.copy {
+.plaque {
 	display: grid;
 	gap: var(--space-4);
 	align-content: start;
+	max-width: 30rem;
+	padding: clamp(1.5rem, 4vw, 2.5rem);
+	border: 1px solid var(--line-strong);
 }
 
 .code {
-	font-family: var(--font-brand);
-	font-size: var(--text-micro);
-	letter-spacing: var(--tracking-label);
-	text-transform: uppercase;
+	font-family: var(--font-accent);
+	font-size: var(--text-h3);
+	font-style: italic;
+	line-height: 1;
 	color: var(--accent);
+	font-variant-numeric: oldstyle-nums;
 }
 
 .title {
@@ -33,42 +35,28 @@
 	font-weight: 400;
 	font-size: var(--text-display);
 	line-height: var(--leading-display);
-	letter-spacing: -0.015em;
+	letter-spacing: var(--tracking-display);
 	text-transform: uppercase;
 	color: var(--fg);
 }
 
 .description {
-	max-width: 46ch;
+	max-width: 44ch;
 	font-size: var(--text-lead);
-	line-height: 1.5;
+	line-height: 1.6;
 	color: var(--fg-soft);
 }
 
 .actions {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--space-3);
-	margin-top: var(--space-3);
+	align-items: center;
+	gap: var(--space-4);
+	margin-top: var(--space-2);
 }
 
-.art {
-	padding: var(--space-3);
-	border: 1px solid var(--line-strong);
-	background: var(--bg-alt);
-	transform: rotate(-2deg);
-}
-
-.stamp {
-	position: absolute;
-	right: var(--gutter);
-	bottom: clamp(1rem, 4vw, 3rem);
-	font-family: var(--font-script);
-	font-size: clamp(1.5rem, 3vw, 2.5rem);
-	line-height: 1;
-	color: var(--accent);
-	opacity: 0.55;
-	transform: rotate(-6deg);
+.plateWrap {
+	min-width: 0;
 }
 
 @media (max-width: 900px) {
@@ -76,12 +64,8 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.art {
+	.plaque {
 		order: -1;
-		max-width: 22rem;
-	}
-
-	.stamp {
-		display: none;
+		max-width: none;
 	}
 }

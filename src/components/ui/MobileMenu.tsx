@@ -14,9 +14,11 @@ type MobileMenuProps = {
 	id: string;
 };
 
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
 /**
- * Full-height navigation panel for small screens. Locks page scroll, traps
- * Tab focus inside the panel, closes on Escape and restores focus on close.
+ * Full-height navigation plate for small screens. Locks page scroll, traps Tab
+ * focus inside the panel, closes on Escape and restores focus on close.
  */
 export default function MobileMenu({open, onClose, id}: MobileMenuProps) {
 	const t = useTranslations();
@@ -111,14 +113,14 @@ export default function MobileMenu({open, onClose, id}: MobileMenuProps) {
 						{mainNav.map((item, index) => (
 							<li key={item.key}>
 								<Link href={item.href} className={styles.navLink} onClick={onClose}>
-									<span className={styles.navIndex}>
-										{String(index + 1).padStart(2, '0')}
+									<span className={styles.navIndex} aria-hidden="true">
+										{ROMAN[index] ?? String(index + 1).padStart(2, '0')}
 									</span>
 									<span className={styles.navLabel}>
 										{t(`nav.${item.key}`)}
 									</span>
 									<ArrowIcon
-										size={16}
+										size={14}
 										direction="e"
 										className={styles.navArrow}
 									/>
@@ -129,13 +131,11 @@ export default function MobileMenu({open, onClose, id}: MobileMenuProps) {
 				</nav>
 
 				<div className={styles.foot}>
-					<Link
-						href="/contact"
-						className={`btn btn--primary ${styles.cta}`}
-						onClick={onClose}
-					>
-						{common('ctaSelect')}
-						<ArrowIcon />
+					<Link href="/contact" className={styles.cta} onClick={onClose}>
+						<span>{common('ctaSelect')}</span>
+						<span className={styles.ctaCircle} aria-hidden="true">
+							<ArrowIcon size={14} />
+						</span>
 					</Link>
 
 					<div className={styles.contact}>

@@ -1,173 +1,138 @@
-# Rubens — typography
+# Rubens — typography (v2, The Classical Gallery)
 
-Status: v1 · 2026-12-07 · owner: designer · approver: Lead.
-Implementation contract for type in the «art of travel» identity. Tokens live in
+Status: v2 · 2026-12-07 · owner: designer · approver: Lead.
+Implementation contract for type in the classical museum-catalogue identity. Tokens live in
 `src/styles/tokens.css`; shared classes in `src/styles/components.css`; fonts are loaded by
 `next/font/google` in `src/app/[locale]/layout.tsx` and self-hosted in the build.
-Related: [visual-language.md](visual-language.md), [ADR 0006](../decisions/0006-next-font-google-typography.md),
+Related: [visual-language.md](visual-language.md), [gallery-plates.md](gallery-plates.md),
+[ADR 0006](../decisions/0006-next-font-google-typography.md),
 punctuation policy in [translation notes](../content/translation-notes.md#8-typography-and-punctuation).
 
-## 1. Four voices, four jobs
+## 1. Three voices, three jobs
 
-The identity uses exactly four typefaces. Each one has one job; do not mix jobs.
+| Family                 | Job                                                                        | Loaded                  | Token            | Fallback                               |
+| ---------------------- | -------------------------------------------------------------------------- | ----------------------- | ---------------- | -------------------------------------- |
+| **Prata**              | Display serif: headlines, wordmark, plate titles, catalogue numbers        | 400                     | `--font-display` | `'Prata', 'Times New Roman', serif`    |
+| **Cormorant Garamond** | Classical accent serif: one-word accents, quotes, captions, large numerals | 400/500 normal + italic | `--font-accent`  | `'Cormorant Garamond', Georgia, serif` |
+| **Golos Text**         | Body, interface, small-caps labels                                         | 400/500/600             | `--font-body`    | `'Golos Text', 'Arial', sans-serif`    |
 
-| Family         | Job                                 | Loaded             | Token            | Fallback                            |
-| -------------- | ----------------------------------- | ------------------ | ---------------- | ----------------------------------- |
-| **Prata**      | Display serif: headlines, quotes    | `400`              | `--font-display` | `'Prata', 'Times New Roman', serif` |
-| **Unbounded**  | Brand/UI: wordmark, buttons, labels | variable `100–900` | `--font-brand`   | `'Unbounded', 'Arial', sans-serif`  |
-| **Golos Text** | Body and interface copy, numbers    | `400 500 600 700`  | `--font-body`    | `'Golos Text', 'Arial', sans-serif` |
-| **Caveat**     | Handwritten annotations only        | variable `400–700` | `--font-script`  | `'Caveat', cursive`                 |
+All three are loaded with `subsets: ['cyrillic', 'latin']` and `display: 'swap'`; the generated
+variables (`--font-prata`, `--font-cormorant`, `--font-golos`) are placed on `<html>` by the
+locale layout and wrapped by the tokens above. Components use the tokens, never family names.
 
-All four are loaded with `subsets: ['cyrillic', 'latin']` and `display: 'swap'`; the generated
-CSS variables (`--font-prata`, `--font-unbounded`, `--font-golos`, `--font-caveat`) are placed
-on `<html>` by the locale layout. The tokens above already wrap them, so components use
-`var(--font-display)` / `var(--font-brand)` / `var(--font-body)` / `var(--font-script)` and
-never a family name.
+**Removed with v2:** Unbounded and Caveat are no longer loaded. There are no handwritten
+annotations, no chunky display sans. `--font-brand` and `--font-script` are temporary transition
+aliases (display/accent stacks) and are deleted once no page references them.
 
 Rules:
 
-- **No italic anywhere.** No italic file is loaded; synthetic italic is forbidden. Emphasis is
-  carried by Prata size, crimson colour, or a Caveat note — not by slanting Golos.
-- **No fifth font, no icon font.** Icons are inline SVG (`src/components/ui/*Icon.tsx`) or brand
-  illustrations.
-- **No CDN.** `next/font/google` downloads at build time and self-hosts; there is no runtime
-  request to Google. Regenerating the OG images downloads the same families (OFL) into
-  `.cache/og-fonts` — see [§8](#8-assets-and-regeneration).
+- **Prata is the only display voice.** All headlines are Prata 400, uppercase, tight leading.
+- **Cormorant italic is an accent, not a body font.** One-word accents, quotes, plate captions,
+  catalogue numerals, italic lines in black rooms. Never paragraphs, buttons or labels.
+- **No italic Prata / no synthetic italic.** Cormorant italic is a real loaded face.
+- **No fifth family, no icon font.** UI glyphs are inline SVG.
 
 ## 2. Type scale (only these sizes)
 
-Sizes are fluid `clamp()` tokens. Page CSS modules may set `font-size` only from these tokens
-(or `min()` of a token and a viewport value, e.g. `font-size: min(var(--text-hero), 9vw)`).
+| Token            | Size (mobile → desktop) | Line height              | Use                                    |
+| ---------------- | ----------------------- | ------------------------ | -------------------------------------- |
+| `--text-hero`    | `2.75rem → 8.5rem`      | `--leading-display` .92  | One `h1` per page; hero plate headline |
+| `--text-display` | `2.25rem → 4.75rem`     | `--leading-display` .92  | Section/black-room titles, `.display`  |
+| `--text-h2`      | `1.9rem → 3.25rem`      | `--leading-heading` 1.04 | `.section-heading__title`, h2          |
+| `--text-h3`      | `1.4rem → 1.875rem`     | `--leading-heading` 1.04 | Plate/card titles, h3                  |
+| `--text-h4`      | `1.125rem → 1.375rem`   | `--leading-heading` 1.04 | Small headings, meta groups            |
+| `--text-lead`    | `1.125rem → 1.3125rem`  | `--leading-body` 1.7     | Intro paragraphs                       |
+| `--text-body`    | `1rem → 1.0625rem`      | `--leading-body` 1.7     | Default body (`body`)                  |
+| `--text-caption` | `1.0625rem → 1.25rem`   | `--leading-caption` 1.45 | Cormorant plate captions / credits     |
+| `--text-small`   | `0.875rem`              | 1.5                      | Notes, legal, form hints               |
+| `--text-micro`   | `0.75rem`               | 1.3                      | Small-caps labels, buttons, tags       |
+| `--text-nano`    | `0.6875rem`             | 1.4                      | Catalogue meta, plate numbers, codes   |
 
-| Token            | Size (mobile → desktop) | Line height              | Use                                     |
-| ---------------- | ----------------------- | ------------------------ | --------------------------------------- |
-| `--text-hero`    | `2.9rem → 8.25rem`      | `--leading-display` .94  | One `h1` per page, Prata caps           |
-| `--text-display` | `2.4rem → 5.5rem`       | `--leading-display` .94  | Section titles, CTA bands, `.display`   |
-| `--text-h2`      | `2rem → 3.75rem`        | `--leading-heading` 1.06 | Sub-section `h2`                        |
-| `--text-h3`      | `1.35rem → 1.9rem`      | `--leading-heading` 1.06 | Card titles, FAQ questions              |
-| `--text-h4`      | `1.05rem → 1.25rem`     | `--leading-heading` 1.06 | Small headings, form groups             |
-| `--text-lead`    | `1.125rem → 1.375rem`   | `--leading-body` 1.62    | Intro paragraphs under a headline       |
-| `--text-body`    | `1rem → 1.125rem`       | `--leading-body` 1.62    | Default body copy (`body`)              |
-| `--text-small`   | `0.9375rem` (15 px)     | 1.5–1.6                  | Captions, notes, legal text, form hints |
-| `--text-micro`   | `0.75rem` (12 px)       | 1.2–1.4                  | Eyebrows, tags, labels, buttons         |
-| `--text-nano`    | `0.6875rem` (11 px)     | 1.2–1.4                  | Mono read-outs, scroll cue, stamps      |
+Tracking: `--tracking-label` `0.18em` for small-caps labels/buttons,
+`--tracking-wide` `0.24em` for micro-lines/read-outs, `--tracking-display` `-0.01em` for large
+Prata headings. Never track lowercase body copy.
 
-Tracking tokens: `--tracking-label: 0.14em` (section eyebrows, form labels),
-`--tracking-micro: 0.18em` (ticker, mono read-outs, stamp micro-lines). Tracking applies to
-**uppercase micro/small text only**; large display headlines use negative tracking
-(`.display` −0.015em, `.hero-title` −0.02em) and Cyrillic lowercase body copy never gets
-positive tracking.
+## 3. Prata — display
 
-## 3. Prata — the gallery voice
+- Uppercase headlines; sentence case only for the short footer tagline and quotes.
+- `--leading-display: .92` for hero/display, `--leading-heading: 1.04` for multi-line h2/h3.
+- `text-wrap: balance` on `h1–h4` and `.display` / `.section-heading__title`.
+- **Hero safety:** the Russian word «ПУТЕШЕСТВОВАТЬ» is 10.694 em wide in Prata. A full-width
+  hero headline at 360 px will overflow if set at the 2.75 rem minimum — use the classical
+  two-line device (line 2 at `0.8em`) or cap with `min(var(--text-hero), 7.6vw)`; verify the
+  longest word in ru/be/en at 360/768/1440 before shipping.
+- Punctuation: typographic quotes «…» / “…” and spaced em dash — see
+  [translation notes §8](../content/translation-notes.md#8-typography-and-punctuation).
 
-- **Case:** all caps for headlines. Sentence case is allowed only for short quotes and the
-  footer tagline.
-- **Size:** display headlines are large (`--text-hero` / `--text-display`); h2/h3 use the
-  heading tokens. Never use Prata below 1.05 rem.
-- **Leading:** `--leading-display: 0.94` for hero/display; `--leading-heading: 1.06` for
-  multi-line h2/h3. Do not add line-height outside those tokens.
-- **Tracking:** no positive letter-spacing; `-0.015em`…`-0.025em` on very large sizes only.
-- **Balance:** `text-wrap: balance` is set on `h1–h4`; write line breaks manually only when the
-  design requires two deliberate lines (hero, CTA band).
-- **Punctuation:** typographic quotes «…» / “…” and a spaced em dash — never straight quotes or
-  hyphens-as-dashes. See the punctuation table in
-  [translation notes](../content/translation-notes.md#8-typography-and-punctuation).
-- Headlines are content, not decoration: they live in `messages/*.json`; the only fixed
-  display strings allowed in code are the brand name and decorative Latin labels.
+## 4. Cormorant Garamond — accent and caption
 
-Classes: `.hero-title` (hero `h1`), `.display` (section/CTA titles). Base `h1–h4` already set
-Prata 400 + `--leading-heading`; add the size token in the section module.
+- **Accents:** `.accent-italic` — one or two words in italic, gallery red on ivory, **gilt in
+  black rooms** (red is 2.2:1 on ink and must never carry text there). Typical use: the second
+  half of a black-room headline, a one-word emphasis inside a Prata title.
+- **Quotes:** `.quote` / `blockquote` — italic Cormorant, light weight, generous measure.
+- **Captions:** `.plate__caption-title` / `.caption` — italic Cormorant at `--text-caption`,
+  normal case, colour `--fg` (caption) / `--fg-muted` (secondary). The text is the museum label
+  `Artist, Title, year` from `art.caption`.
+- **Numerals:** `.numeral` — italic Cormorant for section numbers and catalogue plates;
+  `--sm` for inline numbers, `--muted` for quiet contexts. Old-style figures are enabled where
+  the layout supports them.
+- Cormorant runs small: its 17–20 px captions read like 15–17 px Golos; do not go below
+  `--text-caption`.
 
-## 4. Unbounded — the chunky brand voice
+## 5. Golos Text — body and labels
 
-- **Case:** always uppercase, always tracked (`--tracking-label` for labels, `.18em` for
-  read-outs). Never use it for paragraphs.
-- **Wordmark / lockup:** `<RubensMark />` renders the wordmark and the seal. Sizes:
-  `sm` seal 1.75 rem + word 0.95 rem (micro-line hidden), `md` 2.5 rem + 1.35 rem,
-  `lg` 3.75 rem + 2.15 rem. The micro-line `VOLKOVYSK · SINCE 2012` is 36% of the wordmark
-  size at `--tracking-micro`, opacity 0.62. Never re-type the wordmark in a section; always
-  import `RubensMark`.
-- **Buttons:** `.btn` — 0.8125 rem / 500 / 0.08em; `.btn--small` 0.6875 rem.
-- **Labels:** `.eyebrow` (0.75 rem / 500 / 0.14em / `--fg-muted`), `.mono-label`
-  (0.6875 rem / 0.18em / tabular numerals), `.tag` (0.625 rem / 0.12em).
-- **Numerals:** big section numbers (`01`, `02`) use Unbounded; give the elements
-  `font-variant-numeric: tabular-nums` when numbers appear in columns.
-- **Weights:** 500 for labels, 600 for the wordmark and ticket/stamp text, 700 for buttons and
-  the OG wordmark. Light weights (100–300) are not used in the system.
+- Default `body` at `--text-body`, `400`, `--leading-body: 1.7`; secondary `--fg-soft`.
+- **Measure:** 45–50 characters (`max-width: 46–50ch`, `.container--narrow` for long pages);
+  `p { text-wrap: pretty; }`.
+- **Small-caps labels:** `.label` — Golos 500, `--text-micro`, `--tracking-label`, uppercase,
+  `--fg-muted`. Variants `--accent` (gallery red) and `--gilt` (gilt-deep). `--rule` adds a
+  1.75 rem hairline before the label.
+- Buttons: `.btn` base uses Golos 500, `--text-micro`, `--tracking-label`, uppercase. No bold
+  display sans.
+- Numerals in meta rows (dates, phones, codes) use tabular figures where aligned columns occur.
+- Phone numbers and e-mail addresses stay in Golos body for legibility/copying.
 
-## 5. Golos Text — the warm, legible body
+## 6. Cyrillic, Belarusian and locale rules
 
-- Default `body` font at `--text-body`, `400`, `--leading-body: 1.62`.
-- Secondary text (`--fg-soft`), captions (`--text-small`), form hints (`--field-hint`) stay in
-  Golos; UI never switches to Prata or Unbounded for body copy.
-- **Measure:** 45–50 characters, max ~46–50 ch (`max-width: 46ch` on intros, or
-  `.container--narrow`). `p { text-wrap: pretty; }`.
-- **Weights:** 500 for inline lead-ins and table headers, 600 for form labels, 700 only for
-  short emphasis. Never use faux-bold beyond loaded weights.
-- Phone numbers and e-mail addresses render in Golos body, not Unbounded (they must be easy to
-  read and copy): e.g. footer `.secondaryNumber` resets to `--font-body`.
+- All three families ship Cyrillic (`U+0400–045F`), including Belarusian **ў**, **і**, **ё**, and
+  Latin. No extra subsets are loaded.
+- Belarusian typographic apostrophe `’` (U+2019): `сям’і`, `з’ездзіць`; never `'`.
+- Russian/Belarusian: «ёлочки», spaced em dash, lowercase months, 24-hour clock, `пн–пт`.
+  English: “curly double quotes”, en-dash ranges. Full table in
+  [translation notes §8](../content/translation-notes.md#8-typography-and-punctuation).
+- CSS `text-transform: uppercase` only on labels, buttons, tags and display headings — never on
+  translations themselves. Test every headline in all three locales at 360 px.
+- No letter-spacing on lowercase Cyrillic prose.
 
-## 6. Caveat — the human hand
+## 7. Assets and regeneration
 
-- **Job:** annotations, notes, arrows and loose captions. Maximum **two Caveat moments per
-  page**; never body copy, never a button, never a heading.
-- `.script` — plain note: `clamp(1.5rem, 3vw, 2.25rem)`, weight 500, `--leading-script` 1.05,
-  colour `--accent`. `.annotation` — the same voice with a `-2deg` tilt.
-- Keep notes short (3–8 words), often with a hand-drawn `ArrowDoodle` nearby. On parchment the
-  crimson script is 5.3:1 (AA); on ink plates use `--accent-2` (8.2:1) instead.
-- Rotation: `-2deg` for `.annotation`, up to `-4deg` for a standalone note in a module. Never
-  rotate a note by more than 5°.
-
-## 7. Cyrillic, Belarusian and language-specific rules
-
-- All four families ship Cyrillic (`U+0400–045F`) — including Belarusian **ў**, **і**, **ё** —
-  and Latin. Do not load extra subsets.
-- Belarusian uses the typographic apostrophe `’` (U+2019): `сям’і`, `з’ездзіць`. Never a
-  straight `'`.
-- Russian/Belarusian: «ёлочки», spaced em dash, lowercase months, 24-hour clock, `пн–пт`
-  (`Mon–Fri` in English). English: “curly double quotes”, en dash ranges (`7–14 nights`).
-  Full table in [translation notes §8](../content/translation-notes.md#8-typography-and-punctuation).
-- Do not uppercase-translate copy to fake the brand look; the source strings decide case. The
-  only allowed transformation is CSS `text-transform: uppercase` on user-facing labels and
-  headings where the design calls for it (labels, `.display`, `.hero-title`).
-- Avoid `letter-spacing` on long Cyrillic lowercase runs; it degrades the word shapes.
-- Long Russian/Belarusian words must fit: test every display headline in `be` and `en` at 360 px
-  before signing off a section. German-style hyphenation is not used; break lines by hand only
-  where the design allows.
-
-## 8. Assets and regeneration
-
-| Asset              | Source                                                     | Notes                                                         |
-| ------------------ | ---------------------------------------------------------- | ------------------------------------------------------------- |
-| Webfonts           | `next/font/google` at build time                           | Self-hosted, no runtime CDN                                   |
-| OG type            | `scripts/generate-og.py` (Prata, Unbounded, Golos, Caveat) | Cached in `.cache/og-fonts`; `OG_FONT_DIR` for offline builds |
-| Brand SVG wordmark | `<RubensMark>` uses the live webfonts                      | Favicon/OG use vector monogram, not type                      |
-| Font licences      | SIL Open Font License 1.1                                  | See [image-credits.md](image-credits.md)                      |
-
-Regenerate the social cards after a copy or type change:
+| Asset         | Source                           | Notes                                                                                                                           |
+| ------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Webfonts      | `next/font/google` at build time | Prata, Cormorant Garamond, Golos Text — self-hosted, no runtime CDN                                                             |
+| OG type       | `scripts/generate-og.py`         | Prata wordmark/tagline, Cormorant italic caption, Golos labels; fonts cached in `.cache/og-fonts` (gitignored) or `OG_FONT_DIR` |
+| Wordmark/seal | `<RubensMark>` / `<Seal>`        | Seal is vector geometry, independent of fonts                                                                                   |
 
 ```bash
-python3 scripts/generate-og.py        # writes public/og/{ru,be,en}.png
-python3 scripts/generate-brand-assets.py
+python3 scripts/generate-og.py             # regenerate OG cards (downloads OFL fonts once)
+python3 scripts/generate-brand-assets.py   # seal favicon/icons/grain
 ```
 
-Do not commit `.cache/og-fonts`, `.next` or local screenshots. The committed PNGs are the
-deliverable; the scripts reproduce them byte-for-byte on the same Pillow version.
+Do not commit `.cache/og-fonts`, `.next` or screenshots. Licence notices:
+[image-credits.md §3](image-credits.md#3-fonts-self-hosted-via-nextfontgoogle-sil-ofl-11).
 
-## 9. Do / don't
+## 8. Do / don't
 
 **Do**
 
-- Use Prata for every editorial headline, Unbounded for every brand/UI label, Golos for
-  everything a visitor reads in a sentence, Caveat for at most two annotations per page.
-- Use the size tokens; take the mobile size and the desktop size from the same token.
-- Test all three locales side by side: Belarusian lines are often longer than Russian.
-- Keep the punctuation typographic — quotes, apostrophes, dashes, ranges.
+- One Prata display voice, one Cormorant accent voice, one Golos body/label voice.
+- Use the size tokens; test mobile and desktop from the same token.
+- Keep labels upper-case and tracked; keep body sentence-case and untracked.
+- Put plate captions in Cormorant italic with the museum-label data from `art.ts`.
 
 **Don't**
 
-- Don't use Prata in buttons, tags or body copy; don't use Unbounded for sentences.
-- Don't introduce italics, faux bold, letter-spaced lowercase Cyrillic, or a fifth family.
-- Don't write headlines by hand in a component (except the brand name/decorative Latin labels).
-- Don't use straight quotes, hyphens instead of dashes or ASCII ellipsis.
-- Don't set type with fixed `px` values outside the tokens.
+- Don't use Unbounded, Caveat, handwritten fonts or a fake italic.
+- Don't set Cormorant paragraphs, buttons or labels; don't use Prata for body text.
+- Don't put gallery-red text on ink; don't use gilt for reading text.
+- Don't hand-write headlines in components (except the brand name/decorative Latin labels).
+- Don't use straight quotes, hyphens as dashes or ASCII ellipses.

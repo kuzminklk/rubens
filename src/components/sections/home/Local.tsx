@@ -1,8 +1,9 @@
 import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {sectionIds} from '@/lib/site';
-import {ArrowIcon} from '@/components/ui';
-import {Bird, Deer, Mountains, Postmark} from './BrandArt';
+import {ArrowIcon, SectionHeading} from '@/components/ui';
+import {Plate} from '@/components/brand';
+import {ART} from '@/content/art';
 import styles from './Local.module.css';
 
 type Place = {
@@ -11,9 +12,9 @@ type Place = {
 };
 
 /**
- * Local teaser: Volkovysk and its surroundings on an inverse ink surface.
- * The section is the home page's "stay close" counterpoint to the far-away
- * destinations above.
+ * Black room for the region: Napoleon Orda's Hniezno lithograph as a plate in
+ * ivory hairlines, with the three nearby places as catalogue rows and a quiet
+ * circular CTA to the excursions page.
  */
 export default async function Local() {
 	const t = await getTranslations('local');
@@ -21,53 +22,45 @@ export default async function Local() {
 
 	return (
 		<section id={sectionIds.local} className={`on-ink ${styles.local}`}>
-			<div className={`container ${styles.inner}`}>
-				<header className={styles.head}>
-					<p className={styles.meta}>
-						<span className={styles.index}>{t('index')}</span>
-						<span className={styles.rule} aria-hidden="true" />
-						<span className={styles.label}>{t('label')}</span>
-					</p>
-					<div className={styles.headGrid}>
-						<h2 className={styles.title}>
-							{t('title')}
-							<span className={styles.accent}> {t('titleAccent')}</span>
-						</h2>
-						<p className={styles.intro}>{t('intro')}</p>
-					</div>
-				</header>
+			<div className="container">
+				<SectionHeading
+					index={t('index')}
+					label={t('label')}
+					title={t('title')}
+					accent={t('titleAccent')}
+					intro={t('intro')}
+				/>
 
 				<div className={styles.layout}>
+					<Plate
+						art={ART.local}
+						variant="room"
+						credit
+						alt=""
+						sizes="(max-width: 58rem) 100vw, 55vw"
+						className={styles.plate}
+					/>
+
 					<div className={styles.copy}>
 						<p className={styles.body}>{t('body')}</p>
-						<div className={styles.actions}>
-							<Link href="/excursions" className={styles.cta}>
-								{t('cta')}
-								<ArrowIcon />
-							</Link>
-						</div>
+
+						<ol role="list" className={styles.places}>
+							{places.map((place, index) => (
+								<li key={place.name} className={styles.place}>
+									<span className={styles.placeNum}>
+										{String(index + 1).padStart(2, '0')}
+									</span>
+									<h3 className={styles.placeName}>{place.name}</h3>
+									<p className={styles.placeText}>{place.text}</p>
+								</li>
+							))}
+						</ol>
+
+						<Link href="/excursions" className={`btn btn--circle ${styles.cta}`}>
+							<span className={styles.ctaLabel}>{t('cta')}</span>
+							<ArrowIcon size={14} />
+						</Link>
 						<p className={styles.note}>{t('note')}</p>
-					</div>
-
-					<ol role="list" className={styles.places}>
-						{places.map((place, index) => (
-							<li key={place.name} className={styles.place}>
-								<span className={styles.placeNum}>
-									{String(index + 1).padStart(2, '0')}
-								</span>
-								<h3 className={styles.placeName}>{place.name}</h3>
-								<p className={styles.placeText}>{place.text}</p>
-							</li>
-						))}
-					</ol>
-				</div>
-
-				<div className={styles.decor} aria-hidden="true">
-					<div className={styles.decorPlate}>
-						<Postmark className={styles.postmark} />
-						<Mountains className={styles.mountains} />
-						<Bird className={styles.bird} />
-						<Deer className={styles.deer} />
 					</div>
 				</div>
 			</div>

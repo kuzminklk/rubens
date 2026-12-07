@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
 			'Travel agency «Rubens» in Volkovysk, Belarus: curated tours, excursions, visa and document help since 2012.',
 		start_url: '/ru',
 		display: 'standalone',
-		background_color: '#f2e9da',
-		theme_color: '#f2e9da',
+		background_color: '#f2ede3',
+		theme_color: '#f2ede3',
 		lang: 'ru',
 		icons: [
 			{src: '/brand/icon.png', sizes: '512x512', type: 'image/png'},

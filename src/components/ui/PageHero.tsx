@@ -1,23 +1,27 @@
 import type {ReactNode} from 'react';
 import Breadcrumbs, {type Crumb} from './Breadcrumbs';
+import {toRoman} from './numerals';
 import styles from './PageHero.module.css';
 
 type PageHeroProps = {
+	/** Catalogue number shown in the meta line, e.g. `II` (numeric input is converted). */
+	numeral?: string;
 	/** Tiny uppercase context line above the title. */
 	eyebrow?: string;
 	title: string;
-	/** Second half of the display title, rendered on its own line in the accent colour. */
+	/** Second, italic line of the title. */
 	accent?: string;
 	lead?: string;
-	/** Short facts or notes shown beside the lead. */
+	/** Catalogue facts shown beside the lead. */
 	aside?: ReactNode;
 	breadcrumbs?: Crumb[];
-	/** Primary actions rendered below the lead. */
+	/** Actions rendered below the lead. */
 	children?: ReactNode;
 };
 
-/** Shared inner-page hero: breadcrumbs, eyebrow, one h1, lead and aside facts. */
+/** Gallery page head: catalogue path, numeral/eyebrow meta, huge Prata h1. */
 export default function PageHero({
+	numeral,
 	eyebrow,
 	title,
 	accent,
@@ -31,12 +35,23 @@ export default function PageHero({
 			<div className="container">
 				<div className={styles.top}>
 					{breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
+					<span className={styles.topRule} aria-hidden="true" />
 				</div>
 
-				{eyebrow ? <p className={`eyebrow ${styles.eyebrow}`}>{eyebrow}</p> : null}
+				{numeral || eyebrow ? (
+					<p className={styles.meta}>
+						{numeral ? (
+							<span className={styles.numeral} aria-hidden="true">
+								{toRoman(numeral)}
+							</span>
+						) : null}
+						{numeral ? <span className={styles.metaRule} aria-hidden="true" /> : null}
+						{eyebrow ? <span className={styles.eyebrow}>{eyebrow}</span> : null}
+					</p>
+				) : null}
 
 				<h1 id="page-title" className={styles.title}>
-					{title}
+					<span className={styles.titleText}>{title}</span>
 					{accent ? (
 						<>
 							{' '}

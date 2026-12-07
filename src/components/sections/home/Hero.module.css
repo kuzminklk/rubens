@@ -1,278 +1,168 @@
 .hero {
-	position: relative;
-	overflow: clip;
-	padding-block: clamp(1.75rem, 3.4vw, 2.75rem) clamp(1.25rem, 2.4vw, 2rem);
 	background-color: var(--bg);
 	background-image: var(--paper-vignette);
 }
 
-.inner {
+/* Wall text ---------------------------------------------------------------- */
+
+.wall {
 	display: grid;
-	gap: clamp(1.15rem, 2.2vw, 2rem);
+	grid-template-rows: auto 1fr auto auto;
+	row-gap: clamp(1.5rem, 3vw, 2.5rem);
+	min-height: clamp(28rem, 54vh, 40rem);
+	padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(2rem, 4vw, 3.5rem);
 }
 
 .topline {
 	display: flex;
-	align-items: center;
+	align-items: baseline;
 	justify-content: space-between;
 	flex-wrap: wrap;
-	gap: var(--space-2) var(--space-5);
+	gap: var(--space-3) var(--space-6);
+}
+
+.eyebrow {
+	flex-wrap: wrap;
 }
 
 .topMeta {
-	display: flex;
-	align-items: center;
-	gap: var(--space-3);
+	display: inline-flex;
+	gap: var(--space-2);
+	white-space: nowrap;
 }
 
-.topDot {
-	width: 5px;
-	height: 5px;
-	border-radius: 50%;
-	background: var(--accent);
-}
-
-/* Display headline -------------------------------------------------------- */
-
+/* Museum-scale headline: Prata all-caps, tight leading. The long second word
+   is fit to the measured 10.8em Prata width so it never overflows at 360. */
 .title {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
+	align-self: end;
+	padding-top: clamp(1.5rem, 4vw, 3rem);
 	font-family: var(--font-display);
-	font-size: clamp(2.2rem, 8.2vw, 8rem);
 	font-weight: 400;
+	font-size: var(--text-hero);
 	line-height: var(--leading-display);
-	letter-spacing: -0.025em;
+	letter-spacing: var(--tracking-display);
 	text-transform: uppercase;
+	color: var(--fg);
 }
 
-.titleLine {
+.titleLine1 {
 	display: block;
 }
 
-.titleLineOffset {
-	/* Editorial per-line hierarchy: the wide word steps down one size and
-	   keeps the offset, so it always stays inside the container. */
-	margin-inline-start: clamp(0rem, 6.5vw, 8rem);
-	font-size: 0.8em;
-	line-height: 0.98;
+.titleLine2 {
+	display: block;
+	font-size: min(
+		var(--text-hero),
+		calc((100vw - 2 * var(--gutter)) / 11),
+		calc(var(--container) / 11)
+	);
 }
 
-/* Copy and collage -------------------------------------------------------- */
+/* Wall text and actions ---------------------------------------------------- */
 
-.main {
+.foot {
 	display: grid;
-	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-	align-items: start;
-	gap: clamp(1.5rem, 4.5vw, 4rem);
-	padding-top: clamp(0.9rem, 1.8vw, 1.5rem);
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+	align-items: end;
+	gap: clamp(1.5rem, 4vw, 4rem);
+	padding-top: clamp(1.25rem, 2.4vw, 2rem);
 	border-top: 1px solid var(--line);
 }
 
 .lead {
 	display: grid;
-	gap: clamp(0.85rem, 1.5vw, 1.3rem);
-}
-
-.note {
-	max-width: 28ch;
-	margin-bottom: 0.15rem;
-	transform: rotate(-1.5deg);
-	transform-origin: left center;
+	gap: var(--space-3);
+	max-width: 46ch;
 }
 
 .description {
-	max-width: 47ch;
 	color: var(--fg-soft);
 	font-size: var(--text-lead);
 	line-height: var(--leading-body);
 }
 
+.note {
+	max-width: 42ch;
+	color: var(--fg-muted);
+	font-size: var(--text-small);
+	line-height: 1.7;
+}
+
 .actions {
 	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-3);
-}
-
-.btnIcon {
-	width: 0.85rem;
-	height: 0.85rem;
-}
-
-.leadFoot {
-	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: var(--space-3) var(--space-5);
-	padding-top: clamp(0.85rem, 1.5vw, 1.25rem);
-	border-top: 1px solid var(--line);
-}
-
-.contacts {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-2) var(--space-5);
-}
-
-.contactLink {
-	font-family: var(--font-brand);
-	font-size: var(--text-nano);
-	letter-spacing: var(--tracking-label);
-	text-transform: uppercase;
-	text-decoration: none;
-	color: var(--fg-muted);
-	transition: color var(--dur) var(--ease);
-}
-
-.contactLink:hover {
-	color: var(--accent);
-}
-
-/* Collage ----------------------------------------------------------------- */
-
-.collage {
-	position: relative;
-	width: 100%;
-	aspect-ratio: 1 / 0.78;
-}
-
-.collage > * {
-	position: absolute;
-}
-
-.sun {
-	top: -2%;
-	right: 1%;
-	width: 54%;
-}
-
-.loop {
-	top: 27%;
-	left: -2%;
-	width: 92%;
-}
-
-.suitcase {
-	z-index: 3;
-	bottom: 3%;
-	left: 1%;
-	width: 40%;
-	transform: rotate(-2deg);
-}
-
-.postcard {
-	z-index: 4;
-	right: 1%;
-	bottom: 20%;
-	width: 30%;
-	transform: rotate(6deg);
-}
-
-.passport {
-	z-index: 5;
-	bottom: 0;
-	left: 33%;
-	width: 17%;
-	transform: rotate(-13deg);
-}
-
-.bear {
-	z-index: 2;
-	right: 15%;
-	bottom: 0;
-	width: 18%;
-}
-
-.sparkle {
-	top: 17%;
-	right: 34%;
-	width: 6%;
-}
-
-.stamp {
-	z-index: 6;
-	top: 6%;
-	left: 0;
-	width: clamp(4.25rem, 7vw, 5.25rem);
-	height: clamp(4.25rem, 7vw, 5.25rem);
-	background: var(--bg);
-}
-
-/* Scroll cue -------------------------------------------------------------- */
-
-.scroll {
-	display: inline-flex;
 	align-items: center;
-	gap: var(--space-2);
-	padding-block: var(--space-1);
-	color: var(--fg-muted);
-	font-family: var(--font-brand);
-	font-size: var(--text-nano);
-	letter-spacing: var(--tracking-micro);
-	text-transform: uppercase;
-	text-decoration: none;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 
-.scroll:hover {
-	color: var(--accent);
+.circle {
+	font-family: var(--font-body);
 }
 
-.scrollIcon {
-	width: 0.55rem;
-	height: auto;
-	transition: transform var(--dur) var(--ease);
+.circleLabel {
+	max-width: 9ch;
+	line-height: 1.35;
 }
 
-.scroll:hover .scrollIcon {
-	transform: translateY(3px);
+.secondary {
+	white-space: nowrap;
 }
 
-/* Responsive -------------------------------------------------------------- */
+/* The painting room -------------------------------------------------------- */
 
-@media (max-width: 48rem) {
-	.topline {
-		flex-direction: column;
-		align-items: flex-start;
+/* Full-bleed treatment of the shared <Plate>: no mat, no frame. The canonical
+   `.plate--full` variant is being added by the designer; this local override
+   keeps the hero flush until then. */
+.roomPlate {
+	margin: 0;
+}
+
+.roomPlate :global(.plate__frame) {
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.roomCaption {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-2) var(--space-5);
+	padding-block: var(--space-4) clamp(1.25rem, 2.5vw, 2rem);
+	border-top: 1px solid var(--line-inverse);
+}
+
+@media (max-width: 58rem) {
+	.wall {
+		min-height: 0;
 	}
 
-	.topline :global(.eyebrow)::before {
-		display: none;
-	}
-}
-
-@media (max-width: 60rem) {
-	.main {
+	.foot {
 		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
 	}
 
-	.collage {
-		width: min(100%, 30rem);
-		aspect-ratio: 1 / 0.78;
-		margin-top: var(--space-2);
+	.actions {
+		justify-content: flex-start;
 	}
 }
 
-@media (max-width: 26rem) {
-	.titleLineOffset {
-		margin-inline-start: 0;
+@media (max-width: 40rem) {
+	.actions {
+		gap: var(--space-5);
 	}
 
-	/* The eyebrow already carries city + since on the smallest screens. */
-	.topMeta {
-		display: none;
-	}
-
-	.topline :global(.eyebrow) {
+	.eyebrow {
 		font-size: var(--text-nano);
 		letter-spacing: 0.1em;
 	}
+}
 
-	.collage {
-		aspect-ratio: 1 / 0.86;
-	}
-
-	.sparkle {
+@media (max-width: 30rem) {
+	/* City and year already live in the eyebrow on the smallest screens. */
+	.topMeta {
 		display: none;
 	}
 }

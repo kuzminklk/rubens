@@ -4,8 +4,8 @@ import type {Locale} from '@/i18n/routing';
 import {pageMetadata} from '@/lib/seo';
 import {CtaBand} from '@/components/ui';
 import Hero from '@/components/sections/home/Hero';
+import IndexStrip from '@/components/sections/home/IndexStrip';
 import HomeJsonLd from '@/components/sections/home/HomeJsonLd';
-import Ticker from '@/components/sections/home/Ticker';
 import Manifesto from '@/components/sections/home/Manifesto';
 import Formats from '@/components/sections/home/Formats';
 import DestinationsPreview from '@/components/sections/home/DestinationsPreview';
@@ -31,9 +31,10 @@ export async function generateMetadata({params}: HomePageProps): Promise<Metadat
 }
 
 /**
- * Home page — the editorial landing: hero, ticker, manifesto, formats,
- * destinations, trust, process, local teaser, FAQ teaser and the closing
- * call-to-action band.
+ * Home page — a small gallery of journeys: a museum-scale hero with the Rubens
+ * landscape plate, a catalogue index strip, then numbered walls for the
+ * manifesto, formats, destinations, trust, process, the local black room, the
+ * FAQ and the closing black-room invitation.
  */
 export default async function HomePage({params}: HomePageProps) {
 	const {locale} = await params;
@@ -43,7 +44,7 @@ export default async function HomePage({params}: HomePageProps) {
 		<>
 			<HomeJsonLd locale={locale as Locale} />
 			<Hero />
-			<Ticker />
+			<IndexStrip />
 			<Manifesto />
 			<Formats />
 			<DestinationsPreview />

@@ -1,95 +1,103 @@
-# Rubens — design references
+# Rubens — design references (v2, The Classical Gallery)
 
-Status: v1 · 2026-12-07 · owner: designer · approver: Lead.
-Reading list and provenance for the «Rubens — the art of travel» direction: what was studied,
-what was borrowed as a principle, and what was deliberately not used. Related:
-[brief.md](brief.md) (the Lead-approved contract), [visual-language.md](visual-language.md),
-[image-credits.md](image-credits.md), [ADR 0003](../decisions/0003-art-of-travel-design-system.md),
-[ADR 0007](../decisions/0007-original-svg-illustrations.md).
+Status: v2 · 2026-12-07 · owner: designer · approver: Lead.
+Reading list and provenance for the CANTO-only classical direction: what was studied, what was
+taken as a principle, and what was deliberately removed. Related:
+[brief.md](brief.md) (v2 contract), [visual-language.md](visual-language.md),
+[gallery-plates.md](gallery-plates.md), [ornament.md](ornament.md),
+[image-credits.md](image-credits.md), [ADR 0008](../decisions/0008-classical-gallery-identity.md).
 
-## 1. Direction references (research only, not committed)
+## 1. The single reference
 
-| #   | Source                                                                                                                                                   | What we studied                                                                                                                                                          | What we took                                                                                                                                                                |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R1  | **CANTO — Art Portfolio & E-commerce Website**, BYSHIVA STUDIO, 2026. <https://www.behance.net/gallery/258242081/CANTO-Art-Portfolio-E-commerce-Website> | Giant high-contrast serif wordmark over classical art; black gallery surfaces; hairline circles; tiny uppercase micro-labels; huge negative space; museum-catalogue calm | Prata all-caps display scale and tight leading; hairline rules and `CircleFrame`; `.on-ink` gallery plates; Unbounded micro-labels; section numbering                       |
-| R2  | **Crave — All Day Cafe Branding**, 2026. <https://www.behance.net/gallery/247528537/Crave-All-Day-Cafe-Branding>                                         | Chunky display lettering, arched text, handwritten script, warm duotone photography, playful flat outdoor/wildlife illustration, badges and stickers                     | Unbounded wordmark energy; Caveat annotations; crimson/ochre sticker language; the travel-wildlife illustration set (bear, deer, bird); friendly tone of stamps and tickets |
+**CANTO — Art Portfolio & E-commerce Website**, BYSHIVA STUDIO.
+<https://www.behance.net/gallery/258242081/CANTO-Art-Portfolio-E-commerce-Website>
 
-Research copies used locally during direction work (outside the repository, never committed):
+| What we studied                                                               | What we took                                                                     |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Giant high-contrast serif wordmark and headline typography over classical art | Prata display caps, tight leading, wordmark + hairline rule, huge negative space |
+| Black gallery surfaces and cream/ivory walls                                  | Ivory `#f2ede3` walls + full-bleed black rooms (`.on-ink`)                       |
+| Hairline circles and 1 px rules                                               | `.btn--circle` circular outline CTA, hairline frames, `.rule`, double `.frame`   |
+| Tiny uppercase micro-labels, museum catalogue numbering                       | `.label` small-caps labels, `.numeral` Cormorant numerals, `.section-heading`    |
+| Classical paintings displayed as plates with labels                           | `<Plate>` framed/full/room variants with Latin museum-label captions             |
+| Calm, sparse, editorial pacing                                                | One plate per section, generous `--section-space`, few elements                  |
 
-- `/tmp/refs/ref-00.png` … `ref-09.png` — Behance screenshots for CANTO.
-- `/tmp/crave_module.png`, `/tmp/canto.png` — additional crops.
+The reference is used **only as a principle source**. No artwork, photograph, layout file,
+typeface file or trademark from the Behance project is part of this repository or of the built
+site. The Behance page is public but its images are not redistributable; research screenshots
+kept outside the repository are not committed (see [image-credits.md](image-credits.md#7-reference-imagery--research-only-never-committed)).
 
-No artwork, photograph, layout or trademark from either reference is used. The site is an
-original interpretation of principles; see [image-credits.md](image-credits.md#5-reference-imagery--research-only-never-committed).
+## 2. Removed with the pivot (v1)
 
-## 2. What was borrowed, precisely
+The v1 direction mixed CANTO with **Crave — All Day Cafe Branding**
+(<https://www.behance.net/gallery/247528537/Crave-All-Day-Cafe-Branding>): Unbounded chunky
+display, Caveat handwritten annotations, cartoon travel-wildlife illustrations, stamps, tickets,
+stickers, postmarks, marquees and warm parchment/ochre blocks. All of it is **retired**; the
+actual reference artwork was never committed and no assets from it remain. Do not reintroduce
+those motifs — see [ornament.md §1](ornament.md#1-motif-inventory).
 
-| Reference quality                           | Rubens implementation                                                                                                                                |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Editorial serif set very large in caps      | Prata, `--text-hero` / `--text-display`, `--leading-display: 0.94`, negative tracking, `.display` / `.hero-title`                                    |
-| Museum-catalogue calm, black/cream surfaces | Parchment `#f2e9da` + ink `#17130e`; `.on-ink` for dark plates; hairline `--line` rules                                                              |
-| Circular hairline frames                    | `<CircleFrame>`, `.stamp`, CTA band `::after` circle, hero ring dot                                                                                  |
-| Tiny uppercase micro-labels                 | `.eyebrow`, `.mono-label`, `.tag`, `--text-micro` / `--text-nano`, `--tracking-label` / `--tracking-micro`                                           |
-| Chunky friendly display lettering           | Unbounded for wordmark, buttons, labels, big numbers; `RubensMark` lockup                                                                            |
-| Handwritten script accents                  | Caveat via `.script` / `.annotation`, max two per page                                                                                               |
-| Warm duotone photography                    | Replaced by original SVG illustration + paper grain; photography policy in [image-credits.md](image-credits.md#4-photography-currently-none-shipped) |
-| Badges, stickers, stamps, tickets           | `<PassportStamp>`, `<Postmark>`, `<Ticket>`, `.stamp`, suitcase stickers, luggage tag                                                                |
-| Playful flat illustration                   | 14 original drawings in `src/components/brand/illustrations/` with ink outlines and 2–3 flat colours                                                 |
-| Arched text                                 | **Not implemented** — documented in [ornament.md §11](ornament.md#11-motifs-that-are-deliberately-not-used)                                          |
+## 3. Artwork provenance
 
-## 3. Project documents that bind the design
+The paintings and lithographs are public-domain works sourced from Wikimedia Commons and stored
+locally in `public/art/` by `scripts/fetch-art.py` (deterministic; raw cache in `.cache/art`,
+gitignored). Every artwork with author, title, year, licence, Commons source and original size is
+recorded in [image-credits.md §2](image-credits.md#2-artwork-plates-publicart) and in the
+generated [art-sources.md](art-sources.md). Artists: Peter Paul Rubens (hero landscape and
+self-portrait), Ivan Aivazovsky (Constantinople, Caucasus), Bernardo Bellotto (Warsaw, Venice),
+David Roberts (Giza), Napoleon Orda (Mir, Hniezno, Grodno, Nesvizh), Ivan Shishkin (Białowieża
+forest). No image is hotlinked; the site performs no external requests at runtime.
 
-| Document                                                                             | Role                                                                  |
-| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| [brief.md](brief.md)                                                                 | Lead-approved visual contract: palette, fonts, motifs, layout, motion |
-| [visual-language.md](visual-language.md)                                             | Palette, surfaces, layout, primitives, motion, do/don't               |
-| [typography.md](typography.md)                                                       | Fonts, scale, usage rules, punctuation, Cyrillic/Belarusian notes     |
-| [illustration.md](illustration.md)                                                   | The illustration set, style spec, hero collage, adding new art        |
-| [ornament.md](ornament.md)                                                           | Rules, frames, stamps, tickets, routes, grain, ticker                 |
-| [image-credits.md](image-credits.md)                                                 | Licences, provenance, photography policy, generated-asset table       |
-| [ADR 0003](../decisions/0003-art-of-travel-design-system.md)                         | Why this design system, token contract, CSS Modules                   |
-| [ADR 0006](../decisions/0006-next-font-google-typography.md)                         | Why next/font/google and self-hosting                                 |
-| [ADR 0007](../decisions/0007-original-svg-illustrations.md)                          | Why original inline SVG instead of stock/illustration libraries       |
-| [business-data.md](../content/business-data.md)                                      | Verified facts; design may not invent claims                          |
-| [translation notes §8](../content/translation-notes.md#8-typography-and-punctuation) | Punctuation, quotes, apostrophes, ranges                              |
+## 4. Project documents that bind the design
 
-## 4. Sibling projects (conventions, not assets)
+| Document                                                                             | Role                                                                        |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| [brief.md](brief.md)                                                                 | v2 Lead-approved visual contract (palette, fonts, layout, acceptance)       |
+| [visual-language.md](visual-language.md)                                             | Palette, surfaces, layout, primitives, page recipes, motion, accessibility  |
+| [typography.md](typography.md)                                                       | Prata / Cormorant Garamond / Golos scale and rules                          |
+| [gallery-plates.md](gallery-plates.md)                                               | `Plate` API, art data contract, crop/caption/credit rules                   |
+| [ornament.md](ornament.md)                                                           | Hairlines, frames, circular CTAs, fleuron, black rooms, grain               |
+| [image-credits.md](image-credits.md)                                                 | Licences, artwork table, fonts, generated assets, closed palette/type notes |
+| [art-sources.md](art-sources.md)                                                     | Generated artwork credits table (mirrors image-credits §2)                  |
+| [ADR 0003](../decisions/0003-art-of-travel-design-system.md)                         | Design-system foundation, token contract, CSS Modules                       |
+| [ADR 0006](../decisions/0006-next-font-google-typography.md)                         | Self-hosted fonts via next/font                                             |
+| [ADR 0007](../decisions/0007-original-svg-illustrations.md)                          | Superseded by ADR 0008 (illustration set retired)                           |
+| [ADR 0008](../decisions/0008-classical-gallery-identity.md)                          | The CANTO-only pivot, removed layer, consequences                           |
+| [business-data.md](../content/business-data.md)                                      | Verified facts; the design may not invent claims                            |
+| [translation notes §8](../content/translation-notes.md#8-typography-and-punctuation) | Punctuation, quotes, apostrophes, ranges                                    |
 
-These are separate repositories checked for engineering and documentation conventions:
+## 5. Sibling projects (conventions, not assets)
 
-- `../digital-belarus` — README/AGENTS structure, `docs/design/{visual-language,typography,ornament,image-credits}.md`
-  format, `scripts/generate-brand-assets.py` + `generate-og.py` approach, CSS token naming, brand
-  component + CSS Module pattern. No files copied.
-- `../tourist-volkovysk` — styles/tokens structure, image scripts, QA documentation style. No
-  files copied.
+- `../digital-belarus` — docs structure, reproducible Pillow asset scripts, CSS token naming,
+  brand component + CSS Module pattern. No files copied.
+- `../tourist-volkovysk` — tokens/styles organisation, image pipelines, QA documentation style.
+  No files copied.
 
-The two projects share the same harness/studio practices (English docs, reproducible Pillow
-scripts, no runtime third-party requests, AA contrast, reduced-motion discipline), which is why
-the Rubens documentation follows the same shape.
+Both share the studio practices this project follows: English documentation, reproducible
+generation scripts (no hand-edited binaries when a script is possible), no runtime third-party
+requests, AA contrast, reduced-motion discipline, static deployment.
 
-## 5. Tools and sources
+## 6. Tools
 
-| Tool / source                       | Use                                           | Notes                                                        |
-| ----------------------------------- | --------------------------------------------- | ------------------------------------------------------------ |
-| `next/font/google`                  | webfonts at build time, self-hosted           | Prata, Unbounded, Golos Text, Caveat — all OFL               |
-| `google/fonts` GitHub repository    | raw TTF sources for the OG generator          | Downloaded into `.cache/og-fonts`; not committed             |
-| Pillow 10.2                         | favicon/icon/grain/OG generation              | `scripts/generate-brand-assets.py`, `scripts/generate-og.py` |
-| Headless Google Chrome              | visual QA of the illustration set and layouts | local-only, not a project dependency                         |
-| CSS custom properties + CSS Modules | the entire visual system                      | no Tailwind, no UI kit, no CSS-in-JS                         |
+| Tool                    | Use                                                                                     | Notes                                                                       |
+| ----------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `next/font/google`      | Prata, Cormorant Garamond (400/500 normal+italic), Golos Text — self-hosted at build    | No runtime CDN                                                              |
+| `google/fonts` raw TTFs | OG generator font cache (`.cache/og-fonts`, gitignored, `OG_FONT_DIR` offline override) | Download at generation time only                                            |
+| Pillow 10.x             | `fetch-art.py` renditions, `generate-brand-assets.py`, `generate-og.py`                 | Deterministic where possible (Pillow version may change antialiasing bytes) |
+| Headless Chrome         | Visual QA of plates, widths and locales                                                 | Local only, not a dependency                                                |
 
-## 6. How to re-check the direction
+## 7. How to re-check the direction
 
-1. Read [brief.md](brief.md) and this document.
-2. Open the built site at 360 / 768 / 1440 px in all three locales; compare against the
-   reference principles in §2 — not against their pixels.
-3. Check the illustration sheet (all 14 drawings side by side) for line-weight and palette
-   consistency before shipping a new drawing.
+1. Read [brief.md](brief.md), [visual-language.md](visual-language.md) and this document.
+2. Open the built site at 360 / 768 / 1440 px in ru/be/en and compare against the CANTO
+   principles in §1 — not against their pixels.
+3. Check each page has: ivory wall, one primary plate, museum-label caption, hairline geometry,
+   one black room at most, Prata headline, Cormorant accents, Golos body/labels.
 4. Re-run the contrast table in [visual-language.md §2](visual-language.md#contrast-verified-wcag-22-aa)
-   after any token change.
-5. Re-generate OG cards if the brand copy or fonts change; verify `/og/{ru,be,en}.png` visually.
+   after any token change; re-check captions and black-room accents specifically.
+5. Re-generate OG cards after a brand/art change and verify `public/og/{ru,be,en}.png` visually.
 
-## 7. Change log
+## 8. Change log
 
-| Date       | Change                                                                                                                                          | Owner    |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| 2026-12-07 | v1: direction locked after the Lead's brief; tokens, primitives, 14 illustrations, 5 decoration components, favicon/icons/OG, documentation set | designer |
+| Date       | Change                                                                                                                                                                                         | Owner    |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| 2026-12-07 | v1: CANTO × Crave mix; illustration set, stamps/tickets, parchment palette                                                                                                                     | designer |
+| 2026-12-07 | **v2: CANTO-only classical gallery**; ivory/ink/red/gilt palette, Prata + Cormorant + Golos, public-domain painting plates, cartoon layer removed, docs rewritten, OG/favicon/seal regenerated | designer |

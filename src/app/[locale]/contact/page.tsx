@@ -4,7 +4,13 @@ import type {Locale} from '@/i18n/routing';
 import {Link} from '@/i18n/navigation';
 import {site} from '@/lib/site';
 import {pageMetadata} from '@/lib/seo';
-import {ArrowIcon, ContactForm, JsonLd, MapCard, PageHero} from '@/components/ui';
+import {
+	ArrowIcon,
+	ContactForm,
+	JsonLd,
+	MapCard,
+	PageHero,
+} from '@/components/ui';
 import styles from './contact.module.css';
 
 type ContactPageProps = {params: Promise<{locale: string}>};
@@ -111,20 +117,20 @@ export default async function ContactPage({params}: ContactPageProps) {
 				lead={t('heroLead')}
 				aside={t('heroAside')}
 			>
-				<a href="#enquiry" className="btn btn--outline">
+				<Link href="/contact#enquiry" className="btn btn--solid">
 					{t('formTitle')}
-					<ArrowIcon direction="e" />
-				</a>
+					<ArrowIcon size={12} />
+				</Link>
 			</PageHero>
 
 			<section className={`section ${styles.channels}`} aria-labelledby="contact-channels">
 				<div className="container">
-					<header className={styles.channelsHead}>
+					<div className={styles.channelsHead}>
 						<h2 id="contact-channels" className={styles.sectionTitle}>
 							{t('channelsTitle')}
 						</h2>
 						<p className={styles.sectionNote}>{t('phoneNote')}</p>
-					</header>
+					</div>
 
 					<ul className={styles.channelGrid} role="list">
 						{channels.map((channel) => (
@@ -164,7 +170,11 @@ export default async function ContactPage({params}: ContactPageProps) {
 				</div>
 			</section>
 
-			<section className={`section ${styles.enquiry}`} id="enquiry" aria-labelledby="contact-enquiry">
+			<section
+				className={`section ${styles.enquiry}`}
+				id="enquiry"
+				aria-labelledby="contact-enquiry"
+			>
 				<div className="container">
 					<div className={styles.enquiryLayout}>
 						<div className={styles.enquiryAside}>
@@ -207,7 +217,7 @@ export default async function ContactPage({params}: ContactPageProps) {
 								</ul>
 							</div>
 
-							<p className={styles.privacyLink}>
+							<p className={styles.legalLine}>
 								{footer('legalName')}
 								<br />
 								<Link href="/privacy">{footer('privacyLink')}</Link>

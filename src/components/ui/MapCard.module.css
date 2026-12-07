@@ -1,140 +1,134 @@
-.card {
-	display: grid;
-	gap: var(--space-4);
-	margin: 0;
+.mapPlate {
+	max-width: 42rem;
 }
 
-.frame {
-	padding: var(--space-2);
-	background: var(--bg-alt);
-	border: 1px solid var(--line-strong);
+.media {
+	aspect-ratio: 8 / 5;
 }
 
-.map {
+.svg {
 	display: block;
 	width: 100%;
-	height: auto;
+	height: 100%;
 	background: var(--bg);
 }
 
-.paper {
-	fill: var(--bg-alt);
-}
-
-.blocks {
-	fill: var(--bg);
-	stroke: var(--line);
-	stroke-width: 1.5;
-}
-
-.roads {
+.blocks path {
 	fill: none;
 	stroke: var(--line-strong);
-	stroke-width: 2;
+	stroke-width: 0.8;
 }
 
-.roads path {
-	stroke-dasharray: none;
-}
-
-.park {
-	fill: var(--illustration-olive);
-	opacity: 0.22;
-	stroke: var(--illustration-olive);
-	stroke-width: 1;
-}
-
-.river {
-	fill: var(--illustration-sky);
+.hatches path {
+	fill: none;
+	stroke: var(--fg-muted);
+	stroke-width: 0.5;
 	opacity: 0.55;
+}
+
+.streets path {
+	fill: none;
+	stroke: var(--fg-muted);
+	stroke-width: 0.9;
+	opacity: 0.8;
+}
+
+.diagonal {
+	stroke-dasharray: 3 5;
+	opacity: 0.45;
+}
+
+.river path {
+	fill: none;
+	stroke: var(--fg-muted);
+	stroke-width: 0.7;
+	opacity: 0.6;
+}
+
+.park ellipse,
+.park path {
+	fill: none;
+	stroke: var(--fg-muted);
+	stroke-width: 0.7;
+	opacity: 0.6;
+}
+
+.park path {
+	stroke-dasharray: 2 4;
 }
 
 .route {
 	fill: none;
 	stroke: var(--accent);
-	stroke-width: 2;
-	stroke-dasharray: 6 7;
-	stroke-linecap: round;
+	stroke-width: 1;
+	stroke-dasharray: 4 6;
+	opacity: 0.85;
 }
 
-.pinHalo {
-	fill: color-mix(in srgb, var(--accent) 16%, transparent);
+.markerRing {
+	fill: none;
+	stroke: var(--fg);
+	stroke-width: 0.7;
+	opacity: 0.7;
 }
 
-.pinBody {
+.markerCross {
+	stroke: var(--fg);
+	stroke-width: 0.7;
+	opacity: 0.6;
+}
+
+.markerDot {
 	fill: var(--accent);
-	stroke: var(--bg);
-	stroke-width: 2;
-}
-
-.pinDot {
-	fill: var(--bg);
 }
 
 .compass circle {
 	fill: none;
-	stroke: var(--line-strong);
-	stroke-width: 1.5;
+	stroke: var(--fg-muted);
+	stroke-width: 0.7;
+	opacity: 0.65;
+}
+
+.compass path {
+	fill: none;
+	stroke: var(--fg-muted);
+	stroke-width: 0.7;
+	opacity: 0.65;
 }
 
 .compassNeedle {
 	fill: var(--fg-muted);
+	stroke: none;
+	opacity: 0.5;
+}
+
+.cartouche path {
+	fill: none;
+	stroke: var(--line-strong);
+	stroke-width: 0.9;
+}
+
+.cartouche path:last-child {
+	stroke: var(--fg-muted);
+	stroke-width: 0.5;
 	opacity: 0.6;
 }
 
-.labelBox {
-	fill: var(--bg);
-	stroke: var(--line-strong);
-	stroke-width: 1.5;
-}
-
-.body {
-	display: grid;
-	justify-items: start;
-	gap: var(--space-2);
-}
-
-.title {
-	font-family: var(--font-brand);
-	font-size: var(--text-micro);
-	letter-spacing: var(--tracking-label);
-	text-transform: uppercase;
+.note {
+	font-family: var(--font-body);
+	font-size: var(--text-small);
+	line-height: 1.65;
 	color: var(--fg-muted);
 }
 
-.note {
-	max-width: 46ch;
-	font-size: var(--text-small);
-	line-height: 1.55;
-	color: var(--fg-soft);
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-2) var(--space-4);
 }
 
 .link {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--space-2);
-	padding-bottom: var(--space-1);
-	border-bottom: 1px solid var(--line-strong);
-	font-family: var(--font-brand);
-	font-size: var(--text-micro);
-	letter-spacing: var(--tracking-label);
-	text-transform: uppercase;
-	text-decoration: none;
-	color: var(--fg);
-	transition:
-		color var(--dur) var(--ease),
-		border-color var(--dur) var(--ease);
-}
-
-.link:hover {
-	border-color: var(--accent);
-	color: var(--accent);
-}
-
-.link svg {
-	transition: transform var(--dur) var(--ease);
-}
-
-.link:hover svg {
-	transform: translate(3px, -3px);
+	margin-top: var(--space-1);
 }

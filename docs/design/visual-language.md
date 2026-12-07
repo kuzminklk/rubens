@@ -1,266 +1,243 @@
-# Rubens — visual language
+# Rubens — visual language (v2, The Classical Gallery)
 
-Status: v1 · 2026-12-07 · owner: designer · approver: Lead.
-Implementation contract for the «Rubens — the art of travel» identity.
-Related: [brief.md](brief.md) (the agreed direction), [typography.md](typography.md),
-[illustration.md](illustration.md), [ornament.md](ornament.md), [image-credits.md](image-credits.md),
-[references.md](references.md), [ADR 0003](../decisions/0003-art-of-travel-design-system.md).
+Status: v2 · 2026-12-07 · owner: designer · approver: Lead.
+Implementation contract for the CANTO-only classical museum-catalogue identity.
+Supersedes v1 (CANTO × Crave); the playful layer is retired. Related:
+[brief.md](brief.md) (v2 brief), [typography.md](typography.md),
+[gallery-plates.md](gallery-plates.md), [ornament.md](ornament.md),
+[image-credits.md](image-credits.md), [references.md](references.md),
+[ADR 0003](../decisions/0003-art-of-travel-design-system.md).
 
-## 1. The idea in one paragraph
+## 1. The idea
 
-A travel agency in Volkovysk is presented as a **curator of journeys**: the framing of a
-museum catalogue (CANTO) carrying the warmth of a printed travel journal (Crave). Three
-verbs govern every screen:
+The agency is a **small classical gallery of journeys**: a few great paintings, dramatic
+Prata typography, precise 1 px hairlines, wide margins and lots of silence. Every page is a
+catalogue plate. The painter's name (Rubens) is the frame for art, curation and craft — never a
+false heritage claim.
 
-1. **Frame** — hairline rules, gallery plates, circular frames, generous margins. Content
-   is exhibited, not dumped.
-2. **Annotate** — Caveat notes, `01 —` numbering, micro-labels, postmarks, tickets.
-   A human hand has been here, and it is precise.
-3. **Stamp** — crimson and ochre appear in small doses, like a rubber stamp on paper.
+Three classical verbs govern every screen:
 
-The painter's name is a creative frame for art, curation and craft. It is never used as an
-art-history claim or as a false heritage argument.
+1. **Exhibit** — painting plates, ivory walls, catalogue numbers, Latin museum labels.
+2. **Inscribe** — Prata display caps, letterspaced small-caps labels, thin rules, roman numerals.
+3. **Frame** — 1 px hairlines, double frames, circular outline buttons, captions under plates.
 
-## 2. Colour
+## 2. Palette (closed)
 
-The palette is closed. Do not add colours outside `src/styles/tokens.css`.
+Do not introduce colours outside `src/styles/tokens.css`.
 
-| Token                                   | Value                    | Role                                      |
-| --------------------------------------- | ------------------------ | ----------------------------------------- |
-| `--bg` (`--raw-parchment`)              | `#f2e9da`                | Main canvas, default surface              |
-| `--bg-alt` (`--raw-paper-warm`)         | `#ede1cd`                | Alternating sections, panels, cards       |
-| `--bg-deep` (`--raw-paper-deep`)        | `#e3d3b8`                | Recessed paper, table heads, quiet blocks |
-| `--bg-ink` / `--fg` (`--raw-ink`)       | `#17130e`                | Ink plates, text                          |
-| `--fg-soft` (`--raw-ink-soft`)          | `#3a3128`                | Secondary text                            |
-| `--fg-muted` (`--raw-ink-muted`)        | `#5f5343`                | Micro-labels, captions, hints             |
-| `--fg-inverse`                          | `#f2e9da`                | Text and icons on ink                     |
-| `--line`                                | `rgb(23 19 14 / 14%)`    | Hairline rules and frame borders          |
-| `--line-strong`                         | `rgb(23 19 14 / 34%)`    | Form borders, active outlines             |
-| `--line-inverse`                        | `rgb(242 233 218 / 18%)` | Hairlines on ink plates                   |
-| `--accent` (`--raw-crimson`)            | `#a63d2a`                | Primary accent: links, stamps, CTAs       |
-| `--accent-hover` (`--raw-crimson-deep`) | `#7e2c1e`                | Hover/active crimson                      |
-| `--accent-2` (`--raw-ochre`)            | `#d9a33b`                | Secondary accent: sun, seals, marks       |
-| `--accent-2-text` (`--raw-ochre-deep`)  | `#7a4f05`                | Ochre **text only** (AA on all papers)    |
-| `--accent-contrast`                     | `#f2e9da`                | Text on crimson                           |
-| `--accent-2-contrast`                   | `#17130e`                | Text on ochre                             |
-| `--illustration-ink`                    | `#17130e`                | Outline of every drawing                  |
-| `--illustration-paper`                  | `#f2e9da`                | Paper/light fills inside drawings         |
-| `--illustration-pine` / `-pine-soft`    | `#1f3b33` / `#345a4d`    | Bodies, trees, vehicles                   |
-| `--illustration-olive`                  | `#5e6247`                | Secondary bodies, wings, rocks            |
-| `--illustration-sand`                   | `#d8c3a0`                | Fur, walls, sand, sail                    |
-| `--illustration-sky`                    | `#bfd3d9`                | The only cool note: camera glass, water   |
-| `--illustration-crimson` / `-ochre`     | `#a63d2a` / `#d9a33b`    | Accent bodies and stamps inside drawings  |
+| Token                            | Value           | Role                                                            |
+| -------------------------------- | --------------- | --------------------------------------------------------------- |
+| `--bg` (`--raw-ivory`)           | `#f2ede3`       | Gallery wall / main paper                                       |
+| `--bg-alt` (`--raw-ivory-warm`)  | `#e9e1d2`       | Alternating sections, plate mats                                |
+| `--bg-deep` (`--raw-ivory-deep`) | `#ded3bf`       | Recessed panels, quiet blocks                                   |
+| `--bg-ink` / `--fg`              | `#141210`       | Black rooms, text                                               |
+| `--fg-soft`                      | `#3b352c`       | Secondary text                                                  |
+| `--fg-muted`                     | `#6e6456`       | Captions, labels, meta                                          |
+| `--fg-inverse`                   | `#f2ede3`       | Text in black rooms                                             |
+| `--line` / `--line-strong`       | ink hairlines   | Rules, frames, form underlines                                  |
+| `--line-inverse`                 | ivory hairlines | Rules and frames in black rooms                                 |
+| `--accent` (`--raw-gallery-red`) | `#8a2e22`       | The single colour accent: links, active marks, the seal         |
+| `--accent-hover`                 | `#6c231a`       | Hover/active red                                                |
+| `--accent-contrast`              | `#f2ede3`       | Text on red                                                     |
+| `--gilt`                         | `#a9854f`       | Rare metallic detail: hairlines, ornament only (2.9:1 on ivory) |
+| `--gilt-deep`                    | `#7d5f34`       | Gilt **text** on ivory (5.06:1, AA)                             |
+| `--gilt-line`                    | gilt hairline   | Fleurons, hover rules                                           |
 
 ### Colour rules
 
-- **Two accents maximum per section.** A section uses at most one crimson and one ochre
-  accent (plus illustration colours inside plates). Never three accent families at once.
-- **Parchment and ink carry the layout.** Accents are spices, not backgrounds. Full-bleed
-  crimson or ochre surfaces are forbidden; use ink plates (`.on-ink`) for contrast instead.
-- **Text colours are token-bound.** Body text is `--fg`; secondary `--fg-soft`; micro-labels
-  and captions `--fg-muted`. On ink, use `.on-ink`, which flips `--fg` to `--fg-inverse` and
-  forces accent text to ochre.
-- **Ochre never carries small text on paper.** `#d9a33b` on parchment is 1.9:1. Use
-  `--accent-2-text` (`#7a4f05`) for ochre-toned text; `--accent-2` is for fills, borders,
-  dots, seals and large marks only.
-- **Crimson never carries text on ink.** `#a63d2a` on `#17130e` is 2.9:1. `.on-ink` replaces
-  link/hover accents with `--accent-2` and the focus ring with `--focus-ring-ink`.
-- **No gradients** except the paper vignette (`--paper-vignette`) and grain. No neon, no
-  glassmorphism, no SaaS drop shadows. The only shadow is `--shadow-stamp` for floating
-  stamps and `--shadow-plate` for gallery plates.
+- **Ivory and ink carry everything.** Gallery red is the only colour accent, and only in small
+  doses (links, active marks, the seal lozenge). Gilt is the rarest — hairlines, ornament, hover
+  rules; it never fills a block.
+- **No warm parchment-brown, no ochre blocks, no multiple illustration colours.** That palette
+  belonged to v1 and is removed.
+- **Gilt is not text.** `#a9854f` on ivory is 2.9:1; use `--gilt-deep` for gilt-toned words.
+- **Gallery red is not text on ink.** `#8a2e22` on `#141210` is 2.2:1; inside `.on-ink`, accent
+  text and marks switch to ivory/gilt (`.on-ink .accent-italic`, `.label--accent` are wired to
+  `--gilt`).
+- **No gradients** except the extremely subtle `--paper-vignette` and the grain overlay. No
+  shadows, no glassmorphism, no SaaS cards.
+- Two accents per view maximum; most views have one (red) or none.
 
 ### Contrast (verified, WCAG 2.2 AA)
 
-| Pair                                | Ratio         | Use                    |
-| ----------------------------------- | ------------- | ---------------------- |
-| `--fg` on `--bg`                    | 15.4:1        | Body, headlines        |
-| `--fg-soft` on `--bg`               | 10.6:1        | Secondary body         |
-| `--fg-muted` on `--bg` / `--bg-alt` | 6.2:1 / 5.8:1 | Captions, labels       |
-| `--fg-muted` on `--bg-deep`         | 5.1:1         | Labels on deeper paper |
-| `--accent` on `--bg` / `--bg-alt`   | 5.3:1 / 4.9:1 | Links, crimson labels  |
-| `--accent-2-text` on `--bg`         | 5.9:1         | Ochre text on paper    |
-| `--fg-inverse` on `--bg-ink`        | 15.4:1        | Ink plates             |
-| `--accent-2` on `--bg-ink`          | 8.2:1         | Ochre labels on ink    |
-| `--accent-contrast` on `--accent`   | 5.3:1         | Primary buttons        |
+| Pair                              | Ratio  | Use                                                         |
+| --------------------------------- | ------ | ----------------------------------------------------------- |
+| `--fg` on `--bg`                  | 16.0:1 | Body, headlines                                             |
+| `--fg-soft` on `--bg`             | 10.4:1 | Secondary text                                              |
+| `--fg-muted` on `--bg`            | 4.97:1 | Captions/labels on ivory (AA)                               |
+| `--fg-muted` on `--bg-alt`        | 4.47:1 | Only for non-essential meta or ≥18.66 px bold / ≥24 px text |
+| `--accent` on `--bg`              | 7.2:1  | Links, red labels                                           |
+| `--fg-inverse` on `--bg-ink`      | 16.0:1 | Black rooms                                                 |
+| `--gilt` on `--bg-ink`            | 5.5:1  | Gilt accent text on ink                                     |
+| `--gilt-deep` on `--bg`           | 5.1:1  | Gilt text on ivory                                          |
+| `--accent-contrast` on `--accent` | 7.2:1  | Red marks                                                   |
 
-Focus rings: `--focus-ring` on paper, `--focus-ring-ink` inside `.on-ink`; both ≥3:1 against
-their surface. Re-check with a contrast tool whenever a token value changes.
+Focus rings: `--focus-ring` on ivory, `--focus-ring-ink` in black rooms; both ≥3:1. Re-check
+with a contrast tool whenever a token changes.
 
 ## 3. Surfaces and layers
 
-| Layer               | Token / class                      | Notes                                                                                      |
-| ------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------ |
-| Canvas              | `--bg` on `body`                   | Parchment, always the base                                                                 |
-| Alternating section | `--bg-alt`                         | Paper-warm bands, panels                                                                   |
-| Ink plate           | `.on-ink`                          | Flips the semantic vars; used by CTA bands, ticker, "local" section, footer-adjacent bands |
-| Deep paper          | `--bg-deep`                        | Recessed blocks, quiet tables                                                              |
-| Paper grain         | `<Grain />` + `--grain-opacity`    | Fixed overlay, `z-index: var(--z-grain)`, pointer-events none, static                      |
-| Vignette            | `--paper-vignette`                 | Hero/cover sections only, as a `background-image`                                          |
-| Plate/frame         | `.frame`, `.panel`, `<ArtPlate />` | Keep drawings on paper, never directly on ink                                              |
+| Layer        | Token / class         | Notes                                                                                    |
+| ------------ | --------------------- | ---------------------------------------------------------------------------------------- |
+| Gallery wall | `--bg`                | Default; generous silence                                                                |
+| Warm wall    | `--bg-alt`            | Alternating sections, plate mats                                                         |
+| Deep ivory   | `--bg-deep`           | Recessed blocks                                                                          |
+| Black room   | `.on-ink`             | Full-bleed dark sections, CTA bands, footer black rooms; flips semantic vars             |
+| Plate        | `<Plate>` / `.plate*` | Framed painting with catalogue caption                                                   |
+| Grain        | `<Grain>`             | Fixed 5 %-subtle paper tile, `opacity: var(--grain-opacity)` (.035), pointer-events none |
+| Vignette     | `--paper-vignette`    | Extremely subtle, hero/cover only                                                        |
 
-`<Grain />` is mounted once in the locale layout. It is a 160×160 deterministic noise tile
-(`public/brand/grain.png`, generated by `scripts/generate-brand-assets.py`) multiplied at
-`--grain-opacity: 0.05`. Never animate it and never set it above `--z-overlay`.
+`<Grain>` is mounted once in the locale layout (Lead owns). It is static, non-interactive and
+sits above content (`--z-grain` 200) below overlays (300). It is **not** a decorative device to
+add per section.
 
-## 4. Layout system
+## 4. Layout
 
-| Token                | Value                         | Meaning                                         |
-| -------------------- | ----------------------------- | ----------------------------------------------- |
-| `--container`        | `78rem` (1248 px)             | Default editorial column                        |
-| `--container-narrow` | `52rem` (832 px)              | Long-form text, privacy, FAQ                    |
-| `--gutter`           | `clamp(1.25rem, 4vw, 3.5rem)` | Page margins (20→56 px)                         |
-| `--section-space`    | `clamp(3.5rem, 7vw, 7rem)`    | Vertical rhythm between sections                |
-| `--header-h`         | `4.5rem`                      | Sticky header height                            |
-| `--space-1…16`       | 4 px base scale               | All gaps/paddings                               |
-| `--radius`           | `2px`                         | The only radius for rectangles; circles use 50% |
+| Token                | Value                      | Meaning                                       |
+| -------------------- | -------------------------- | --------------------------------------------- |
+| `--container`        | `80rem` (1280 px)          | Default catalogue column                      |
+| `--container-narrow` | `46rem` (736 px)           | Long-form text (privacy, FAQ answers)         |
+| `--gutter`           | `clamp(1.5rem, 5vw, 5rem)` | Page margins (24→80 px)                       |
+| `--section-space`    | `clamp(4rem, 9vw, 9rem)`   | Vertical rhythm                               |
+| `--header-h`         | `5rem`                     | Sticky header                                 |
+| `--space-1…16`       | 4 px scale                 | Gaps/padding                                  |
+| `--radius`           | `0`                        | Rectangles are square; only circles are round |
 
-- Pages use `.container` (or `.container--narrow`) inside `.section` (`.section--tight` for
-  compact bands). Do not invent new max widths; compose asymmetric grids with
-  `grid-template-columns` inside the container.
-- **Editorial asymmetry**: the standard split is `7fr / 5fr` (copy / collage) with a
-  `1px` top rule; alternate mirrored splits between sections. Headline offsets use
-  `margin-inline-start: clamp(0rem, 6.5vw, 8.5rem)` (see `Hero.module.css`).
-- **Breakpoints** (mobile-first; components may use these or local clamps):
-    - base: 360–479 px — single column, compact margins, collage ≤ 30rem;
-    - `48rem` (768) — two-column cards, header navigation visible;
-    - `60rem` (960) — main desktop split, hero collage at full size;
-    - `75rem` (1200) and up — the 78rem container with generous gutters; test at 1440.
-- **Density**: at 360 px nothing may overflow horizontally (except intentional marquee);
-  stamps and floating collage pieces shrink or hide (e.g. postcard and sparkle hide below
-  `26rem`). Everything sized with `clamp()` between mobile and desktop values.
-- One `h1` per page, numbered sections (`01 — …`), max content measure 45–50 ch.
+- Pages use `.container` (or `.container--narrow`) inside `.section`; full-bleed bands use
+  `.bleed` (escape hatch) or a full-width `<section>` with an inner container.
+- **Museum asymmetry:** editorial splits such as `7fr / 5fr` (text / plate) with a 1 px rule;
+  alternate sides between sections. Headlines may be offset by `clamp()` margins but must never
+  overflow the container (see §7 hero note).
+- **Breakpoints:** base 360–479 px (single column, plate ≤ 30rem), `48rem` (768) two columns,
+  `60rem` (960) full desktop split, `80rem` (1280) the 80 rem container; test at 1440.
+- Sections are numbered with real copy strings (`I — Манифест`, roman numerals allowed) and a
+  `.section-heading` block; no CSS counters for meaning.
+- Generous margins on desktop, compact but never cramped on mobile. One `h1` per page.
 
 ## 5. Shared primitives
 
-All live in `src/styles/components.css` (+ layout helpers in `base.css`). Page CSS Modules
-compose these; they must not be re-implemented locally.
+All in `src/styles/components.css` (+ layout helpers in `base.css`).
 
-| Class(es)                                                    | Purpose / variants                                   |
-| ------------------------------------------------------------ | ---------------------------------------------------- |
-| `.container`, `.container--narrow`                           | Centered editorial column                            |
-| `.section`, `.section--tight`                                | Vertical rhythm                                      |
-| `.on-ink`                                                    | Ink plate; flips semantic tokens                     |
-| `.eyebrow`, `.eyebrow--plain`                                | Micro-label with a short rule before it              |
-| `.display`, `.hero-title`                                    | Prata all-caps display presets                       |
-| `.script`, `.annotation`                                     | Caveat note (plain / slightly rotated)               |
-| `.mono-label`                                                | Tabular Unbounded micro read-out                     |
-| `.rule`, `.rule--strong`, `.rule--accent`                    | 1 px rules; never shadows                            |
-| `.btn` + `--primary` `--outline` `--ink` `--ghost` `--small` | Actions; `:disabled` and `[aria-disabled]` supported |
-| `.tag` + `--accent` `--solid`                                | Category chips and meta labels                       |
-| `.stamp` + `--solid` `--ochre` `--sm` `--lg`                 | Circular stamp text; rotates −8° by default          |
-| `.panel`, `.frame`                                           | Paper panel / gallery plate with inner hairline      |
-| `.field` + `.field-hint` `.field-error`                      | Form row, label, inputs, error/`aria-invalid` state  |
-| `.link-arrow`                                                | Text link with arrow micro-interaction               |
-| `.marquee` / `.marquee__track`                               | Ticker; pauses and stops under reduced motion        |
-| `.sr-only`, `.skip-link`                                     | Accessibility helpers (never remove skip link)       |
+| Class(es)                                                                                                                                    | Purpose                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `.container`, `.container--narrow`, `.section`, `.section--tight`, `.bleed`                                                                  | Layout                                                               |
+| `.on-ink`                                                                                                                                    | Black room: inverts semantic vars; links hover gilt                  |
+| `.label` (+ `--accent`, `--gilt`, `--rule`)                                                                                                  | Small-caps catalogue label; `.label--rule` adds a short hairline     |
+| `.numeral` (+ `--sm`, `--muted`)                                                                                                             | Cormorant italic catalogue/Roman numerals                            |
+| `.display`, `.hero-title`                                                                                                                    | Prata all-caps display presets                                       |
+| `.accent-italic`, `.quote`                                                                                                                   | Cormorant Garamond italic accents/quotes                             |
+| `.section-heading` + `__meta/__title/__intro`                                                                                                | Numbered catalogue section header                                    |
+| `.rule` (+ `--strong`, `--gilt`, `--short`)                                                                                                  | 1 px rules                                                           |
+| `.btn` base + `.btn--solid` (black fill, one primary per view), `.btn--outline`, `.btn--circle` (+ `--circle-sm/--circle-lg`), `.btn--small` | Actions; `:disabled` supported                                       |
+| `.link-arrow`                                                                                                                                | Default text CTA with arrow                                          |
+| `.tag` (+ `--accent`, `--solid`)                                                                                                             | Square catalogue meta chip                                           |
+| `.plate*` classes                                                                                                                            | Glass plate: frame, media, image, caption, credit, number, modifiers |
+| `.caption`, `.credit`                                                                                                                        | Standalone museum label / licence line                               |
+| `.panel`, `.frame`                                                                                                                           | Ivory block / double hairline frame                                  |
+| `.field` (+ `.field-hint`, `.field-error`)                                                                                                   | Underlined form row, Cormorant small-caps label                      |
+| `.sr-only`, `.skip-link`                                                                                                                     | Accessibility helpers                                                |
 
-Illustration/brand components are documented in [illustration.md](illustration.md); ornament
-motifs in [ornament.md](ornament.md).
+Compatibility aliases kept during the refactor: `.eyebrow` and `.mono-label` render as `.label`;
+`.btn--primary`/`.btn--ink` render as `.btn--solid`; `.btn--ghost` remains. Removed classes:
+`.stamp`, `.script`, `.annotation`, `.marquee`.
 
-## 6. Section recipes
+## 6. Page recipes
 
-### Numbered editorial header
+### Header
 
-```tsx
-<header className={styles.head}>
-	<p className="eyebrow">01 — Форматы</p>
-	<h2 className="display">{heading}</h2>
-	<p className={styles.intro}>{intro}</p>
-</header>
-```
-
-A `1px` rule separates the header from the body; numbers are real text (not CSS counters) so
-they remain translatable. Odd sections may sit on `--bg-alt`.
+Serif wordmark `<RubensMark layout="wordmark">` (Prata «РУБЕНС» + hairline rule + catalogue line),
+small-caps nav, a circular language switcher, phone as a small catalogue line. One 1 px rule
+under the header; no boxes, no shadows.
 
 ### Hero
 
-Cover composition: `.eyebrow` topline with `--fg-muted` meta read-outs, Prata `h1` in two
-lines with the second offset, then a `7fr/5fr` split below a hairline: left = script note,
-description (`--text-lead`), two buttons; right = the illustration collage. The collage is
-`aria-hidden`; all its meaning is in the text. See `Hero.module.css` for exact relative
-positions and the mobile order (collage below the lead).
+A full-bleed or large framed painting plate (`<Plate variant="full" priority caption={false}>`)
+with the huge Prata headline over an ivory band or over the painting's quiet area; one short
+lead; one `.btn--circle` + one `.link-arrow`. The plate carries `priority` and the headline
+overlay must remain AA (put text on ivory/ink band with a hairline, not on busy paint).
 
-### Destination / format card
+### Section
 
-Gallery plate pattern: `.panel` or `<ArtPlate>` (paper plate + hairline ring) holding one
-illustration at 30–45% width, then a `.tag` row, Prata `h3`, Golos body, `.link-arrow`.
-Cards are square-cornered; no shadows; one illustration per card.
+`.section-heading` (label + number, Prata title, intro) → 1 px rule → content. Alternate
+`--bg` / `--bg-alt`; every few sections a full-bleed black room with one large plate and a
+short caption.
 
-### Ink CTA band
+### Cards (destinations, formats, excursions)
 
-`.on-ink` + Prata caps title with the ochre accent span, muted body, ochre primary button
-(`--accent-2` background with `--accent-2-contrast` text) and a hairline secondary link.
-Use at the end of inner pages only; never two ink plates back to back.
+Gallery plates: `<Plate variant="framed" ratio="4 / 3" number="01" credit>` + Prata title +
+small-caps meta + `.link-arrow`; hairline frame, no shadow, hover only changes the rule/arrow.
+
+### CTA band
+
+`.on-ink` black room: Prata title with a gilt Cormorant italic accent, short body, one
+ivory-on-ink `.btn--solid` (it inverts automatically inside `.on-ink`) and a `.link-arrow`.
+Gallery red never carries text here.
 
 ### Footer
 
-Paper-warm surface (`--bg-alt`), large `RubensMark size="lg"`, tagline in Prata, then link/
-contact columns with `--fg-muted` column titles, a crimson status dot, hairline separators.
-Legal data comes from `src/lib/site.ts` — never typed in the component.
+Catalogue colophon on ivory warm or ink: wordmark/seal, contacts, opening hours, legal data,
+language, credit; small-caps column titles, hairline separators.
 
 ## 7. Motion
 
-| Token           | Value                          | Use                               |
-| --------------- | ------------------------------ | --------------------------------- |
-| `--dur-fast`    | `140ms`                        | Hover colour changes, link arrows |
-| `--dur`         | `220ms`                        | Default transitions, buttons      |
-| `--dur-slow`    | `560ms`                        | Reveals, collage entry            |
-| `--ease`        | `cubic-bezier(.22,.61,.36,1)`  | Default ease                      |
-| `--ease-out`    | `cubic-bezier(.16,1,.3,1)`     | Entrances, reveals                |
-| `--ease-spring` | `cubic-bezier(.34,1.56,.64,1)` | Playful stamp/illustration tilt   |
+| Token        | Value                        | Use                    |
+| ------------ | ---------------------------- | ---------------------- |
+| `--dur-fast` | 160 ms                       | Hover colour changes   |
+| `--dur`      | 280 ms                       | Default transitions    |
+| `--dur-slow` | 800 ms                       | Slow fades, rule draws |
+| `--ease`     | `cubic-bezier(.25,.1,.25,1)` | Default                |
+| `--ease-out` | `cubic-bezier(.16,1,.3,1)`   | Entrances              |
 
-- Allowed: opacity/transform reveals, a slow marquee (42 s), link-arrow nudges, a gentle
-  stamp hover tilt, slow dashed-route marquee and sparkle twinkle on hero pieces.
-- Forbidden: parallax, scroll-jacking, infinite attention-seeking loops near text, animated
-  grain, motion that moves layout.
-- Every animation must have a `prefers-reduced-motion: reduce` path. `base.css` globally
-  clamps durations to `0.01ms`; component modules must also set `animation: none` where the
-  loop would otherwise repeat, and tokens set `--dur*` to near-zero.
-- Reveal patterns: elements start `opacity: 0; transform: translateY(12px)` and are revealed
-  with `--dur-slow`/`--ease-out`; never hide content from assistive tech (`aria-hidden`
-  must not be used to implement reveals).
+Allowed: slow opacity/transform fades, hairline draws, link-arrow nudges, gentle plate image
+scale (≤1.02). Forbidden: marquees, playful tilts, parallax, scroll-jacking, animated grain,
+anything that moves layout. Every animation needs a `prefers-reduced-motion: reduce` path;
+`base.css` clamps durations globally and component modules must set `animation: none` for loops.
 
 ## 8. Accessibility invariants
 
-- Decorative illustration SVGs are `aria-hidden="true"` and `focusable="false"`; a drawing
-  may only be exposed with a `title` prop when it carries information absent from the text.
-- Every interactive element has a visible focus state; `.on-ink` uses `--focus-ring-ink`.
-- Text contrast ≥4.5:1, large display ≥3:1, UI borders/focus ≥3:1 — see the contrast table.
-- Colour never carries meaning alone: tags also have labels, status dots have text.
-- 200% zoom and 320 px width must not cause horizontal scrolling of content.
-- One `h1` per page; landmarks and the skip link are mandatory.
+- Decorative brand SVGs (`Seal`, `Fleuron`) are `aria-hidden`/`focusable="false"`. Plates use a
+  real `<img>` with `alt` (the museum label) — paintings are content, not decoration.
+- One `h1` per page; landmarks and skip link mandatory; focus visible on ivory and in black
+  rooms (`--focus-ring` / `--focus-ring-ink`).
+- Text ≥4.5:1, large display ≥3:1, UI borders/focus ≥3:1 — see §2.
+- Colour never carries meaning alone; tags/labels carry words.
+- 200 % zoom and 320 px width must not cause horizontal scrolling of content.
+- Images: local renditions only, no external requests, width/height set to avoid CLS.
 
 ## 9. Do / don't
 
 **Do**
 
-- Start from parchment and ink; add crimson, then ochre, then stop.
-- Use hairline rules and frames to group content; let white space do the work.
-- Keep one illustration family per block and rotate stamps −14°…−4° at most.
-- Use `RubensMark` for every brand appearance; never re-type the wordmark manually.
-- Write copy in `messages/*`, keep `aria-hidden` on every decorative drawing.
+- Start from ivory, ink, one red mark; add gilt only as a hairline or ornament.
+- Frame paintings with hairlines and give them museum labels; let whitespace work.
+- Use Prata for display, Cormorant italic for accents/quotes/captions, Golos for body/labels.
+- Keep one primary action per view (black filled button); everything else is text/circle.
+- Put artwork on ivory mats or in black rooms; keep captions and credits visible.
 
 **Don't**
 
-- Don't fill buttons, tags or text with `--accent-2` on paper; use `--accent-2-text`.
-- Don't use crimson text or a crimson focus ring on ink plates.
-- Don't put ink-outlined illustrations directly on `--bg-ink`; place them on a paper plate.
-- Don't add a third accent, a gradient, a rounded SaaS card or a generic shadow.
-- Don't animate grain, marquee under reduced motion, or anything that shifts layout.
+- Don't use Unbounded, Caveat, cartoon illustrations, stamps, tickets, stickers or marquees.
+- Don't fill blocks with red/gilt; don't use ochre or warm-brown surfaces; don't add gradients.
+- Don't put gallery-red text on ink; don't use gilt for body text.
+- Don't crop paintings into unreadable slivers; focal points are declared in `art.ts`.
+- Don't invent catalogue numbers/dates; captions come from `src/content/art.ts`.
 
 ## 10. File map
 
 ```
-src/styles/tokens.css          palette, type scale, spacing, motion, effects, z-index
-src/styles/base.css            reset, typography base, layout helpers, .on-ink inversion
-src/styles/components.css      shared primitives (.btn .tag .stamp .panel .frame .field …)
-src/components/brand/**        RubensMark, Grain, 14 illustrations, 5 decoration components
-public/brand/**                favicon.svg, icon.png, apple-icon.png, mark.svg, grain.png
-public/og/{ru,be,en}.png       1200×630 social cards, generated by scripts/generate-og.py
-scripts/generate-*.py          reproducible Pillow generators
-docs/design/**                 this contract
+src/styles/tokens.css             palette, type scale, spacing, plate tokens, motion, z-index
+src/styles/base.css               reset, museum typography, layout helpers, black rooms
+src/styles/components.css         labels, numerals, plates, buttons, forms, rules
+src/components/brand/**           RubensMark, Seal, Plate, Fleuron, Grain
+src/content/art.ts                typed ART record (generated by scripts/fetch-art.py)
+public/art/                       responsive public-domain paintings (400/800/1600/2400)
+public/brand/**                   favicon.svg, mark.svg, icon.png, apple-icon.png, grain.png
+public/og/{ru,be,en}.png          1200×630 classical social cards
+scripts/fetch-art.py              reproducible artwork fetcher + art.ts + credits
+scripts/generate-brand-assets.py  seal favicon/icons + grain
+scripts/generate-og.py            per-locale OG cards (local OFL fonts)
+docs/design/**                    this contract
 ```
 
-Fonts are loaded by `next/font/google` in `src/app/[locale]/layout.tsx` and self-hosted in
-the build — the tokens reference the generated `--font-prata`, `--font-unbounded`,
-`--font-golos`, `--font-caveat` variables. See [typography.md](typography.md).
+Cormorant Garamond italic is loaded by the locale layout as `--font-cormorant`; tokens expose it
+as `--font-accent`. `--font-brand` / `--font-script` are temporary transition aliases only.

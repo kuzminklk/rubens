@@ -2,7 +2,7 @@ import type {Metadata, Viewport} from 'next';
 import {NextIntlClientProvider, hasLocale} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
-import {Caveat, Golos_Text, Prata, Unbounded} from 'next/font/google';
+import {Cormorant_Garamond, Golos_Text, Prata} from 'next/font/google';
 import {routing, type Locale} from '@/i18n/routing';
 import {site} from '@/lib/site';
 import Header from '@/components/layout/Header';
@@ -22,12 +22,6 @@ const prata = Prata({
 	display: 'swap',
 });
 
-const unbounded = Unbounded({
-	subsets: ['cyrillic', 'latin'],
-	variable: '--font-unbounded',
-	display: 'swap',
-});
-
 const golos = Golos_Text({
 	weight: ['400', '500', '600', '700'],
 	subsets: ['cyrillic', 'latin'],
@@ -35,9 +29,11 @@ const golos = Golos_Text({
 	display: 'swap',
 });
 
-const caveat = Caveat({
+const cormorant = Cormorant_Garamond({
+	weight: ['400', '500'],
+	style: ['normal', 'italic'],
 	subsets: ['cyrillic', 'latin'],
-	variable: '--font-caveat',
+	variable: '--font-cormorant',
 	display: 'swap',
 });
 
@@ -48,7 +44,7 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
 	width: 'device-width',
 	initialScale: 1,
-	themeColor: '#f2e9da',
+	themeColor: '#f2ede3',
 	colorScheme: 'light',
 };
 
@@ -95,7 +91,7 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 	return (
 		<html
 			lang={locale}
-			className={`${prata.variable} ${unbounded.variable} ${golos.variable} ${caveat.variable}`}
+			className={`${prata.variable} ${golos.variable} ${cormorant.variable}`}
 		>
 			<body>
 				<NextIntlClientProvider>

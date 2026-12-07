@@ -6,7 +6,10 @@ import ArrowIcon from '@/components/ui/ArrowIcon';
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 import styles from './Footer.module.css';
 
-/** Site footer: brand statement, navigation, contacts, hours, legal data, socials and credit. */
+/**
+ * Catalogue colophon: brand line, navigation, contacts, hours and socials over
+ * hairline rules, then the legal row, language choice, credit and back-to-top.
+ */
 export default async function Footer() {
 	const [t, common, a11y, nav] = await Promise.all([
 		getTranslations('footer'),
@@ -21,24 +24,17 @@ export default async function Footer() {
 			<div className={`container ${styles.inner}`}>
 				<div className={styles.top}>
 					<div className={styles.brandColumn}>
-						<Link
-							href="/"
-							className={styles.brand}
-							aria-label={common('brand')}
-						>
+						<Link href="/" className={styles.brand} aria-label={common('brand')}>
 							<RubensMark
 								layout="lockup"
-								size="lg"
+								size="md"
 								wordmark={common('brand')}
 								decorative
 							/>
 						</Link>
 						<p className={styles.tagline}>{common('tagline')}</p>
 						<p className={styles.description}>{t('description')}</p>
-						<p className={styles.status}>
-							<span className={styles.statusDot} aria-hidden="true" />
-							{t('status')}
-						</p>
+						<p className={styles.status}>{t('status')}</p>
 					</div>
 
 					<nav className={styles.column} aria-label={a11y('footerNav')}>
@@ -83,7 +79,7 @@ export default async function Footer() {
 						<p className={`${styles.columnTitle} ${styles.socialTitle}`}>
 							{t('socialLabel')}
 						</p>
-						<ul className={`${styles.list} ${styles.socialList}`} role="list">
+						<ul className={styles.list} role="list">
 							<li>
 								<a
 									href={site.instagram}
@@ -110,20 +106,16 @@ export default async function Footer() {
 					</div>
 				</div>
 
-				<div className={styles.middle}>
-					<ul className={styles.legal} role="list">
-						<li className={styles.legalName}>{t('legalName')}</li>
-						<li>
-							<Link href="/privacy" className={styles.legalLink}>
-								{t('privacyLink')}
-							</Link>
-						</li>
-					</ul>
-
+				<div className={styles.legalRow}>
+					<p className={styles.legalName}>{t('legalName')}</p>
+					<Link href="/privacy" className={styles.legalLink}>
+						{t('privacyLink')}
+					</Link>
 					<LanguageSwitcher variant="footer" />
 				</div>
 
 				<div className={styles.bottom}>
+					<p>{t('rights', {year})}</p>
 					<p className={styles.credit}>
 						<span>{t('creditPrefix')}</span>{' '}
 						<a
@@ -135,7 +127,7 @@ export default async function Footer() {
 							{t('creditBrand')}
 							<span className="sr-only"> ({common('external')})</span>
 						</a>
-						<span className={styles.creditSeparator} aria-hidden="true">
+						<span className={styles.separator} aria-hidden="true">
 							·
 						</span>
 						<a
@@ -148,12 +140,9 @@ export default async function Footer() {
 							<span className="sr-only"> ({common('external')})</span>
 						</a>
 					</p>
-
-					<p className={styles.rights}>{t('rights', {year})}</p>
-
 					<a href="#top" className={styles.toTop}>
 						{t('backToTop')}
-						<ArrowIcon size={12} direction="up" />
+						<ArrowIcon size={11} direction="up" />
 					</a>
 				</div>
 			</div>

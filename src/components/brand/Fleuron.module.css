@@ -1,0 +1,42 @@
+.fleuron {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-width: 16rem;
+	overflow: visible;
+}
+
+.line {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+	opacity: 0.6;
+}
+
+.lozenge {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+}
+
+.dot {
+	fill: currentColor;
+}
+
+.ink {
+	color: var(--fg);
+}
+
+.inverse {
+	color: var(--fg-inverse);
+}
+
+.gilt {
+	color: var(--gilt);
+}
+
+.muted {
+	color: var(--fg-muted);
+}

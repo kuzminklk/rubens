@@ -1,43 +1,41 @@
 import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
-import {ArrowIcon, ArtPlate} from '@/components/ui';
+import {ART} from '@/content/art';
+import {Plate} from '@/components/brand';
 import styles from './not-found.module.css';
 
-/** Localized 404 — illustration, message and the two useful ways back. */
+/** Localized 404 — an empty gallery wall with the hero plate and two ways back. */
 export default async function NotFound() {
-	const [t, common] = await Promise.all([
-		getTranslations('notFound'),
-		getTranslations('common'),
-	]);
+	const t = await getTranslations('notFound');
 
 	return (
 		<section className={styles.wrap} aria-labelledby="not-found-title">
 			<div className={`container ${styles.inner}`}>
-				<div className={styles.copy}>
+				<div className={styles.plaque}>
 					<p className={styles.code}>{t('code')}</p>
 					<h1 id="not-found-title" className={styles.title}>
 						{t('title')}
 					</h1>
 					<p className={styles.description}>{t('description')}</p>
 					<div className={styles.actions}>
-						<Link href="/" className="btn btn--primary">
+						<Link href="/" className="btn btn--solid">
 							{t('cta')}
-							<ArrowIcon />
 						</Link>
-						<Link href="/tours" className="btn btn--outline">
+						<Link href="/tours" className="link-arrow">
 							{t('secondary')}
-							<ArrowIcon direction="e" />
 						</Link>
 					</div>
 				</div>
 
-				<div className={styles.art} aria-hidden="true">
-					<ArtPlate name="compass" />
+				<div className={styles.plateWrap}>
+					<Plate
+						art={ART.hero}
+						ratio="16 / 9"
+						credit
+						sizes="(min-width: 1024px) 52vw, 100vw"
+					/>
 				</div>
 			</div>
-			<p className={styles.stamp} aria-hidden="true">
-				{common('tagline')}
-			</p>
 		</section>
 	);
 }

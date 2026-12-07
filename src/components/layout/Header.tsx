@@ -11,7 +11,32 @@ import styles from './Header.module.css';
 
 const MENU_ID = 'site-menu';
 
-/** Sticky site header: wordmark, desktop navigation, language switcher, phone CTA and mobile menu trigger. */
+function PhoneIcon({className}: {className?: string}) {
+	return (
+		<svg
+			className={className}
+			width="15"
+			height="15"
+			viewBox="0 0 16 16"
+			fill="none"
+			aria-hidden="true"
+			focusable="false"
+		>
+			<path
+				d="M3.2 2.2h2.3l1 2.6-1.5 1.1a9.7 9.7 0 0 0 4.1 4.1l1.1-1.5 2.6 1v2.3c0 .7-.6 1.2-1.3 1.1A12.6 12.6 0 0 1 2.1 3.5c-.1-.7.4-1.3 1.1-1.3Z"
+				stroke="currentColor"
+				strokeWidth="1"
+				strokeLinejoin="round"
+			/>
+		</svg>
+	);
+}
+
+/**
+ * Gallery header: serif wordmark over a hairline rule, small-caps catalogue
+ * navigation, circular language switcher, phone as a catalogue line and the
+ * accessible mobile-menu trigger.
+ */
 export default function Header() {
 	const t = useTranslations();
 	const pathname = usePathname();
@@ -44,9 +69,10 @@ export default function Header() {
 					onClick={closeMenu}
 				>
 					<RubensMark
-						layout="lockup"
+						layout="wordmark"
 						size="md"
 						wordmark={t('common.brand')}
+						microline={false}
 						decorative
 					/>
 				</Link>
@@ -74,28 +100,18 @@ export default function Header() {
 				<div className={styles.actions}>
 					<LanguageSwitcher className={styles.languages} />
 
+					<span className={styles.verticalRule} aria-hidden="true" />
+
 					<a
 						href={`tel:${site.phone}`}
 						className={styles.phone}
 						aria-label={`${t('nav.phoneLabel')}: ${site.phoneDisplay}`}
 					>
-						<svg
-							className={styles.phoneIcon}
-							width="16"
-							height="16"
-							viewBox="0 0 16 16"
-							fill="none"
-							aria-hidden="true"
-							focusable="false"
-						>
-							<path
-								d="M3.2 2.2h2.3l1 2.6-1.5 1.1a9.7 9.7 0 0 0 4.1 4.1l1.1-1.5 2.6 1v2.3c0 .7-.6 1.2-1.3 1.1A12.6 12.6 0 0 1 2.1 3.5c-.1-.7.4-1.3 1.1-1.3Z"
-								stroke="currentColor"
-								strokeWidth="1.1"
-								strokeLinejoin="round"
-							/>
-						</svg>
-						<span className={styles.phoneNumber}>{site.phoneDisplay}</span>
+						<PhoneIcon className={styles.phoneIcon} />
+						<span className={styles.phoneText}>
+							<span className={styles.phoneNumber}>{site.phoneDisplay}</span>
+							<span className={styles.phoneLabel}>{site.cityRu}</span>
+						</span>
 					</a>
 
 					<button

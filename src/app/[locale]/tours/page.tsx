@@ -2,7 +2,9 @@ import type {Metadata} from 'next';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import type {Locale} from '@/i18n/routing';
 import {Link} from '@/i18n/navigation';
+import {ART} from '@/content/art';
 import {pageMetadata} from '@/lib/seo';
+import {Plate} from '@/components/brand';
 import {ArrowIcon, CtaBand, PageHero, Reveal, SectionHeading} from '@/components/ui';
 import styles from './tours.module.css';
 
@@ -29,11 +31,12 @@ export default async function ToursPage({params}: ToursPageProps) {
 	const locale = requested as Locale;
 	setRequestLocale(locale);
 
-	const [t, formats, common, nav] = await Promise.all([
+	const [t, formats, common, nav, a11y] = await Promise.all([
 		getTranslations('toursPage'),
 		getTranslations('formats'),
 		getTranslations('common'),
 		getTranslations('nav'),
+		getTranslations('a11y'),
 	]);
 
 	const formatItems = formats.raw('items') as FormatItem[];
@@ -48,7 +51,27 @@ export default async function ToursPage({params}: ToursPageProps) {
 				accent={t('heroTitleAccent')}
 				lead={t('heroLead')}
 				aside={t('heroAside')}
-			/>
+			>
+				<Link href="/contact" className="btn btn--solid">
+					{common('ctaSelect')}
+				</Link>
+				<Link href="/destinations" className="link-arrow">
+					{t('destinationsLink')}
+					<ArrowIcon size={12} />
+				</Link>
+			</PageHero>
+
+			<div className={`bleed ${styles.heroPlate}`}>
+				<Plate
+					art={ART.hero}
+					variant="full"
+					ratio="21 / 9"
+					priority
+					credit
+					sizes="100vw"
+					className="plate--bleed"
+				/>
+			</div>
 
 			<section className={`section ${styles.formats}`} aria-labelledby="tours-formats">
 				<div className="container">
@@ -63,16 +86,16 @@ export default async function ToursPage({params}: ToursPageProps) {
 					<ul className={styles.formatGrid} role="list">
 						{formatItems.map((item, index) => (
 							<li key={item.id}>
-								<Reveal delay={index * 60} className={styles.formatCard}>
+								<Reveal delay={index * 50} className={styles.formatCard}>
 									<div className={styles.formatTop}>
-										<span className={styles.formatNum}>
+										<span className={styles.formatIndex} aria-hidden="true">
 											{String(index + 1).padStart(2, '0')}
 										</span>
-										<span className="tag tag--accent">{item.tag}</span>
+										<span className="tag">{item.tag}</span>
 									</div>
 									<h3 className={styles.formatTitle}>{item.title}</h3>
 									<p className={styles.formatText}>{item.text}</p>
-									<Link href="/contact" className={styles.formatLink}>
+									<Link href="/contact" className="link-arrow">
 										{common('ctaSelect')}
 										<ArrowIcon size={12} />
 									</Link>
@@ -81,23 +104,26 @@ export default async function ToursPage({params}: ToursPageProps) {
 						))}
 					</ul>
 
-					<p className={styles.formatsNote}>{formats('note')}</p>
+					<p className={styles.note}>{formats('note')}</p>
 				</div>
 			</section>
 
 			<section className={`section ${styles.included}`} aria-labelledby="tours-included">
 				<div className="container">
-					<header className={styles.sectionHead}>
+					<div className={styles.sectionHead}>
+						<p className="label">
+							<span className="numeral numeral--sm">{'II'}</span>
+							{common('ctaSelect')}
+						</p>
 						<h2 id="tours-included" className={styles.sectionTitle}>
 							{t('includedTitle')}
 						</h2>
-						<span className={styles.sectionRule} aria-hidden="true" />
-					</header>
+					</div>
 
 					<ul className={styles.includedGrid} role="list">
 						{included.map((item, index) => (
 							<li key={item.title} className={styles.includedItem}>
-								<span className={styles.includedNum} aria-hidden="true">
+								<span className={styles.includedIndex} aria-hidden="true">
 									{String(index + 1).padStart(2, '0')}
 								</span>
 								<div className={styles.includedBody}>
@@ -110,10 +136,11 @@ export default async function ToursPage({params}: ToursPageProps) {
 				</div>
 			</section>
 
-			<section className={`section--tight section ${styles.requestSection}`} aria-labelledby="tours-request">
+			<section className={`section ${styles.requestSection}`} aria-labelledby="tours-request">
 				<div className="container">
 					<div className={styles.requestPanel}>
 						<div className={styles.requestCopy}>
+							<p className="label label--rule">{nav('tours')}</p>
 							<h2 id="tours-request" className={styles.requestTitle}>
 								{t('requestTitle')}
 							</h2>
@@ -121,17 +148,17 @@ export default async function ToursPage({params}: ToursPageProps) {
 							<p className={styles.requestNote}>{t('requestNote')}</p>
 						</div>
 						<div className={styles.requestActions}>
-							<Link href="/contact" className="btn btn--primary">
+							<Link href="/contact" className="btn btn--solid">
 								{common('ctaSelect')}
-								<ArrowIcon />
 							</Link>
-							<Link href="/destinations" className={`link-arrow ${styles.requestLink}`}>
+							<Link href="/destinations" className="link-arrow">
 								{t('destinationsLink')}
 								<ArrowIcon size={12} />
 							</Link>
 						</div>
 					</div>
 				</div>
+				<span className="sr-only">{a11y('formStatus')}</span>
 			</section>
 
 			<CtaBand />
