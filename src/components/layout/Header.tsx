@@ -110,7 +110,7 @@ export default function Header() {
 						aria-label={open ? t('a11y.closeMenu') : t('a11y.openMenu')}
 						onClick={() => setOpen((value) => !value)}
 					>
-						<Icon name={open ? 'close' : 'menu'} size={20} />
+						<Icon name={open ? 'close' : 'menu'} size={18} />
 					</button>
 				</div>
 			</div>

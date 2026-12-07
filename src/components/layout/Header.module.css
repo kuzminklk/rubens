@@ -174,13 +174,22 @@
 .toggle {
 	position: relative;
 	display: none;
-	width: 2.75rem;
-	height: 2.75rem;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
 	border: 1px solid var(--line-strong);
 	border-radius: 50%;
 	transition:
 		border-color var(--dur) var(--ease),
 		color var(--dur) var(--ease);
+}
+
+/* Invisible 44px hit area around the 40px visual circle. */
+.toggle::after {
+	position: absolute;
+	inset: -0.125rem;
+	border-radius: 50%;
+	content: '';
 }
 
 .toggle:hover {
@@ -217,12 +226,27 @@
 		display: none;
 	}
 
+	.phone {
+		position: relative;
+		padding: 0;
+	}
+
+	.phone::after {
+		position: absolute;
+		inset: -0.125rem;
+		border-radius: 50%;
+		content: '';
+	}
+
+	/* The Icon is the svg itself, so the circle is drawn on it and the padding
+	   keeps the 24-grid glyph at ~17 px inside the 40 px target. */
 	.phoneIcon {
-		display: grid;
-		place-items: center;
-		width: 2.75rem;
-		height: 2.75rem;
-		border: 1px solid var(--line);
+		display: block;
+		box-sizing: border-box;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0.72rem;
+		border: 1px solid var(--line-strong);
 		border-radius: 50%;
 	}
 }

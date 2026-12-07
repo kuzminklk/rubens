@@ -33,24 +33,10 @@
 	min-height: calc(100dvh - var(--header-h));
 	max-width: var(--container);
 	margin-inline: auto;
-	padding: var(--space-6) var(--gutter) var(--space-7);
+	padding: var(--space-5) var(--gutter) var(--space-7);
 }
 
 /* Navigation ---------------------------------------------------------------- */
-
-.panelHead {
-	display: flex;
-	align-items: center;
-	gap: var(--space-4);
-	padding-bottom: var(--space-4);
-	border-bottom: 1px solid var(--line-strong);
-}
-
-.panelHeadRule {
-	flex: 1;
-	height: 1px;
-	background: var(--line);
-}
 
 .navList {
 	display: grid;

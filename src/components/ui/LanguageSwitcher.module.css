@@ -105,14 +105,32 @@
 	border-bottom: 0;
 }
 
+/* The base ::after is a transparent absolute hit area for the circular header
+   switcher; panel rows need a real, static active marker instead. */
+.panel .link::after {
+	position: static;
+	inset: auto;
+	width: auto;
+	height: auto;
+	border-radius: 0;
+	content: none;
+}
+
 .panel .link[data-active='true'] {
 	background: none;
 	color: var(--fg);
 }
 
 .panel .link[data-active='true']::after {
+	position: static;
+	inset: auto;
+	display: inline-block;
+	margin-inline-start: auto;
+	padding-inline-start: var(--space-3);
+	border-radius: 0;
 	font-family: var(--font-body);
 	font-size: 0.5625rem;
+	line-height: 1;
 	letter-spacing: 0.18em;
 	text-transform: uppercase;
 	color: var(--accent);
