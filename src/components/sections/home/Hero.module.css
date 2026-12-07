@@ -97,16 +97,24 @@
 }
 
 .circle {
+	/* Hero-local circle sizing: the shared `--circle-lg` is a little small for
+	   the long RU/BE labels once they are allowed to wrap inside the ring. */
+	--btn-circle: clamp(6.5rem, 24vw, 8rem);
+	padding: var(--space-3);
 	font-family: var(--font-body);
 }
 
-.circleLabel {
-	max-width: 9ch;
+.actions .circleLabel {
+	max-width: 100%;
+	white-space: normal;
+	text-align: center;
 	line-height: 1.35;
+	letter-spacing: 0.12em;
 }
 
 .secondary {
 	white-space: nowrap;
+	min-height: 2.75rem;
 }
 
 /* The painting room -------------------------------------------------------- */
@@ -164,5 +172,52 @@
 	/* City and year already live in the eyebrow on the smallest screens. */
 	.topMeta {
 		display: none;
+	}
+}
+
+/* Phones: the CANTO circle cannot hold the long uppercase label legibly, so
+   the primary action swaps to the gallery's single filled button (full label
+   on one line, 44px+ tap target); the circle returns from 30rem up. */
+@media (max-width: 30rem) {
+	.actions {
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-start;
+		gap: var(--space-4);
+	}
+
+	.actions .circle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: auto;
+		min-height: 3rem;
+		padding: 0.9rem 1.4rem;
+		border: 1px solid var(--fg);
+		border-radius: 0;
+		background: var(--fg);
+		color: var(--bg);
+		font-size: var(--text-micro);
+		letter-spacing: var(--tracking-label);
+	}
+
+	.actions .circle:hover {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: var(--accent-contrast);
+	}
+
+	.actions .circleLabel {
+		max-width: none;
+		white-space: nowrap;
+		font-size: inherit;
+		letter-spacing: inherit;
+		line-height: 1;
+	}
+
+	.actions .secondary {
+		justify-content: center;
+		min-height: 2.75rem;
 	}
 }
