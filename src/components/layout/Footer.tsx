@@ -54,25 +54,25 @@ export default async function Footer() {
 						<p className={styles.columnTitle}>{t('contactsLabel')}</p>
 						<ul className={styles.list} role="list">
 							<li className={styles.contactItem}>
-								<Icon name="phone" size={14} className={styles.icon} />
+								<Icon name="phone" size={16} className={styles.icon} />
 								<a href={`tel:${site.phone}`} className={styles.link}>
 									{site.phoneDisplay}
 								</a>
 							</li>
 							<li className={styles.contactItem}>
-								<Icon name="phone" size={14} className={styles.icon} />
+								<Icon name="phone" size={16} className={styles.icon} />
 								<a href={`tel:${site.phoneCity}`} className={styles.link}>
 									{site.phoneCityDisplay}
 								</a>
 							</li>
 							<li className={styles.contactItem}>
-								<Icon name="mail" size={14} className={styles.icon} />
+								<Icon name="mail" size={16} className={styles.icon} />
 								<a href={`mailto:${site.email}`} className={styles.link}>
 									{site.email}
 								</a>
 							</li>
 							<li className={`${styles.contactItem} ${styles.muted}`}>
-								<Icon name="pin" size={14} className={styles.icon} />
+								<Icon name="pin" size={16} className={styles.icon} />
 								{t('addressShort')}
 							</li>
 						</ul>
@@ -81,7 +81,7 @@ export default async function Footer() {
 					<div className={styles.column}>
 						<p className={styles.columnTitle}>{t('hoursLabel')}</p>
 						<p className={styles.hours}>
-							<Icon name="clock" size={14} className={styles.icon} />
+							<Icon name="clock" size={16} className={styles.icon} />
 							{t('hours')}
 						</p>
 
@@ -96,7 +96,7 @@ export default async function Footer() {
 									rel="noopener noreferrer"
 									className={`${styles.link} ${styles.socialLink}`}
 								>
-									<Icon name="instagram" size={14} className={styles.icon} />
+									<Icon name="instagram" size={16} className={styles.icon} />
 									Instagram · {site.instagramHandle}
 									<span className="sr-only"> ({common('external')})</span>
 								</a>
@@ -108,7 +108,7 @@ export default async function Footer() {
 									rel="noopener noreferrer"
 									className={`${styles.link} ${styles.socialLink}`}
 								>
-									<Icon name="vk" size={14} className={styles.icon} />
+									<Icon name="vk" size={16} className={styles.icon} />
 									VK · vk.ru/rubens_tour
 									<span className="sr-only"> ({common('external')})</span>
 								</a>
@@ -136,7 +136,7 @@ export default async function Footer() {
 							className={styles.creditLink}
 						>
 							{t('creditBrand')}
-							<Icon name="external" size={11} className={styles.externalIcon} />
+							<Icon name="external" size={16} className={styles.externalIcon} />
 							<span className="sr-only"> ({common('external')})</span>
 						</a>
 						<span className={styles.separator} aria-hidden="true">
@@ -149,7 +149,7 @@ export default async function Footer() {
 							className={styles.creditLink}
 						>
 							{t('creditAuthor')}
-							<Icon name="external" size={11} className={styles.externalIcon} />
+							<Icon name="external" size={16} className={styles.externalIcon} />
 							<span className="sr-only"> ({common('external')})</span>
 						</a>
 					</p>

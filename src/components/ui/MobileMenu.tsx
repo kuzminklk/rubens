@@ -132,7 +132,7 @@ export default function MobileMenu({open, onClose, id}: MobileMenuProps) {
 										{t(`nav.${item.key}`)}
 									</span>
 									<ArrowIcon
-										size={14}
+										size={18}
 										direction="e"
 										className={styles.navArrow}
 									/>
@@ -146,7 +146,7 @@ export default function MobileMenu({open, onClose, id}: MobileMenuProps) {
 					<Link href="/contact" className={styles.cta} onClick={onClose}>
 						<span>{common('ctaSelect')}</span>
 						<span className={styles.ctaCircle} aria-hidden="true">
-							<ArrowIcon size={14} />
+							<ArrowIcon size={18} />
 						</span>
 					</Link>
 
@@ -165,7 +165,7 @@ export default function MobileMenu({open, onClose, id}: MobileMenuProps) {
 
 					<div className={styles.locales}>
 						<p className={styles.localesLabel}>
-							<Icon name="globe" size={12} />
+							<Icon name="globe" size={16} />
 							{footer('languageLabel')}
 						</p>
 						<LanguageSwitcher variant="panel" />

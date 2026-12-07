@@ -162,11 +162,11 @@ export default function ContactForm() {
 
 				<div className={styles.actions}>
 					<button type="submit" className="btn btn--solid">
-						<Icon name="send" size={14} />
+						<Icon name="send" size={18} />
 						{t('formSubmit')}
 					</button>
 					<button type="button" className="btn btn--ghost" onClick={copyRequest}>
-						<Icon name="copy" size={14} />
+						<Icon name="copy" size={18} />
 						{t('formCopy')}
 					</button>
 				</div>
@@ -174,7 +174,7 @@ export default function ContactForm() {
 				<p className={styles.status} role="status" aria-live="polite">
 					{status === 'copied' ? (
 						<>
-							<Icon name="check" size={14} className={styles.statusIcon} />
+							<Icon name="check" size={16} className={styles.statusIcon} />
 							{t('formCopied')}
 						</>
 					) : null}

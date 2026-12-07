@@ -143,7 +143,7 @@ export default async function ContactPage({params}: ContactPageProps) {
 												? 'phone'
 												: 'mail'
 										}
-										size={13}
+										size={22}
 										className={styles.channelIcon}
 									/>
 									{channel.label}
@@ -172,7 +172,7 @@ export default async function ContactPage({params}: ContactPageProps) {
 
 							<div className={styles.hoursBlock}>
 								<p className={styles.hoursLabel}>
-									<Icon name="clock" size={12} />
+									<Icon name="clock" size={20} />
 									{t('hoursTitle')}
 								</p>
 								<p className={styles.hoursValue}>{t('hoursValue')}</p>
@@ -211,7 +211,7 @@ export default async function ContactPage({params}: ContactPageProps) {
 										>
 											<Icon
 												name="instagram"
-												size={14}
+												size={18}
 												className={styles.socialIcon}
 											/>
 											Instagram · {site.instagramHandle}
@@ -230,7 +230,7 @@ export default async function ContactPage({params}: ContactPageProps) {
 										>
 											<Icon
 												name="vk"
-												size={14}
+												size={18}
 												className={styles.socialIcon}
 											/>
 											VK · vk.ru/rubens_tour

@@ -60,12 +60,13 @@
 
 .channelIcon {
 	flex: none;
+	margin-top: -0.05em;
 }
 
 .sectionIcon {
 	display: inline-block;
 	margin-right: var(--space-2);
-	vertical-align: -0.12em;
+	vertical-align: -0.16em;
 	color: var(--fg-muted);
 }
 

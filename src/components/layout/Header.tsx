@@ -95,7 +95,7 @@ export default function Header() {
 						className={styles.phone}
 						aria-label={`${t('nav.phoneLabel')}: ${site.phoneDisplay}`}
 					>
-						<Icon name="phone" size={16} className={styles.phoneIcon} />
+						<Icon name="phone" size={20} className={styles.phoneIcon} />
 						<span className={styles.phoneText}>
 							<span className={styles.phoneNumber}>{site.phoneDisplay}</span>
 							<span className={styles.phoneLabel}>{site.cityRu}</span>

@@ -100,7 +100,7 @@ export default async function MapCard({className}: MapCardProps) {
 						aria-label={`${t('mapCta')}. ${a11y('mapLink')}`}
 					>
 						{t('mapCta')}
-						<Icon name="map" size={14} />
+						<Icon name="map" size={20} />
 					</a>
 				</span>
 			</figcaption>
