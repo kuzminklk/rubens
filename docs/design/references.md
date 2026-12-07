@@ -97,7 +97,8 @@ requests, AA contrast, reduced-motion discipline, static deployment.
 
 ## 8. Change log
 
-| Date       | Change                                                                                                                                                                                         | Owner    |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| 2026-12-07 | v1: CANTO × Crave mix; illustration set, stamps/tickets, parchment palette                                                                                                                     | designer |
-| 2026-12-07 | **v2: CANTO-only classical gallery**; ivory/ink/red/gilt palette, Prata + Cormorant + Golos, public-domain painting plates, cartoon layer removed, docs rewritten, OG/favicon/seal regenerated | designer |
+| Date       | Change                                                                                                                                                                                                    | Owner    |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| 2026-12-07 | v1: CANTO × Crave mix; illustration set, stamps/tickets, parchment palette                                                                                                                                | designer |
+| 2026-12-07 | **v2: CANTO-only classical gallery**; ivory/ink/red/gilt palette, Prata + Cormorant + Golos, public-domain painting plates, cartoon layer removed, docs rewritten, OG/favicon/seal regenerated            | designer |
+| 2026-12-08 | **v2.1: Portal logo system** — classical arch + rising-sun emblem, Prata-outline RU/EN lockups, print-ready SVG pack, 17+6 icon set, Portal app icons/OG; engraved-R seal retired at the client's request | designer |

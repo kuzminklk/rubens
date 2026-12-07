@@ -36,7 +36,7 @@ Do not introduce colours outside `src/styles/tokens.css`.
 | `--fg-inverse`                   | `#f2ede3`       | Text in black rooms                                             |
 | `--line` / `--line-strong`       | ink hairlines   | Rules, frames, form underlines                                  |
 | `--line-inverse`                 | ivory hairlines | Rules and frames in black rooms                                 |
-| `--accent` (`--raw-gallery-red`) | `#8a2e22`       | The single colour accent: links, active marks, the seal         |
+| `--accent` (`--raw-gallery-red`) | `#8a2e22`       | The single colour accent: links, active marks, the logo sun     |
 | `--accent-hover`                 | `#6c231a`       | Hover/active red                                                |
 | `--accent-contrast`              | `#f2ede3`       | Text on red                                                     |
 | `--gilt`                         | `#a9854f`       | Rare metallic detail: hairlines, ornament only (2.9:1 on ivory) |
@@ -46,7 +46,7 @@ Do not introduce colours outside `src/styles/tokens.css`.
 ### Colour rules
 
 - **Ivory and ink carry everything.** Gallery red is the only colour accent, and only in small
-  doses (links, active marks, the seal lozenge). Gilt is the rarest — hairlines, ornament, hover
+  doses (links, active marks, the emblem sun). Gilt is the rarest — hairlines, ornament, hover
   rules; it never fills a block.
 - **No warm parchment-brown, no ochre blocks, no multiple illustration colours.** That palette
   belonged to v1 and is removed.
@@ -107,7 +107,7 @@ add per section.
   `.bleed` (escape hatch) or a full-width `<section>` with an inner container.
 - **Museum asymmetry:** editorial splits such as `7fr / 5fr` (text / plate) with a 1 px rule;
   alternate sides between sections. Headlines may be offset by `clamp()` margins but must never
-  overflow the container (see §7 hero note).
+  overflow the container (see the hero recipe in §7).
 - **Breakpoints:** base 360–479 px (single column, plate ≤ 30rem), `48rem` (768) two columns,
   `60rem` (960) full desktop split, `80rem` (1280) the 80 rem container; test at 1440.
 - Sections are numbered with real copy strings (`I — Манифест`, roman numerals allowed) and a
@@ -141,7 +141,47 @@ Compatibility aliases kept during the refactor: `.eyebrow` and `.mono-label` ren
 `.btn--primary`/`.btn--ink` render as `.btn--solid`; `.btn--ghost` remains. Removed classes:
 `.stamp`, `.script`, `.annotation`, `.marquee`.
 
-## 6. Page recipes
+## 6. Brand, logo and icons
+
+The identity ships as **«The Portal»**: a solid classical archway holding a half-sun rising on
+the horizon (five fine rays), with a Prata-outlined wordmark lockup. The retired engraved-R seal
+must not be reintroduced. Rules, geometry, clear space, colourways and the print SVG pack live in
+[logo.md](logo.md); the line-icon system in [icons.md](icons.md).
+
+Use the components — never copy the SVG paths into pages or retype the wordmark:
+
+```tsx
+import {RubensMark, Emblem, Icon} from '@/components/brand';
+
+<RubensMark layout="horizontal" size="md" wordmark={t('common.brand')} microline={false} decorative />
+<RubensMark layout="stacked" tone="inverse" />   {/* black rooms / footer colophon */}
+<Emblem tone="ink" size={40} />                   {/* mark-only accents (404, PageHero) */}
+<Icon name="phone" size={20} />                   {/* decorative next to text */}
+<Icon name="arrow-e" title={t('a11y.open')} />    {/* only when the icon carries meaning */}
+```
+
+| Component    | API (frozen)                                                                                                                                                                                                                                  | Notes                                                                                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RubensMark` | `layout?: 'horizontal'\|'stacked'\|'wordmark'\|'emblem'` (+ legacy `lockup`→stacked, `seal`→emblem), `tone?: 'ink'\|'inverse'\|'accent'`, `size?: 'sm'\|'md'\|'lg'`, `wordmark?`, `microline?`, `microlineText?`, `decorative?`, `className?` | Emblem inline SVG + real HTML wordmark in the Prata webfont + hairline rule + microline. Tracking auto-switches .085 em (Cyrillic) / .095 em (Latin). `tone="inverse"` for `.on-ink`. |
+| `Emblem`     | `tone?: 'ink'\|'inverse'\|'mono'\|'mono-inverse'\|'accent'`, `size?: number\|string`, `className?`                                                                                                                                            | Standalone mark, 64-unit grid, `aria-hidden`, walls/horizon/rays `currentColor`, gallery-red sun (mono variants single-colour).                                                       |
+| `Icon`       | `name: IconName`, `size?: number` (24 default), `className?`, `title?`, `decorative?`                                                                                                                                                         | 24-unit line grid, `currentColor`, UI 1.5 / collection 1.25 stroke handled internally. `aria-hidden` unless `title` is given (then `role="img"` + `<title>`).                         |
+
+Rules:
+
+- **Logo colours are closed:** ink `#141210`, ivory `#f2ede3`, gallery red `#8a2e22` only. Gilt is
+  never a logo colour; do not recolour the sun or add a fifth colour.
+- **Clear space** ≥ half the emblem height on every side; keep the mark on a solid ivory or ink
+  plate, never on busy paint. Minimum sizes: horizontal lockup 180 px / 28 mm, stacked 140 px /
+  20 mm, emblem 24 px / 8 mm, simplified emblem 16 px.
+- **RU or EN lockup**, never mixed; omit the microline below 180 px / 28 mm.
+- Icons are quiet servants: no accent colour, never larger than the adjacent label, never the only
+  carrier of meaning. Icon-only controls keep a localized `aria-label` (44 px touch target).
+- Raster icons and OG cards are regenerated from the same geometry:
+  `python3 scripts/generate-logo-svgs.py` (logo/icon SVGs + favicon/mark + path data),
+  `python3 scripts/generate-brand-assets.py` (icon.png / apple-icon.png / grain),
+  `python3 scripts/generate-og.py` (per-locale OG). Never hand-edit generated files.
+
+## 7. Page recipes
 
 ### Header
 
@@ -175,10 +215,10 @@ Gallery red never carries text here.
 
 ### Footer
 
-Catalogue colophon on ivory warm or ink: wordmark/seal, contacts, opening hours, legal data,
+Catalogue colophon on ivory warm or ink: wordmark/emblem, contacts, opening hours, legal data,
 language, credit; small-caps column titles, hairline separators.
 
-## 7. Motion
+## 8. Motion
 
 | Token        | Value                        | Use                    |
 | ------------ | ---------------------------- | ---------------------- |
@@ -193,9 +233,9 @@ scale (≤1.02). Forbidden: marquees, playful tilts, parallax, scroll-jacking, a
 anything that moves layout. Every animation needs a `prefers-reduced-motion: reduce` path;
 `base.css` clamps durations globally and component modules must set `animation: none` for loops.
 
-## 8. Accessibility invariants
+## 9. Accessibility invariants
 
-- Decorative brand SVGs (`Seal`, `Fleuron`) are `aria-hidden`/`focusable="false"`. Plates use a
+- Decorative brand SVGs (`Emblem`, `Fleuron`, `Icon`) are `aria-hidden`/`focusable="false"`. Plates use a
   real `<img>` with `alt` (the museum label) — paintings are content, not decoration.
 - One `h1` per page; landmarks and skip link mandatory; focus visible on ivory and in black
   rooms (`--focus-ring` / `--focus-ring-ink`).
@@ -204,37 +244,42 @@ anything that moves layout. Every animation needs a `prefers-reduced-motion: red
 - 200 % zoom and 320 px width must not cause horizontal scrolling of content.
 - Images: local renditions only, no external requests, width/height set to avoid CLS.
 
-## 9. Do / don't
+## 10. Do / don't
 
 **Do**
 
 - Start from ivory, ink, one red mark; add gilt only as a hairline or ornament.
 - Frame paintings with hairlines and give them museum labels; let whitespace work.
 - Use Prata for display, Cormorant italic for accents/quotes/captions, Golos for body/labels.
+- Render the brand through `RubensMark`/`Emblem`/`Icon`; keep logo colours ink/ivory/red only.
 - Keep one primary action per view (black filled button); everything else is text/circle.
 - Put artwork on ivory mats or in black rooms; keep captions and credits visible.
 
 **Don't**
 
 - Don't use Unbounded, Caveat, cartoon illustrations, stamps, tickets, stickers or marquees.
+- Don't recreate the retired R seal, retypeset the wordmark, recolour the sun or trace logo SVGs into pages.
 - Don't fill blocks with red/gilt; don't use ochre or warm-brown surfaces; don't add gradients.
 - Don't put gallery-red text on ink; don't use gilt for body text.
 - Don't crop paintings into unreadable slivers; focal points are declared in `art.ts`.
 - Don't invent catalogue numbers/dates; captions come from `src/content/art.ts`.
 
-## 10. File map
+## 11. File map
 
 ```
 src/styles/tokens.css             palette, type scale, spacing, plate tokens, motion, z-index
 src/styles/base.css               reset, museum typography, layout helpers, black rooms
 src/styles/components.css         labels, numerals, plates, buttons, forms, rules
-src/components/brand/**           RubensMark, Seal, Plate, Fleuron, Grain
+src/components/brand/**           RubensMark, Emblem, Icon, Plate, MuseumCaption, Fleuron, Grain
+public/brand/logo/**              print-ready Portal lockups/emblem/wordmarks/app icon (20 SVGs)
+public/brand/icons/**             17 UI + 6 collection icon SVGs
 src/content/art.ts                typed ART record (generated by scripts/fetch-art.py)
 public/art/                       responsive public-domain paintings (400/800/1600/2400)
 public/brand/**                   favicon.svg, mark.svg, icon.png, apple-icon.png, grain.png
 public/og/{ru,be,en}.png          1200×630 classical social cards
 scripts/fetch-art.py              reproducible artwork fetcher + art.ts + credits
-scripts/generate-brand-assets.py  seal favicon/icons + grain
+scripts/generate-logo-svgs.py     logo/icon SVGs + favicon/mark + icon path data
+scripts/generate-brand-assets.py  icon.png / apple-icon.png / grain
 scripts/generate-og.py            per-locale OG cards (local OFL fonts)
 docs/design/**                    this contract
 ```

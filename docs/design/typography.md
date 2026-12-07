@@ -106,15 +106,16 @@ Prata headings. Never track lowercase body copy.
 
 ## 7. Assets and regeneration
 
-| Asset         | Source                           | Notes                                                                                                                           |
-| ------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Webfonts      | `next/font/google` at build time | Prata, Cormorant Garamond, Golos Text — self-hosted, no runtime CDN                                                             |
-| OG type       | `scripts/generate-og.py`         | Prata wordmark/tagline, Cormorant italic caption, Golos labels; fonts cached in `.cache/og-fonts` (gitignored) or `OG_FONT_DIR` |
-| Wordmark/seal | `<RubensMark>` / `<Seal>`        | Seal is vector geometry, independent of fonts                                                                                   |
+| Asset           | Source                           | Notes                                                                                                                           |
+| --------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Webfonts        | `next/font/google` at build time | Prata, Cormorant Garamond, Golos Text — self-hosted, no runtime CDN                                                             |
+| OG type         | `scripts/generate-og.py`         | Prata wordmark/tagline, Cormorant italic caption, Golos labels; fonts cached in `.cache/og-fonts` (gitignored) or `OG_FONT_DIR` |
+| Wordmark/emblem | `<RubensMark>` / `<Emblem>`      | Wordmark is HTML text in the live Prata webfont; the Portal emblem is inline vector geometry, font-independent                  |
 
 ```bash
 python3 scripts/generate-og.py             # regenerate OG cards (downloads OFL fonts once)
-python3 scripts/generate-brand-assets.py   # seal favicon/icons/grain
+python3 scripts/generate-logo-svgs.py      # logo/icon SVGs + favicon/mark + icon path data
+python3 scripts/generate-brand-assets.py   # icon.png / apple-icon.png / grain
 ```
 
 Do not commit `.cache/og-fonts`, `.next` or screenshots. Licence notices:

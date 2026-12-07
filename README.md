@@ -14,7 +14,10 @@ gallery surfaces, one restrained gallery red (`#8a2e22`) and rare gilt (`#a9854f
 body copy. Public-domain classical paintings — Rubens' landscapes and self-portrait, Aivazovsky,
 Bellotto, David Roberts, Napoleon Orda, Shishkin — are exhibited as full-bleed and hairline-framed
 gallery plates with Latin museum captions and recorded credits. Hairline rules, roman numerals,
-circular outline buttons and generous negative space keep the pages precise and quiet.
+circular outline buttons and generous negative space keep the pages precise and quiet. The identity
+is marked by **The Portal** — a classical archway holding a rising sun over the horizon — paired with
+a Prata-outline wordmark and a coherent SVG icon set, all documented (with print-ready files and use
+rules) in [docs/design/logo.md](docs/design/logo.md) and [docs/design/icons.md](docs/design/icons.md).
 
 ![Rubens landing page](docs/qa/screenshots/desktop-hero.jpg)
 
@@ -25,7 +28,7 @@ Framework: Next.js 16 (App Router), React 19, TypeScript (strict)
 Internationalisation: next-intl 4 — Russian (`ru`), Belarusian (`be`), English (`en`)  
 Styling: hand-written CSS Modules, CSS custom properties, design tokens  
 Typography: Prata, Cormorant Garamond, Golos Text (`next/font/google`, self-hosted at build time)  
-Graphics: public-domain classical paintings (Wikimedia Commons, local responsive JPEGs, credits recorded), generated brand/favicon/Open Graph assets, subtle paper grain  
+Graphics: public-domain classical paintings (Wikimedia Commons, local responsive JPEGs, credits recorded), The Portal logo and SVG icon system (print-ready), generated brand/favicon/Open Graph assets, subtle paper grain  
 Formatting and checks: Prettier, ESLint, TypeScript, Vitest, custom i18n parity script  
 Deployment: Vercel (fully static pre-rendering, no runtime backend, no cookies, no analytics)  
 Version control: Git, GitHub
@@ -35,7 +38,7 @@ Version control: Git, GitHub
 - [AGENTS.md](AGENTS.md) — project guide for artificial-intelligence agents
 - [docs/specs](docs/specs) — feature specifications and acceptance criteria
 - [docs/decisions](docs/decisions) — architecture decision records
-- [docs/design](docs/design) — visual language, typography, gallery plates, ornaments, image credits
+- [docs/design](docs/design) — visual language, typography, logo, icons, gallery plates, ornaments, image credits
 - [docs/content](docs/content) — verified business data, translation policy, content inventory
 - [docs/qa](docs/qa) — verification reports and production screenshots
 - [docs/ops](docs/ops) — GitHub and Vercel deployment runbook
@@ -60,6 +63,9 @@ Built with DeepSeek Harness and an Agent Team (lead, designer, content, two fron
    excursions, about, FAQ, contact and privacy pages, plus the enquiry flow.
 5. Documented specifications, decisions, design system, content policy and deployment runbook.
 6. Published the repository on GitHub and deployed production to Vercel.
+7. **v2.1 identity:** replaced the engraved R seal with **The Portal** emblem and a Prata-outline
+   lockup family, added a reproducible print-ready SVG logo pack and a 23-icon interface/collection
+   set (see [docs/design/logo.md](docs/design/logo.md)).
 
 ### Pages
 
