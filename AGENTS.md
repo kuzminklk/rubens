@@ -10,8 +10,8 @@ destinations hub + six destination pages, excursions, about, FAQ, contact and pr
 no customer data storage, no cookies, no analytics.
 
 The product concept is **«Rubens — the art of travel»**: a small local agency presented as a
-careful curator of journeys, mixing art-gallery editorial typography with playful travel-journal
-illustration.
+careful curator of journeys in a **classical museum-catalogue** visual language (CANTO as the
+single design source): ivory walls, black rooms, painting plates, Prata typography, hairlines.
 
 ## Stack
 
@@ -20,9 +20,11 @@ illustration.
   default locale `ru`).
 - Hand-written CSS Modules and CSS custom properties. No Tailwind, no UI kit.
 - Typography via `next/font/google` in `src/app/[locale]/layout.tsx`: **Prata** (display serif),
-  **Unbounded** (brand/UI), **Golos Text** (body), **Caveat** (script annotations). All fonts cover
-  Cyrillic and Latin. Fonts are downloaded at build time and self-hosted by Next — no runtime CDN.
-- Original inline SVG illustrations and decorations in `src/components/brand/`.
+  **Cormorant Garamond** (italic accents and captions), **Golos Text** (body/interface). All fonts
+  cover Cyrillic and Latin. Fonts are downloaded at build time and self-hosted by Next — no CDN.
+- Imagery: public-domain classical paintings/lithographs stored locally in `public/art/` as
+  responsive renditions, with catalogue metadata and credits in `src/content/art.ts` and
+  `docs/design/image-credits.md`; fetched reproducibly by `scripts/fetch-art.py`.
 - Generated brand assets (favicon, icons, per-locale OG) produced by Python + Pillow scripts.
 - Vitest for pure logic. No end-to-end framework is installed.
 - Deployment: Vercel, fully static output.
@@ -39,6 +41,7 @@ pnpm check:i18n      # message parity across ru/be/en
 pnpm test            # vitest run
 pnpm check           # all of the above
 pnpm format          # prettier --write .
+python3 scripts/fetch-art.py              # fetch/optimise public-domain paintings + art.ts + credits
 python3 scripts/generate-brand-assets.py   # regenerate favicon/app icons/brand exports
 python3 scripts/generate-og.py             # regenerate per-locale Open Graph images
 ```
@@ -61,10 +64,12 @@ Directions are advisory, not commitments. Update `docs/content/business-data.md`
 confirm new facts.
 
 **Structure and styling.** One section per file in `src/components/sections/`, one CSS Module next
-to it. Compose shared primitives from `src/styles/components.css` (`.btn`, `.panel`, `.tag`,
-`.field`, `.frame`, `.stamp`, `.eyebrow`, `.rule`, `.mono-label`, `.marquee`, `.container`,
-`.section`, `.on-ink`). Reference design tokens from `src/styles/tokens.css`; never hardcode
-colours, type sizes, spacing or motion durations in components.
+to it. Compose shared primitives from `src/styles/components.css` (`.container`, `.section`,
+`.on-ink`, `.bleed`, `.label`, `.numeral`, `.accent-italic`, `.quote`, `.rule` variants, `.btn` +
+`--solid/--outline/--circle`, `.plate` frame/caption classes, `.caption`, `.credit`, `.frame`,
+`.panel`, `.tag`, `.field`, `.section-heading`, `.eyebrow`). Reference design tokens from
+`src/styles/tokens.css`; never hardcode colours, type sizes, spacing or motion durations in
+components. The gallery primitives are documented in [docs/design/visual-language.md](docs/design/visual-language.md).
 
 **Pages.** Hubs live at `src/app/[locale]/{tours,destinations,excursions,about,faq,contact}/page.tsx`.
 Detail routes are `destinations/[slug]`, statically generated from `DESTINATION_SLUGS` in
@@ -72,22 +77,25 @@ Detail routes are `destinations/[slug]`, statically generated from `DESTINATION_
 metadata through `pageMetadata()` (`src/lib/seo.ts`) and appears in `src/app/sitemap.ts`. Unknown
 slugs return the localized 404.
 
-**Design rules — Art of Travel.**
+**Design rules — Classical Gallery (CANTO-only).**
 
-- Palette: parchment `#f2e9da`, warm ink `#17130e`, Rubens crimson `#a63d2a`, ochre `#d9a33b`,
-  deep pine `#1f3b33`, olive `#5e6247`, sky `#bfd3d9`. No gradients other than a subtle paper
-  grain/vignette; no neon, glassmorphism or generic SaaS shadows.
-- Display headlines use Prata in large all-caps with tight leading; brand wordmark and labels use
-  Unbounded; body uses Golos Text; handwritten annotations use Caveat sparingly.
-- Hairline rules (1 px), 0–4 px corners, circular hairline frames, passport stamps, postmarks,
-  ticket stubs and dashed route lines are the recurring motifs.
-- Illustrations are original flat SVG with ink outlines and pine/olive bodies plus crimson/ochre
-  accents; decorative SVGs are `aria-hidden`.
-- Photography, when used, is warm duotone/olive-cream, framed like a postcard/gallery plate, with
-  credits in `docs/design/image-credits.md`. Never hotlink social-media CDN images.
-- Motion is restrained: reveals, a slow marquee, gentle hover lift/tilt. Respect
-  `prefers-reduced-motion` for every non-essential animation.
-- One `h1` per page, numbered sections (`01 — …`), generous margins on desktop, compact on mobile.
+- Palette: ivory `#f2ede3`, ivory warm `#e9e1d2`, ivory deep `#ded3bf`, ink `#141210`, ink soft
+  `#3b352c`, ink muted `#6e6456`, gallery red `#8a2e22`, gilt `#a9854f`. No gradients other than
+  a subtle paper vignette; no warm parchment-brown washes, no ochre colour blocks, no neon,
+  glassmorphism or generic SaaS shadows. The palette is closed.
+- Display headlines and the wordmark use **Prata** in large all-caps with tight leading; accents and
+  caption italics use **Cormorant Garamond** italic; body and interface use **Golos Text** with
+  letterspaced small caps for labels. **Unbounded, Caveat and handwritten annotations are removed.**
+- Motifs are museum vocabulary: full-bleed and hairline-framed painting plates with Latin catalogue
+  captions, black rooms, 1 px rules, circular outline buttons, roman numerals, catalogue numbers.
+  No stamps, tickets, stickers, postmarks, doodles, marquees or playful tilts.
+- Imagery is public-domain classical art only (Rubens, Aivazovsky, Bellotto, David Roberts, Orda,
+  Shishkin…), sourced from Wikimedia Commons by `scripts/fetch-art.py` into `public/art/`, with
+  author/title/year/source/licence recorded in `docs/design/image-credits.md`. No hotlinking, no
+  copyrighted Behance/social-media assets, no cartoon illustration imports on public pages.
+- Motion is restrained: slow fades and hairline draws only. Respect `prefers-reduced-motion` for
+  every non-essential animation.
+- One `h1` per page, numbered/roman-numeral sections, generous margins on desktop, compact on mobile.
 
 **Accessibility.** Semantic landmarks, visible focus states, keyboard-operable menus, accordions
 and forms, `aria-live` for async form feedback, WCAG AA contrast, descriptive link text,
@@ -96,7 +104,7 @@ only carrier of meaning.
 
 **Performance.** No new runtime libraries for effects; use CSS and small client components. No
 external requests at runtime: no CDN fonts, no analytics, no third-party scripts, no map iframes
-(the map is an illustrated card linking out). Preload only what the hero needs. All assets are
+(the map is an engraved-style plate linking out). Preload only what the hero needs. All assets are
 static and cacheable.
 
 **i18n.** Add a key to all three catalogues at once and run `pnpm check:i18n`. Preserve ICU
@@ -145,7 +153,7 @@ metadata and the OG images.
 
 - `docs/specs` — behaviour and acceptance criteria for each feature.
 - `docs/decisions` — architecture decision records (context, decision, consequences).
-- `docs/design` — visual language, typography, illustrations, ornaments, image credits.
+- `docs/design` — visual language, typography, gallery plates, ornaments, image credits.
 - `docs/content` — verified business data, translation policy, glossary, content inventory.
 - `docs/qa` — verification reports and production screenshots.
 - `docs/ops` — GitHub/Vercel deployment runbook.

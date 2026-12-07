@@ -8,13 +8,13 @@ package holidays, and helping with visas and travel documents. The site is a fas
 pre-rendered multi-page experience in Russian, Belarusian and English, built around the idea of
 **«the art of travel»**: a small agency as a careful curator of big journeys.
 
-The visual language is a warm **Art of Travel** editorial world: parchment (`#f2e9da`) and warm
-ink (`#17130e`) surfaces, Rubens crimson (`#a63d2a`) and ochre (`#d9a33b`) used like spices,
-deep pine and olive for illustration bodies, a high-contrast **Prata** display serif set in large
-all-caps, the chunky **Unbounded** wordmark and labels, **Golos Text** for body copy and **Caveat**
-handwritten annotations. Original flat travel illustrations, passport stamps, postmarks, ticket
-stubs and dashed route lines carry the playful, adventurous half of the identity; hairline rules,
-numbered sections and generous negative space keep it precise and trustworthy.
+The visual language is a **classical museum catalogue**: ivory (`#f2ede3`) and ink (`#141210`)
+gallery surfaces, one restrained gallery red (`#8a2e22`) and rare gilt (`#a9854f`), the high-contrast
+**Prata** display serif set in large all-caps, **Cormorant Garamond** italic accents and **Golos Text**
+body copy. Public-domain classical paintings — Rubens' landscapes and self-portrait, Aivazovsky,
+Bellotto, David Roberts, Napoleon Orda, Shishkin — are exhibited as full-bleed and hairline-framed
+gallery plates with Latin museum captions and recorded credits. Hairline rules, roman numerals,
+circular outline buttons and generous negative space keep the pages precise and quiet.
 
 ![Rubens landing page](docs/qa/screenshots/desktop-hero.jpg)
 
@@ -24,8 +24,8 @@ Development: Visual Studio Code, Artificial intelligence assistance
 Framework: Next.js 16 (App Router), React 19, TypeScript (strict)  
 Internationalisation: next-intl 4 — Russian (`ru`), Belarusian (`be`), English (`en`)  
 Styling: hand-written CSS Modules, CSS custom properties, design tokens  
-Typography: Prata, Unbounded, Golos Text, Caveat (`next/font/google`, self-hosted at build time)  
-Graphics: original inline SVG illustrations, generated brand/favicon/Open Graph assets, paper grain  
+Typography: Prata, Cormorant Garamond, Golos Text (`next/font/google`, self-hosted at build time)  
+Graphics: public-domain classical paintings (Wikimedia Commons, local responsive JPEGs, credits recorded), generated brand/favicon/Open Graph assets, subtle paper grain  
 Formatting and checks: Prettier, ESLint, TypeScript, Vitest, custom i18n parity script  
 Deployment: Vercel (fully static pre-rendering, no runtime backend, no cookies, no analytics)  
 Version control: Git, GitHub
@@ -35,7 +35,7 @@ Version control: Git, GitHub
 - [AGENTS.md](AGENTS.md) — project guide for artificial-intelligence agents
 - [docs/specs](docs/specs) — feature specifications and acceptance criteria
 - [docs/decisions](docs/decisions) — architecture decision records
-- [docs/design](docs/design) — visual language, typography, illustrations, ornaments, image credits
+- [docs/design](docs/design) — visual language, typography, gallery plates, ornaments, image credits
 - [docs/content](docs/content) — verified business data, translation policy, content inventory
 - [docs/qa](docs/qa) — verification reports and production screenshots
 - [docs/ops](docs/ops) — GitHub and Vercel deployment runbook
@@ -51,8 +51,9 @@ Built with DeepSeek Harness and an Agent Team (lead, designer, content, two fron
    phones, hours), relaxby.su profile, Yandex Maps card and public Instagram/VK activity
    (`@rubens_tour_by`, `vk.ru/rubens_tour`). All facts and conflicts are recorded in
    [docs/content/business-data.md](docs/content/business-data.md).
-2. Defined the «Rubens — the art of travel» identity mixing CANTO art-gallery editorial
-   typography with Crave café warmth and illustration.
+2. Defined the «Rubens — the art of travel» identity, then committed to the **classical gallery**
+   direction (CANTO as the single design source) with public-domain paintings replacing the playful
+   illustration layer (see [ADR 0008](docs/decisions/0008-classical-gallery-identity.md)).
 3. Built the trilingual Next.js 16 + next-intl 4 architecture (`ru`, `be`, `en`) with static
    pre-rendering and per-locale metadata, sitemap and Open Graph cards.
 4. Implemented the editorial home page, tours and destinations hubs, six destination pages,
@@ -64,14 +65,14 @@ Built with DeepSeek Harness and an Agent Team (lead, designer, content, two fron
 
 | Route                                   | Contents                                                                                                   |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `/{locale}`                             | Home: hero, destination ticker, manifesto, six travel formats, destination cards, why us, process, local teaser, FAQ, CTA |
+| `/{locale}`                             | Home: gallery hero, manifesto plate, six travel formats, destination plates, why us, process, local black room, FAQ, CTA |
 | `/{locale}/tours`                       | Tours hub: six formats, what the agency takes on, support and selection                                     |
 | `/{locale}/destinations`                | Destinations hub with six curated directions                                                               |
 | `/{locale}/destinations/{slug}`         | Turkey, Egypt, Poland, Georgia, Europe by bus, Belarus — seasons, formats, highlights and selection CTA      |
 | `/{locale}/excursions`                  | Excursions around Volkovysk and Belarus plus guided programmes abroad                                      |
 | `/{locale}/about`                       | Agency story since 2012, values, team, legal details                                                       |
 | `/{locale}/faq`                         | Ten questions about selection, booking, visas, documents and travel support                                |
-| `/{locale}/contact`                     | Address, phones, e-mail, hours, illustrated map, enquiry form, social links                                |
+| `/{locale}/contact`                     | Address, phones, e-mail, hours, engraved map plate, enquiry form, social links                             |
 | `/{locale}/privacy`                     | Data policy: no cookies, no analytics, no server-side storage of enquiries                                 |
 | Unknown routes                          | Localized 404                                                                                              |
 
@@ -80,7 +81,7 @@ Built with DeepSeek Harness and an Agent Team (lead, designer, content, two fron
 - Confirm the open questions in [docs/content/business-data.md](docs/content/business-data.md) with
   the agency's owners: exact office entrance (Zholudeva 5 / Sofyi Pankovoy), Saturday hours,
   official social accounts, the definitive direction list for 2027, team roles and photos.
-- Replace the advisory destination copy and illustrations with the agency's own photography and
+- Replace the advisory destination copy and classical plates with the agency's own photography and
   confirmed seasonal offers once provided.
 - Wire the enquiry form to a real inbox endpoint (or Telegram bot) after the owners choose a
   preferred channel; keep the current browser-side mailto/copy flow as a no-backend fallback.

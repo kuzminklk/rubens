@@ -11,4 +11,5 @@ ADR for every change of behaviour, content policy, visual language or infrastruc
 | [0004](0004-static-no-backend-and-browser-enquiry.md) | Static site, no backend, browser-side enquiry | Accepted |
 | [0005](0005-verified-content-policy.md) | Verified-facts-only content policy | Accepted |
 | [0006](0006-next-font-google-typography.md) | Self-hosted Google Fonts via next/font | Accepted |
-| [0007](0007-original-svg-illustrations.md) | Original inline SVG illustration set | Accepted |
+| [0007](0007-original-svg-illustrations.md) | Original inline SVG illustration set (superseded by 0008) | Superseded |
+| [0008](0008-classical-gallery-identity.md) | Classical gallery identity — CANTO-only redesign | Accepted |
