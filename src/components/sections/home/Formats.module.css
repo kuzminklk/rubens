@@ -34,11 +34,17 @@
 
 .head {
 	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: var(--space-4);
+	align-items: center;
+	gap: var(--space-3);
 	padding-bottom: var(--space-4);
 	border-bottom: 1px solid var(--line);
+}
+
+/* The collection mark sits with the catalogue number; the tag keeps the far
+   right edge of the plate, so the type grid does not move. */
+.formatIcon {
+	flex: none;
+	color: var(--fg-muted);
 }
 
 .num {
@@ -51,6 +57,7 @@
 }
 
 .tag {
+	margin-inline-start: auto;
 	max-width: 16ch;
 	font-family: var(--font-body);
 	font-size: var(--text-nano);

@@ -1,13 +1,25 @@
 import {getTranslations} from 'next-intl/server';
+import type {FormatId} from '@/content/pages';
 import {sectionIds} from '@/lib/site';
 import {Reveal, SectionHeading} from '@/components/ui';
+import {Icon, type IconName} from '@/components/brand';
 import styles from './Formats.module.css';
 
 type FormatItem = {
-	id: string;
+	id: FormatId;
 	title: string;
 	text: string;
 	tag: string;
+};
+
+/** Quiet catalogue mark for each format (collection icon set). */
+const FORMAT_ICON: Record<FormatId, IconName> = {
+	beach: 'sunrise',
+	bus: 'coach',
+	excursion: 'landmark',
+	shopping: 'bag',
+	sanatorium: 'leaf',
+	individual: 'compass',
 };
 
 /**
@@ -37,6 +49,11 @@ export default async function Formats() {
 									<span className={styles.num}>
 										{String(index + 1).padStart(2, '0')}
 									</span>
+									<Icon
+										name={FORMAT_ICON[item.id]}
+										size={22}
+										className={styles.formatIcon}
+									/>
 									<span className={styles.tag}>{item.tag}</span>
 								</div>
 								<h3 className={styles.title}>{item.title}</h3>
