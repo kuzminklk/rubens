@@ -5,7 +5,15 @@ import nextTs from 'eslint-config-next/typescript';
 const eslintConfig = defineConfig([
 	...nextVitals,
 	...nextTs,
-	globalIgnores(['.next/**', 'node_modules/**', 'next-env.d.ts', 'public/**', 'coverage/**']),
+	globalIgnores([
+		'.next/**',
+		'node_modules/**',
+		'next-env.d.ts',
+		'public/**',
+		'coverage/**',
+		'.cache/**',
+		'.dsh/**',
+	]),
 	{
 		rules: {
 			'@typescript-eslint/no-explicit-any': 'error',

@@ -14,9 +14,8 @@ const locales = ['ru', 'be', 'en'];
 const reference = 'ru';
 const ICU = /\{([a-zA-Z][\w]*)/g;
 
-// Content fields where an empty value is meaningful (concept cases have no
-// external URL; two tiers have no "from" prefix).
-const ALLOWED_EMPTY = [/^cases\.items\[\d+\]\.liveUrl$/];
+// Content fields where an empty value is meaningful. None in this project yet.
+const ALLOWED_EMPTY = [];
 
 function readCatalog(locale) {
 	const path = join(root, 'messages', `${locale}.json`);
