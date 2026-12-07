@@ -1,31 +1,30 @@
 #!/usr/bin/env bash
 #
-# Capture QA screenshots of every public route in every locale with headless
-# Google Chrome, then optimise them to lightweight progressive JPEGs.
+# Capture the committed QA screenshot set of every public route in every locale,
+# then optimise the PNGs into lightweight progressive JPEGs.
 #
-# Two modes:
-#   default        one frame per route/locale/viewport at 1440×2400 desktop and
-#                  390×2600 mobile — the committed evidence set in docs/qa/screenshots/
-#   --review       full-page capture (tall probe, auto-trimmed) sliced into
-#                  readable segments in the git-ignored .cache/qa-review/,
-#                  used for the complete visual review of long pages
+# Desktop frames are 1440×2400; mobile frames are a TRUE 390×2600 mobile viewport
+# captured through the Chrome DevTools Protocol (Emulation.setDeviceMetricsOverride,
+# mobile: true). Plain `google-chrome --headless --window-size=390,…` must not be
+# used for mobile: headless Chrome clamps the layout viewport to ~500 px, which
+# produces misleading "mobile" screenshots.
+#
+# Output (committed evidence):
+#   docs/qa/screenshots/<locale>/<route>-<desktop|mobile>.jpg
+#   docs/qa/screenshots/<locale>/404-<desktop|mobile>.jpg   (with --include-404)
+#   docs/qa/screenshots/desktop-hero.jpg / mobile-hero.jpg  (ru home, used by README)
 #
 # Usage:
-#   bash scripts/screenshots.sh                     # evidence sweep (starts dev server)
-#   bash scripts/screenshots.sh --review            # full-page review sweep
-#   bash scripts/screenshots.sh --only home,tours   # subset by route slug
-#   bash scripts/screenshots.sh --locale ru,en      # subset by locale
-#   bash scripts/screenshots.sh --no-server         # reuse a server already on :3110
-#   bash scripts/screenshots.sh --motion            # capture animations instead of stills
-#   bash scripts/screenshots.sh --quality 85        # JPEG quality (default 78)
-#   bash scripts/screenshots.sh --keep-png          # keep raw PNGs in .cache/screenshots
+#   bash scripts/screenshots.sh                              # start dev server on :3110
+#   bash scripts/screenshots.sh --base-url https://rubens-eight.vercel.app
+#   bash scripts/screenshots.sh --locales ru --only home     # subset
+#   bash scripts/screenshots.sh --include-404                # add the localized 404
+#   bash scripts/screenshots.sh --measure                    # overflow audit only
+#   bash scripts/screenshots.sh --keep-png                   # keep raw PNGs
+#   bash scripts/screenshots.sh --no-server                  # reuse a server on :3110
 #
-# Output (default): docs/qa/screenshots/<locale>/<route>-<desktop|mobile>.jpg
-#   plus desktop-hero.jpg / mobile-hero.jpg (ru home, used by README.md)
-# Output (--review): .cache/qa-review/<locale>/<route>-<desktop|mobile>-NN.jpg
-#
-# The server is started on port 3110 and stopped on exit (including Ctrl-C / errors).
-# Only bash, curl, Google Chrome and Python 3 + Pillow are required.
+# Requirements: bash, curl, Node.js 20+, Google Chrome, Python 3 + Pillow.
+# Never runs a build; all QA tooling is dependency-free (see tests/audit/).
 #
 set -euo pipefail
 
@@ -33,70 +32,41 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 PORT="${SCREENSHOT_PORT:-3110}"
-BASE_URL="${SCREENSHOT_BASE_URL:-http://127.0.0.1:${PORT}}"
+BASE_URL=""
 OUT_DIR="${SCREENSHOT_OUT_DIR:-docs/qa/screenshots}"
-REVIEW_DIR="${SCREENSHOT_REVIEW_DIR:-.cache/qa-review}"
-TMP_DIR="${SCREENSHOT_TMP_DIR:-.cache/screenshots}"
-LOG_FILE="${TMP_DIR}/server.log"
-
-# Fixed evidence frames (requested QA canvas) and review probe canvases.
-DESKTOP_SIZE="1440,2400"
-MOBILE_SIZE="390,2600"
-REVIEW_DESKTOP="1440,12000"
-REVIEW_MOBILE="390,18000"
+SHOTS_DIR="${SCREENSHOT_TMP_DIR:-.cache/shots}"
+LOG_FILE=".cache/screenshots-server.log"
 QUALITY="${SCREENSHOT_QUALITY:-78}"
-LOCALES="${SCREENSHOT_LOCALES:-ru be en}"
-START_SERVER=1
+LOCALES_VALUE="ru,be,en"
+ONLY=""
+INCLUDE_404=0
+MEASURE=0
 KEEP_PNG=0
-REDUCED_MOTION=1
-REVIEW_MODE=0
-ROUTE_FILTER=""
+START_SERVER=1
 CHROME="${CHROME_BIN:-google-chrome}"
-
-# Public routes: route path -> screenshot slug.
-ROUTES=(
-	""
-	"/tours"
-	"/destinations"
-	"/destinations/turkey"
-	"/destinations/egypt"
-	"/destinations/poland"
-	"/destinations/georgia"
-	"/destinations/europe-by-bus"
-	"/destinations/belarus"
-	"/excursions"
-	"/about"
-	"/faq"
-	"/contact"
-	"/privacy"
-)
+SERVER_PID=""
+SERVER_GROUP=0
 
 usage() {
 	cat <<'EOF'
-Capture QA screenshots of every public route in every locale with headless
-Google Chrome, then optimise them to lightweight progressive JPEGs.
+Capture the committed QA screenshot set (1440×2400 desktop + true 390×2600 CDP
+mobile) for every route × locale, then optimise the PNGs to progressive JPEGs.
 
 Usage:
-  bash scripts/screenshots.sh                     # evidence sweep (starts dev server)
-  bash scripts/screenshots.sh --review            # full-page review sweep
-  bash scripts/screenshots.sh --only home,tours   # subset by route slug
-  bash scripts/screenshots.sh --locale ru,en      # subset by locale
-  bash scripts/screenshots.sh --no-server         # reuse a server already on :3110
-  bash scripts/screenshots.sh --motion            # capture animations instead of stills
-  bash scripts/screenshots.sh --quality 85        # JPEG quality (default 78)
-  bash scripts/screenshots.sh --keep-png          # keep raw PNGs in .cache/screenshots
+  bash scripts/screenshots.sh                              # start dev server on :3110
+  bash scripts/screenshots.sh --base-url https://rubens-eight.vercel.app
+  bash scripts/screenshots.sh --locales ru --only home     # subset
+  bash scripts/screenshots.sh --include-404                # add the localized 404
+  bash scripts/screenshots.sh --measure                    # overflow audit only
+  bash scripts/screenshots.sh --keep-png                   # keep raw PNGs
+  bash scripts/screenshots.sh --no-server                  # reuse a server on :3110
 
-Default output (committed evidence):
+Output:
   docs/qa/screenshots/<locale>/<route>-<desktop|mobile>.jpg
-  docs/qa/screenshots/desktop-hero.jpg   (ru home desktop, used by README.md)
-  docs/qa/screenshots/mobile-hero.jpg    (ru home mobile)
+  docs/qa/screenshots/<locale>/404-<desktop|mobile>.jpg    (with --include-404)
+  docs/qa/screenshots/desktop-hero.jpg / mobile-hero.jpg   (ru home)
 
-Review output (git-ignored, full page sliced for reading):
-  .cache/qa-review/<locale>/<route>-<desktop|mobile>-NN.jpg
-
-Routes: home, tours, destinations, destination-<slug> (6), excursions, about,
-faq, contact, privacy. The server is started on port 3110 and stopped on exit
-(including Ctrl-C / errors). Requires bash, curl, Google Chrome, Python+Pillow.
+Requirements: bash, curl, Node.js 20+, Google Chrome, Python 3 + Pillow.
 EOF
 }
 
@@ -107,41 +77,43 @@ die() {
 
 while [[ $# -gt 0 ]]; do
 	case "$1" in
-		--review)
-			REVIEW_MODE=1
+		--base-url)
+			[[ $# -ge 2 ]] || die "--base-url needs a value"
+			BASE_URL="${2%/}"
+			START_SERVER=0
+			shift 2
+			;;
+		--locales | --locale)
+			[[ $# -ge 2 ]] || die "--$1 needs a value"
+			LOCALES_VALUE="${2// /}"
+			shift 2
+			;;
+		--only | --routes)
+			[[ $# -ge 2 ]] || die "--$1 needs a value"
+			ONLY="$2"
+			shift 2
+			;;
+		--include-404)
+			INCLUDE_404=1
 			shift
 			;;
-		--no-server)
+		--measure)
+			MEASURE=1
 			START_SERVER=0
+			[[ -n "$BASE_URL" ]] || die "--measure needs --base-url"
 			shift
 			;;
 		--keep-png)
 			KEEP_PNG=1
 			shift
 			;;
-		--motion)
-			REDUCED_MOTION=0
+		--no-server)
+			START_SERVER=0
 			shift
-			;;
-		--locale | --locales)
-			[[ $# -ge 2 ]] || die "--$1 needs a value"
-			LOCALES="${2//,/ }"
-			shift 2
-			;;
-		--only | --routes)
-			[[ $# -ge 2 ]] || die "--$1 needs a value"
-			ROUTE_FILTER=",${2// /},"
-			shift 2
 			;;
 		--quality)
 			[[ $# -ge 2 ]] || die "--quality needs a value"
 			QUALITY="$2"
-			shift 2
-			;;
-		--base-url)
-			[[ $# -ge 2 ]] || die "--base-url needs a value"
-			BASE_URL="${2%/}"
-			START_SERVER=0
 			shift 2
 			;;
 		-h | --help)
@@ -157,34 +129,19 @@ while [[ $# -gt 0 ]]; do
 done
 
 [[ "$QUALITY" =~ ^[0-9]+$ ]] && ((QUALITY >= 1 && QUALITY <= 95)) || die "--quality must be 1..95"
-[[ -n "$LOCALES" ]] || die "no locales selected"
-
-route_slug() {
-	case "$1" in
-		"") printf 'home' ;;
-		/destinations/*) printf 'destination-%s' "${1#/destinations/}" ;;
-		*) printf '%s' "${1#/}" ;;
-	esac
-}
+[[ -n "$BASE_URL" ]] || BASE_URL="http://127.0.0.1:${PORT}"
 
 # ---------------------------------------------------------------- dependencies
+command -v node >/dev/null 2>&1 || die "Node.js is required (CDP screenshots + audit)"
+command -v curl >/dev/null 2>&1 || die "curl is required"
 command -v "$CHROME" >/dev/null 2>&1 || die "Google Chrome not found ($CHROME). Set CHROME_BIN."
-command -v curl >/dev/null 2>&1 || die "curl not found"
-command -v timeout >/dev/null 2>&1 || die "timeout not found (coreutils)"
-command -v python3 >/dev/null 2>&1 || die "python3 not found"
-python3 -c 'import PIL' >/dev/null 2>&1 || die "Python Pillow not installed (pip install Pillow)"
-
-if [[ "$REVIEW_MODE" -eq 1 ]]; then
-	mkdir -p "$TMP_DIR" "$REVIEW_DIR"
-	TOTAL_EXPECTED="$REVIEW_DIR"
-else
-	mkdir -p "$TMP_DIR" "$OUT_DIR"
-	TOTAL_EXPECTED="$OUT_DIR"
-fi
+command -v python3 >/dev/null 2>&1 || die "python3 is required (JPEG conversion)"
+python3 -c 'import PIL' >/dev/null 2>&1 || die "Python Pillow is required (pip install Pillow)"
 
 # ------------------------------------------------------------------ dev server
-SERVER_PID=""
-SERVER_GROUP=0
+curl_ok() {
+	curl -fsS -o /dev/null --max-time 10 "$BASE_URL/ru" 2>/dev/null
+}
 
 stop_server() {
 	if [[ -n "$SERVER_PID" ]]; then
@@ -201,34 +158,26 @@ stop_server() {
 cleanup() {
 	stop_server
 	if [[ "$KEEP_PNG" -eq 0 ]]; then
-		find "$TMP_DIR" -maxdepth 1 -name '*.png' -delete 2>/dev/null || true
+		rm -f "$SHOTS_DIR"/*.png 2>/dev/null || true
 	fi
-	rm -rf "$TMP_DIR"/profile.* 2>/dev/null || true
 }
 trap cleanup EXIT INT TERM
 
-curl_ok() {
-	curl -fsS -o /dev/null --max-time 10 "$BASE_URL/ru" 2>/dev/null
-}
-
-# The workspace is shared: another teammate may hold the Next.js dev-server lock
-# on the same directory. In that case fall back to the server recorded in the lock.
+# Prefer an already-running server; if the Next dev-server lock belongs to a
+# teammate, fall back to the app URL recorded in `.next/dev/lock`.
 adopt_running_server() {
-	local lock=".next/dev/lock"
-	[[ -f "$lock" ]] || return 1
 	local app_url
-	app_url="$(python3 - "$lock" <<'PY' 2>/dev/null || true
-import json, sys
-try:
-    print(json.load(open(sys.argv[1], encoding="utf-8")).get("appUrl", ""))
-except Exception:
-    pass
-PY
-)"
+	app_url="$(node -e 'try{const l=require("fs").readFileSync(".next/dev/lock","utf8");process.stdout.write(JSON.parse(l).appUrl||"")}catch{}' 2>/dev/null || true)"
 	[[ -n "$app_url" ]] || return 1
 	BASE_URL="${app_url%/}"
 	curl_ok
 }
+
+if [[ "$MEASURE" -eq 1 ]]; then
+	curl_ok || die "no server answering at ${BASE_URL}"
+	exec node tests/audit/cdp-capture.mjs \
+		--mode measure --base "$BASE_URL" --locales "$LOCALES_VALUE" ${ONLY:+--only "$ONLY"}
+fi
 
 if [[ "$START_SERVER" -eq 1 ]]; then
 	if curl_ok; then
@@ -238,288 +187,105 @@ if [[ "$START_SERVER" -eq 1 ]]; then
 		mkdir -p .cache
 		if command -v setsid >/dev/null 2>&1; then
 			setsid pnpm dev --port "$PORT" >"$LOG_FILE" 2>&1 &
-			server_pid=$!
 			SERVER_GROUP=1
 		else
 			pnpm dev --port "$PORT" >"$LOG_FILE" 2>&1 &
-			server_pid=$!
 		fi
-		SERVER_PID="$server_pid"
-		printf '%s\n' "$SERVER_PID" >"${TMP_DIR}/server.pid"
-
+		SERVER_PID=$!
 		ready=0
 		for _ in $(seq 1 120); do
 			if curl_ok; then
 				ready=1
 				break
 			fi
-			if ! kill -0 "$SERVER_PID" 2>/dev/null; then
-				break
-			fi
 			sleep 1
 		done
-		if [[ "$ready" -ne 1 ]]; then
-			if grep -q 'Another next dev server is already running' "$LOG_FILE" 2>/dev/null; then
-				stop_server
-				if adopt_running_server; then
-					printf 'Using the dev server already running at %s\n' "$BASE_URL"
-					ready=1
-				fi
+		if [[ "$ready" -ne 1 ]] && grep -q 'Another next dev server is already running' "$LOG_FILE" 2>/dev/null; then
+			stop_server
+			if adopt_running_server; then
+				ready=1
+				printf 'Using the dev server already running at %s\n' "$BASE_URL"
 			fi
 		fi
 		if [[ "$ready" -ne 1 ]]; then
-			tail -n 30 "$LOG_FILE" >&2 || true
-			die "dev server did not become ready at ${BASE_URL} within 120s (log: ${LOG_FILE})"
+			tail -n 20 "$LOG_FILE" >&2 || true
+			die "dev server did not become ready at ${BASE_URL} (log: ${LOG_FILE})"
 		fi
 		printf 'Dev server ready at %s\n' "$BASE_URL"
 	fi
 else
-	curl_ok || die "no server answering at ${BASE_URL} (start one or drop --no-server)"
+	curl_ok || die "no server answering at ${BASE_URL} (start one or pass --base-url)"
 	printf 'Using the server at %s\n' "$BASE_URL"
 fi
 
-# -------------------------------------------------------------------- helpers
-warm_up() {
-	local url="$1"
-	curl -fsS -o /dev/null --max-time 120 "$url" 2>/dev/null || true
-}
+# ------------------------------------------------------------------- captures
+mkdir -p "$SHOTS_DIR"
+printf 'Capturing %s locale(s) %s\n' "$LOCALES_VALUE" "${ONLY:+(only: $ONLY)}"
 
-capture_chrome() {
-	local width="$1"
-	local height="$2"
-	local url="$3"
-	local png="$4"
-	local profile
-	profile="$(mktemp -d "${TMP_DIR}/profile.XXXXXX")"
+node tests/audit/cdp-capture.mjs \
+	--base "$BASE_URL" --out "$SHOTS_DIR" --locales "$LOCALES_VALUE" ${ONLY:+--only "$ONLY"}
 
-	local args=(
-		--headless=new
-		--no-sandbox
-		--disable-gpu
-		--hide-scrollbars
-		--disable-dev-shm-usage
-		--disable-extensions
-		--mute-audio
-		--no-first-run
-		--no-default-browser-check
-		--disable-background-networking
-		--force-device-scale-factor=1
-		--window-size="${width},${height}"
-		--virtual-time-budget=8000
-		--user-data-dir="$profile"
-		--screenshot="$png"
-	)
-	if [[ "$REDUCED_MOTION" -eq 1 ]]; then
-		args+=(--force-prefers-reduced-motion)
-	fi
-
-	rm -f "$png"
-	timeout 180 "$CHROME" "${args[@]}" "$url" >/dev/null 2>&1 || true
-	rm -rf "$profile"
-	[[ -s "$png" ]]
-}
-
-optimise_png_to_jpeg() {
-	local png="$1"
-	local jpg="$2"
-	python3 - "$png" "$jpg" "$QUALITY" <<'PY'
-import sys
-from PIL import Image
-
-source, target, quality = sys.argv[1], sys.argv[2], int(sys.argv[3])
-with Image.open(source) as image:
-    image.load()
-    if image.mode in {"RGBA", "LA", "P"}:
-        background = Image.new("RGB", image.size, (242, 233, 218))
-        converted = image.convert("RGBA")
-        background.paste(converted, mask=converted.getchannel("A"))
-        image = background
-    else:
-        image = image.convert("RGB")
-    image.save(target, "JPEG", quality=quality, optimize=True, progressive=True)
-PY
-}
-
-# Tall capture -> trim the empty tail -> slice into readable segments.
-# Prints "<content-width> <content-height> <slice-count>" on stdout.
-slice_review_png() {
-	local png="$1"
-	local prefix="$2"
-	local min_height="$3"
-	local slice_height="$4"
-	python3 - "$png" "$prefix" "$min_height" "$slice_height" "$QUALITY" <<'PY'
-import sys
-from PIL import Image
-
-source, prefix, min_height, slice_height, quality = (
-    sys.argv[1],
-    sys.argv[2],
-    int(sys.argv[3]),
-    int(sys.argv[4]),
-    int(sys.argv[5]),
-)
-with Image.open(source) as raw:
-    image = raw.convert("RGB")
-width, height = image.size
-pixels = image.load()
-step = 2 if width > 800 else 1
-pad = 48
-last = -1
-for y in range(height - 1, -1, -1):
-    dark = 0
-    for x in range(0, width, step):
-        pixel = pixels[x, y]
-        if max(pixel) < 130:
-            dark += 1
-            if dark > 12:
-                break
-    if dark > 12:
-        last = y
-        break
-content = height if last < 0 else min(height, last + 1 + pad)
-content = max(content, min_height)
-content = min(content, height)
-trimmed = image.crop((0, 0, width, content))
-segments = 0
-for top in range(0, content, slice_height):
-    bottom = min(content, top + slice_height)
-    segments += 1
-    trimmed.crop((0, top, width, bottom)).save(
-        f"{prefix}-{segments:02d}.jpg",
-        "JPEG",
-        quality=quality,
-        optimize=True,
-        progressive=True,
-    )
-overview = trimmed.copy()
-overview.thumbnail((1000, 4000))
-overview.save(f"{prefix}-full.jpg", "JPEG", quality=70, optimize=True, progressive=True)
-print(width, content, segments)
-PY
-}
-
-format_size() {
-	du -h "$1" 2>/dev/null | cut -f1
-}
-
-# ------------------------------------------------------------------- capture
-printf 'Mode:   %s\n' "$([[ "$REVIEW_MODE" -eq 1 ]] && echo 'full-page review (sliced, .cache only)' || echo 'evidence frames')"
-printf 'Server: %s   JPEG quality: %s   Reduced motion: %s\n' "$BASE_URL" "$QUALITY" \
-	"$([[ "$REDUCED_MOTION" -eq 1 ]] && echo yes || echo no)"
-
-CAPTURED=0
-FAILED=0
-TOTAL=0
-RU_HOME_DESKTOP=""
-RU_HOME_MOBILE=""
-LOCALE_COUNT=0
-for _ in $LOCALES; do LOCALE_COUNT=$((LOCALE_COUNT + 1)); done
-
-for locale in $LOCALES; do
-	for route in "${ROUTES[@]}"; do
-		slug="$(route_slug "$route")"
-		if [[ -n "$ROUTE_FILTER" && "$ROUTE_FILTER" != *",${slug},"* ]]; then
-			continue
-		fi
-		TOTAL=$((TOTAL + 2))
-	done
-done
-[[ "$TOTAL" -gt 0 ]] || die "no routes selected (check --only / --locale)"
-
-for locale in $LOCALES; do
-	if [[ "$REVIEW_MODE" -eq 1 ]]; then
-		mkdir -p "${REVIEW_DIR}/${locale}"
-	else
-		mkdir -p "${OUT_DIR}/${locale}"
-	fi
-	for route in "${ROUTES[@]}"; do
-		slug="$(route_slug "$route")"
-		if [[ -n "$ROUTE_FILTER" && "$ROUTE_FILTER" != *",${slug},"* ]]; then
-			continue
-		fi
-		url="${BASE_URL}/${locale}${route}"
-		warm_up "$url"
-
-		for mode in desktop mobile; do
-			png="${TMP_DIR}/${locale}-${slug}-${mode}.png"
-
-			if [[ "$REVIEW_MODE" -eq 1 ]]; then
-				# Full page: probe canvas is very tall, layout stays width-driven.
-				if [[ "$mode" == "desktop" ]]; then
-					size="$REVIEW_DESKTOP"
-					prefix="${REVIEW_DIR}/${locale}/${slug}-desktop"
-					min_h=2400
-					slice_h=2400
-				else
-					size="$REVIEW_MOBILE"
-					prefix="${REVIEW_DIR}/${locale}/${slug}-mobile"
-					min_h=2600
-					slice_h=2600
-				fi
-				printf '[%2d/%2d] %-7s %-22s ' "$((CAPTURED + 1))" "$TOTAL" "$locale" "$slug-$mode"
-				if capture_chrome "${size%,*}" "${size#*,}" "$url" "$png"; then
-					if result="$(slice_review_png "$png" "$prefix" "$min_h" "$slice_h")"; then
-						CAPTURED=$((CAPTURED + 1))
-						printf 'page %s h=%spx, %s slices\n' "$(awk '{print $1}' <<<"$result")" \
-							"$(awk '{print $2}' <<<"$result")" "$(awk '{print $3}' <<<"$result")"
-						if [[ "$KEEP_PNG" -eq 0 ]]; then rm -f "$png"; fi
-					else
-						FAILED=$((FAILED + 1))
-						printf 'SLICE FAILED\n'
-					fi
-				else
-					FAILED=$((FAILED + 1))
-					printf 'SCREENSHOT FAILED\n'
-				fi
-				continue
-			fi
-
-			if [[ "$mode" == "desktop" ]]; then
-				size="$DESKTOP_SIZE"
-			else
-				size="$MOBILE_SIZE"
-			fi
-			jpg="${OUT_DIR}/${locale}/${slug}-${mode}.jpg"
-
-			printf '[%2d/%2d] %-7s %-30s ' "$((CAPTURED + 1))" "$TOTAL" "$locale" "$slug-$mode"
-			if capture_chrome "${size%,*}" "${size#*,}" "$url" "$png"; then
-				if optimise_png_to_jpeg "$png" "$jpg"; then
-					CAPTURED=$((CAPTURED + 1))
-					printf '%s\n' "$(format_size "$jpg")"
-					if [[ "$locale" == "ru" && "$slug" == "home" ]]; then
-						if [[ "$mode" == "desktop" ]]; then
-							RU_HOME_DESKTOP="$jpg"
-						else
-							RU_HOME_MOBILE="$jpg"
-						fi
-					fi
-					if [[ "$KEEP_PNG" -eq 0 ]]; then rm -f "$png"; fi
-				else
-					FAILED=$((FAILED + 1))
-					printf 'JPEG conversion FAILED\n'
-					rm -f "$jpg"
-				fi
-			else
-				FAILED=$((FAILED + 1))
-				printf 'SCREENSHOT FAILED\n'
-			fi
-		done
-	done
-done
-
-if [[ "$REVIEW_MODE" -eq 0 ]]; then
-	if [[ -n "$RU_HOME_DESKTOP" && -f "$RU_HOME_DESKTOP" ]]; then
-		cp -f "$RU_HOME_DESKTOP" "${OUT_DIR}/desktop-hero.jpg"
-	fi
-	if [[ -n "$RU_HOME_MOBILE" && -f "$RU_HOME_MOBILE" ]]; then
-		cp -f "$RU_HOME_MOBILE" "${OUT_DIR}/mobile-hero.jpg"
-	fi
+if [[ "$INCLUDE_404" -eq 1 ]]; then
+	printf 'Capturing the localized 404 pages\n'
+	node tests/audit/cdp-capture.mjs \
+		--base "$BASE_URL" --out "$SHOTS_DIR" --locales "$LOCALES_VALUE" --pages 404
 fi
 
-printf '\nCaptured %d/%d screenshot sets' "$CAPTURED" "$TOTAL"
-if [[ "$FAILED" -gt 0 ]]; then
-	printf ' — %d FAILED\n' "$FAILED"
-	exit 1
+# ------------------------------------------------- JPEG optimisation (Pillow)
+mkdir -p "$OUT_DIR"
+SCREENSHOT_IN="$SHOTS_DIR" SCREENSHOT_OUT="$OUT_DIR" SCREENSHOT_QUALITY="$QUALITY" \
+	SCREENSHOT_LOCALES="$LOCALES_VALUE" python3 - <<'PY'
+import os
+import pathlib
+import shutil
+
+from PIL import Image
+
+shots = pathlib.Path(os.environ['SCREENSHOT_IN'])
+out = pathlib.Path(os.environ['SCREENSHOT_OUT'])
+quality = int(os.environ['SCREENSHOT_QUALITY'])
+locales = [item.strip() for item in os.environ['SCREENSHOT_LOCALES'].split(',') if item.strip()]
+
+if not shots.exists():
+    raise SystemExit(f'no capture directory at {shots}')
+
+for locale in locales:
+    (out / locale).mkdir(parents=True, exist_ok=True)
+
+converted = 0
+for png in sorted(shots.glob('*.png')):
+    parts = png.stem.split('-')
+    locale = parts[0]
+    if locale not in locales or len(parts) < 3:
+        continue
+    slug = '-'.join(parts[1:-1])
+    mode = parts[-1]
+    if mode not in {'desktop', 'mobile'}:
+        continue
+    with Image.open(png) as image:
+        image = image.convert('RGB')
+        target = (390, 2600) if mode == 'mobile' else (1440, 2400)
+        if image.size != target:
+            image = image.resize(target, Image.LANCZOS)
+        image.save(
+            out / locale / f'{slug}-{mode}.jpg',
+            'JPEG',
+            quality=quality,
+            optimize=True,
+            progressive=True,
+        )
+        converted += 1
+
+if 'ru' in locales and (out / 'ru' / 'home-desktop.jpg').exists():
+    shutil.copyfile(out / 'ru' / 'home-desktop.jpg', out / 'desktop-hero.jpg')
+    shutil.copyfile(out / 'ru' / 'home-mobile.jpg', out / 'mobile-hero.jpg')
+
+print(f'Optimised {converted} screenshot(s) into {out}')
+PY
+
+if [[ "$KEEP_PNG" -eq 0 ]]; then
+	rm -f "$SHOTS_DIR"/*.png 2>/dev/null || true
 fi
-printf ' into %s\n' "$TOTAL_EXPECTED"
-du -sh "$TOTAL_EXPECTED" 2>/dev/null || true
+
+echo 'Screenshot set ready in '"$OUT_DIR"
+du -sh "$OUT_DIR" 2>/dev/null || true

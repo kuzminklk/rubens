@@ -2,6 +2,8 @@
  * Routing and content-model invariants: locales, navigation, destination and
  * excursion slugs used by static params, the sitemap and the message catalogue.
  */
+import {existsSync} from 'node:fs';
+import {join} from 'node:path';
 import {describe, expect, it} from 'vitest';
 import {locales, defaultLocale, localeNames, routing} from '@/i18n/routing';
 import {
@@ -128,6 +130,23 @@ describe('content routes', () => {
 				EXCURSION_IDS.length,
 			);
 			expect(requireArray(catalogues[locale], 'formats.items')).toHaveLength(FORMAT_IDS.length);
+		}
+	});
+
+	it('ships a page file for every public route and the localized 404 fallbacks', () => {
+		const files = [
+			'src/app/[locale]/page.tsx',
+			'src/app/[locale]/not-found.tsx',
+			'src/app/[locale]/[...rest]/page.tsx',
+			...HUB_PATHS.map((path) => `src/app/[locale]${path}/page.tsx`),
+			'src/app/[locale]/privacy/page.tsx',
+			'src/app/[locale]/destinations/[slug]/page.tsx',
+			'src/app/sitemap.ts',
+			'src/app/robots.ts',
+			'src/app/manifest.ts',
+		];
+		for (const file of files) {
+			expect(existsSync(join(process.cwd(), file)), `missing ${file}`).toBe(true);
 		}
 	});
 

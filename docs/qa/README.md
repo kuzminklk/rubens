@@ -6,7 +6,7 @@ automated gates and by headless-Chrome screenshots of every route in all three l
 
 | Report | Scope |
 | --- | --- |
-| _(next report)_ | See [test-plan.md](test-plan.md) for the milestone rounds and report format |
+| [2026-12-07-launch.md](2026-12-07-launch.md) | Final launch verification of the production deployment: 42 routes × 3 locales, metadata/crawl surface, structured data, security/privacy, accessibility, responsive layout (CDP, 360–1440 px), content-fact audit, screenshots |
 
 ## Automated gates
 
@@ -14,10 +14,17 @@ automated gates and by headless-Chrome screenshots of every route in all three l
 pnpm check                  # typecheck + lint + i18n parity + unit tests
 pnpm test                   # invariant suite from tests/ only
 pnpm check:i18n             # message-catalogue integrity
-bash scripts/screenshots.sh # every route × locale at desktop and mobile widths
+bash scripts/screenshots.sh # every route × locale, desktop 1440 + true mobile 390 (CDP)
+
+# Browser-level audits against a running server or the deployment
+node tests/audit/http-audit.mjs --base https://rubens-eight.vercel.app \
+  --site https://rubens-eight.vercel.app --accept-404-client-render
+node tests/audit/cdp-capture.mjs --mode measure --base https://rubens-eight.vercel.app
+node tests/audit/cdp-capture.mjs --base https://rubens-eight.vercel.app --out .cache/shots
 ```
 
-`pnpm check` is the gate every commit must pass. The Vitest suite is dependency-free and
+`pnpm check` is the gate every commit must pass. The dated launch report is
+[2026-12-07-launch.md](2026-12-07-launch.md). The Vitest suite is dependency-free and
 asserts the contracts in [AGENTS.md](../../AGENTS.md) and
 [docs/content/business-data.md](../content/business-data.md): frozen catalogue schema,
 route/slug/sitemap consistency, SEO helpers, verified contact facts and delivery hygiene
@@ -25,10 +32,11 @@ route/slug/sitemap consistency, SEO helpers, verified contact facts and delivery
 
 ## Screenshots
 
-`bash scripts/screenshots.sh` starts a development server on port 3110 (unless one is
-already running), captures every public route in `ru`, `be` and `en` at 1440×2400 and
-390×2600 with headless Google Chrome, then optimises the PNGs to quality-78 progressive
-JPEGs:
+`bash scripts/screenshots.sh` captures every public route in `ru`, `be` and `en` at
+1440×2400 desktop and true 390×2600 mobile, then optimises the PNGs to quality-78
+progressive JPEGs. Mobile captures **must** use the Chrome DevTools Protocol
+(`tests/audit/cdp-capture.mjs`): plain `--window-size=390` does not emulate a 390 px
+layout viewport (headless Chrome clamps it to ~500 px) and produces misleading frames.
 
 ```text
 docs/qa/screenshots/<locale>/<route>-<desktop|mobile>.jpg
@@ -36,10 +44,11 @@ docs/qa/screenshots/desktop-hero.jpg   # ru home, desktop — used by README.md
 docs/qa/screenshots/mobile-hero.jpg    # ru home, mobile
 ```
 
-Useful flags: `--no-server` (reuse a running server), `--only home,tours`
-(comma-separated route slugs), `--locale ru,en`, `--motion` (capture animations instead
-of the reduced-motion still), `--quality 85`, `--keep-png`. Screenshots are review
-artefacts; temporary PNGs and the server log live in the git-ignored `.cache/`.
+Useful flags: `--base-url <url>` (capture the deployment; otherwise a dev server on
+:3110 is started), `--locales ru,en`, `--only home,tours` (route slugs), `--include-404`,
+`--measure` (responsive overflow audit only), `--quality 85`, `--keep-png`. Screenshots
+are review artefacts; temporary PNGs and the server log live in the git-ignored
+`.cache/`.
 
 ## Severity scale
 

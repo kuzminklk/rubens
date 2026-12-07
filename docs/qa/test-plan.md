@@ -86,11 +86,14 @@ surfaces, and status messages for the mailto/copy form flow.
 
 ### 3.5 Visual review
 
-Every page is captured at 1440×2400 and 390×2600 in all three locales with
-`scripts/screenshots.sh`, then reviewed image by image for broken layout, overlapping or
-clipped text, orphaned headings, invisible illustrations, inconsistent spacing, mixed
-languages, untranslated strings, wrong date/time formats and mobile overflow. Overflow is
-additionally probed at 360/390/768/1024/1440 px (document `scrollWidth <= innerWidth`).
+Every page is captured at 1440×2400 desktop and true 390×2600 mobile in all three locales
+with `scripts/screenshots.sh` (mobile frames use the Chrome DevTools Protocol — plain
+`--window-size=390` does not emulate a 390 px layout viewport), then reviewed image by
+image for broken layout, overlapping or clipped text, orphaned headings, invisible
+illustrations, inconsistent spacing, mixed languages, untranslated strings, wrong
+date/time formats and mobile overflow. Overflow is probed programmatically at
+360/390/768/1024/1440 px via `tests/audit/cdp-capture.mjs --mode measure`
+(`document.scrollWidth <= clientWidth`).
 
 ### 3.6 Content-fact audit
 
@@ -108,9 +111,9 @@ ICU placeholders consistent.
 | --- | --- |
 | Runtime | Node.js 24, pnpm 11 |
 | Dev server | `pnpm dev --port 3110` (QA-managed, stopped after each round) |
-| Browser | Google Chrome headless (`--headless=new --no-sandbox --disable-gpu --hide-scrollbars`) |
-| Viewports | 1440×2400 desktop, 390×2600 mobile; overflow probes at 360/390/768/1024/1440 |
-| Screenshots | `docs/qa/screenshots/` (JPEG q78, progressive) |
+| Browser | Google Chrome headless + DevTools Protocol (`Emulation.setDeviceMetricsOverride`) |
+| Viewports | 1440×2400 desktop, true 390×2600 mobile; overflow probes at 360/390/768/1024/1440 |
+| Screenshots | `docs/qa/screenshots/` (JPEG q78, progressive; captured by `tests/audit/cdp-capture.mjs`) |
 | Build | Not run by QA; the Lead owns build windows |
 | Deploy | Vercel static output; QA verifies the deployed URLs |
 

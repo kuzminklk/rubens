@@ -40,6 +40,9 @@ const BASE = (arg('--base', process.env.AUDIT_BASE_URL ?? 'http://127.0.0.1:3110
 );
 const SITE_ORIGIN = arg('--site', process.env.AUDIT_SITE_ORIGIN ?? 'https://rubens.vercel.app');
 const REPORT_PATH = arg('--report', '.cache/qa-audit/http-audit.json');
+// Accepted launch limitation (docs/specs/i18n-and-seo.md): the localized 404 body
+// is client-rendered, so raw HTML has no <h1> even though status/title/noindex are correct.
+const ACCEPT_404_CLIENT_RENDER = args.includes('--accept-404-client-render');
 const NOT_FOUND_TITLE = {
 	ru: 'Страница уехала',
 	be: 'Старонка паехала',
@@ -374,7 +377,11 @@ async function auditNotFound() {
 				`missing localized 404 title «${NOT_FOUND_TITLE[locale]}»`,
 			);
 			const h1 = one(body, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-			check(Boolean(h1), route, '404 h1', '404 page has no h1');
+			if (ACCEPT_404_CLIENT_RENDER && !h1) {
+				warn(false, route, '404 h1 (accepted)', '404 body is client-rendered; see i18n-and-seo spec');
+			} else {
+				check(Boolean(h1), route, '404 h1', '404 page has no h1');
+			}
 		}
 	}
 }
