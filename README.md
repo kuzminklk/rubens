@@ -131,7 +131,8 @@ and make no runtime or CDN requests.
 
 ### Visit
 
-Production: [https://rubens.vercel.app](https://rubens.vercel.app)
+Production: [https://rubens-eight.vercel.app](https://rubens-eight.vercel.app)
 
-The site is deployed on Vercel (project `rubens`, team `kuzminklk-projects`). See
+The site is deployed on Vercel (project `rubens`, team `kuzminklk-projects`, production domain
+`https://rubens-eight.vercel.app`; the clean `rubens.vercel.app` domain was already taken). See
 [docs/ops/vercel-deployment.md](docs/ops/vercel-deployment.md) for the runbook.

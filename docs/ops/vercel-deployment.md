@@ -6,7 +6,7 @@
 | --- | --- |
 | Vercel project | `rubens` |
 | Vercel team | `kuzminklk-projects` (team id `team_eKHdlzyIpIXyna81thEhuUi0`) |
-| Production URL | `https://rubens.vercel.app` (or the domain printed by Vercel on first deploy) |
+| Production URL | `https://rubens-eight.vercel.app` |
 | GitHub repository | `https://github.com/kuzminklk/rubens` |
 | Framework preset | Next.js (auto-detected) |
 | Node version | 24.x (project setting) |
@@ -53,7 +53,7 @@ npx --yes vercel@latest deploy --prod --yes --scope kuzminklk-projects --token "
 Wait for the deployment to reach `READY`, then verify:
 
 ```bash
-BASE=https://rubens.vercel.app
+BASE=https://rubens-eight.vercel.app
 for p in /ru /be /en /ru/tours /ru/destinations /ru/destinations/turkey \
          /ru/excursions /ru/about /ru/faq /ru/contact /ru/privacy \
          /en/destinations/egypt /be/destinations/belarus; do

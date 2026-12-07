@@ -58,6 +58,17 @@ JSON-LD `TravelAgency` with verified fields only: `name`, `legalName`, `taxID` (
 `sameAs` (Instagram, VK), `foundingDate` 2012. No `aggregateRating`, no prices, no offer catalogue
 until verified. The block is valid JSON and rendered server-side.
 
+## Known limitation — 404 server rendering (Next.js 16.4.6)
+
+Unknown routes and unknown destination slugs return **HTTP 404**, a locale-correct `<title>`,
+`robots: noindex`, and render the branded, fully localized 404 page in the browser. Because the
+app's root layout lives inside the `[locale]` segment (required by next-intl), Next.js 16.4.6 does
+not server-render the `not-found` body: the raw HTML is an empty error shell and the localized
+content is delivered in the RSC payload/client render. Tested with Next.js 16.5.0 — same behaviour.
+Accepted for launch: crawlers receive the correct 404 status and noindex, and users get the
+localized page. Revisit when Next.js server-renders not-found boundaries for root layouts inside
+dynamic segments (vercel/next.js #98583).
+
 ## Acceptance
 
 - Every route returns 200 in all three locales; unknown destination slug returns the localized 404

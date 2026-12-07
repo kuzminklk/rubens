@@ -14,7 +14,7 @@ export const site = {
 	registered: '2012',
 	url:
 		process.env.NEXT_PUBLIC_SITE_URL ??
-		(vercelHost ? `https://${vercelHost}` : 'https://rubens.vercel.app'),
+		(vercelHost ? `https://${vercelHost}` : 'https://rubens-eight.vercel.app'),
 	email: 'rubens.2012@mail.ru',
 	phone: '+375336544440',
 	phoneDisplay: '+375 33 654-44-40',
