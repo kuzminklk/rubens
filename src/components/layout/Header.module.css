@@ -187,9 +187,13 @@
 /* Invisible 44px hit area around the 40px visual circle. */
 .toggle::after {
 	position: absolute;
-	inset: -0.125rem;
+	top: 50%;
+	left: 50%;
+	width: 2.75rem;
+	height: 2.75rem;
 	border-radius: 50%;
 	content: '';
+	transform: translate(-50%, -50%);
 }
 
 .toggle:hover {
@@ -228,26 +232,32 @@
 
 	.phone {
 		position: relative;
-		padding: 0;
-	}
-
-	.phone::after {
-		position: absolute;
-		inset: -0.125rem;
-		border-radius: 50%;
-		content: '';
-	}
-
-	/* The Icon is the svg itself, so the circle is drawn on it and the padding
-	   keeps the 24-grid glyph at ~17 px inside the 40 px target. */
-	.phoneIcon {
-		display: block;
-		box-sizing: border-box;
+		display: grid;
+		place-items: center;
 		width: 2.5rem;
 		height: 2.5rem;
-		padding: 0.72rem;
+		padding: 0;
 		border: 1px solid var(--line-strong);
 		border-radius: 50%;
+	}
+
+	/* Invisible 44px hit area around the 40px visual circle. */
+	.phone::after {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 50%;
+		content: '';
+		transform: translate(-50%, -50%);
+	}
+
+	/* The circle is the link, so the svg stays a plain 28 px glyph. */
+	.phoneIcon {
+		display: block;
+		width: 1.75rem;
+		height: 1.75rem;
 	}
 }
 

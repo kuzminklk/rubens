@@ -96,9 +96,11 @@
 	gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 
-.circle {
+.actions .circle {
 	/* Hero-local circle sizing: the shared `--circle-lg` is a little small for
-	   the long RU/BE labels once they are allowed to wrap inside the ring. */
+	   the long RU/BE labels once they are allowed to wrap inside the ring.
+	   Two classes are required: `.btn.btn--circle` outranks a single module
+	   class regardless of stylesheet order, so it must be beaten explicitly. */
 	--btn-circle: clamp(6.5rem, 24vw, 8rem);
 	padding: var(--space-3);
 	font-family: var(--font-body);
