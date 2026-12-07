@@ -1,0 +1,36 @@
+/*
+ * Content is visible by default: the reveal is a translate-only settle driven
+ * by the CSS view timeline, so nothing depends on JavaScript, opacity or the
+ * IntersectionObserver API. Browsers without `animation-timeline` render the
+ * final state.
+ */
+.reveal {
+	transform: none;
+}
+
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.reveal {
+			animation: reveal-settle linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 34%;
+		}
+	}
+}
+
+@keyframes reveal-settle {
+	from {
+		transform: translateY(1rem);
+	}
+
+	to {
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal {
+		animation: none;
+		transform: none;
+	}
+}

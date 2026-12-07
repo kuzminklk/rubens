@@ -1,0 +1,140 @@
+.card {
+	display: grid;
+	gap: var(--space-4);
+	margin: 0;
+}
+
+.frame {
+	padding: var(--space-2);
+	background: var(--bg-alt);
+	border: 1px solid var(--line-strong);
+}
+
+.map {
+	display: block;
+	width: 100%;
+	height: auto;
+	background: var(--bg);
+}
+
+.paper {
+	fill: var(--bg-alt);
+}
+
+.blocks {
+	fill: var(--bg);
+	stroke: var(--line);
+	stroke-width: 1.5;
+}
+
+.roads {
+	fill: none;
+	stroke: var(--line-strong);
+	stroke-width: 2;
+}
+
+.roads path {
+	stroke-dasharray: none;
+}
+
+.park {
+	fill: var(--illustration-olive);
+	opacity: 0.22;
+	stroke: var(--illustration-olive);
+	stroke-width: 1;
+}
+
+.river {
+	fill: var(--illustration-sky);
+	opacity: 0.55;
+}
+
+.route {
+	fill: none;
+	stroke: var(--accent);
+	stroke-width: 2;
+	stroke-dasharray: 6 7;
+	stroke-linecap: round;
+}
+
+.pinHalo {
+	fill: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.pinBody {
+	fill: var(--accent);
+	stroke: var(--bg);
+	stroke-width: 2;
+}
+
+.pinDot {
+	fill: var(--bg);
+}
+
+.compass circle {
+	fill: none;
+	stroke: var(--line-strong);
+	stroke-width: 1.5;
+}
+
+.compassNeedle {
+	fill: var(--fg-muted);
+	opacity: 0.6;
+}
+
+.labelBox {
+	fill: var(--bg);
+	stroke: var(--line-strong);
+	stroke-width: 1.5;
+}
+
+.body {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-2);
+}
+
+.title {
+	font-family: var(--font-brand);
+	font-size: var(--text-micro);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.note {
+	max-width: 46ch;
+	font-size: var(--text-small);
+	line-height: 1.55;
+	color: var(--fg-soft);
+}
+
+.link {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding-bottom: var(--space-1);
+	border-bottom: 1px solid var(--line-strong);
+	font-family: var(--font-brand);
+	font-size: var(--text-micro);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--fg);
+	transition:
+		color var(--dur) var(--ease),
+		border-color var(--dur) var(--ease);
+}
+
+.link:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.link svg {
+	transition: transform var(--dur) var(--ease);
+}
+
+.link:hover svg {
+	transform: translate(3px, -3px);
+}

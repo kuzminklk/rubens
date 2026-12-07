@@ -7,6 +7,7 @@ import {routing, type Locale} from '@/i18n/routing';
 import {site} from '@/lib/site';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import {Grain} from '@/components/brand';
 import '../globals.css';
 
 type LocaleLayoutProps = {
@@ -104,6 +105,7 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 					<Header />
 					<main id="main">{children}</main>
 					<Footer />
+					<Grain />
 				</NextIntlClientProvider>
 			</body>
 		</html>

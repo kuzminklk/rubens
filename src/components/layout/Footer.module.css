@@ -1,0 +1,243 @@
+.footer {
+	position: relative;
+	border-top: 1px solid var(--line);
+	background: var(--bg-alt);
+}
+
+.inner {
+	padding-block: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.top {
+	display: grid;
+	grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+	gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.brandColumn {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-3);
+	max-width: 38ch;
+}
+
+.brand {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+	color: var(--fg);
+}
+
+.brand:hover {
+	color: var(--fg);
+}
+
+.tagline {
+	margin-top: var(--space-2);
+	font-family: var(--font-script);
+	font-size: clamp(1.5rem, 2.2vw, 2rem);
+	line-height: var(--leading-script);
+	color: var(--accent);
+}
+
+.description {
+	max-width: 40ch;
+	font-size: var(--text-small);
+	line-height: 1.6;
+	color: var(--fg-muted);
+}
+
+.status {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin-top: var(--space-1);
+	font-family: var(--font-brand);
+	font-size: var(--text-nano);
+	letter-spacing: var(--tracking-micro);
+	text-transform: uppercase;
+	color: var(--fg-soft);
+}
+
+.statusDot {
+	width: 0.4rem;
+	height: 0.4rem;
+	border-radius: 50%;
+	background: var(--accent);
+}
+
+.column {
+	min-width: 0;
+}
+
+.columnTitle {
+	font-family: var(--font-brand);
+	font-size: var(--text-nano);
+	line-height: 1.4;
+	letter-spacing: var(--tracking-micro);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.list {
+	display: grid;
+	gap: var(--space-2);
+	padding: 0;
+	margin: var(--space-4) 0 0;
+	list-style: none;
+}
+
+.link {
+	font-size: var(--text-small);
+	line-height: 1.5;
+	text-decoration: none;
+	color: var(--fg-soft);
+	transition: color var(--dur) var(--ease);
+}
+
+.link:hover {
+	color: var(--accent);
+}
+
+.muted {
+	font-size: var(--text-small);
+	line-height: 1.5;
+	color: var(--fg-muted);
+}
+
+.hours {
+	margin-top: var(--space-4);
+	font-size: var(--text-small);
+	line-height: 1.6;
+	color: var(--fg-soft);
+}
+
+.socialTitle {
+	margin-top: var(--space-5);
+}
+
+.socialList {
+	margin-top: var(--space-3);
+}
+
+.middle {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-top: clamp(2.5rem, 5vw, 4rem);
+	padding-block: var(--space-4);
+	border-block: 1px solid var(--line);
+}
+
+.legal {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2) var(--space-4);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+	font-size: var(--text-micro);
+	color: var(--fg-muted);
+}
+
+.legalName {
+	font-family: var(--font-brand);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+.legalLink {
+	font-family: var(--font-brand);
+	font-size: var(--text-nano);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	text-decoration: underline;
+	text-decoration-color: var(--line-strong);
+	text-underline-offset: 0.3em;
+	color: var(--fg-soft);
+}
+
+.legalLink:hover {
+	color: var(--accent);
+}
+
+.bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3) var(--space-5);
+	padding-top: var(--space-5);
+	color: var(--fg-muted);
+	font-size: var(--text-micro);
+	line-height: 1.6;
+}
+
+.credit {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-2);
+	max-width: 60ch;
+}
+
+.creditLink {
+	color: var(--fg-soft);
+	text-decoration-color: var(--line-strong);
+	text-underline-offset: 0.25em;
+}
+
+.creditLink:hover {
+	color: var(--accent);
+}
+
+.creditSeparator {
+	color: var(--line-strong);
+}
+
+.rights {
+	color: var(--fg-muted);
+}
+
+.toTop {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-family: var(--font-brand);
+	font-size: var(--text-nano);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--fg-soft);
+}
+
+.toTop:hover {
+	color: var(--accent);
+}
+
+@media (max-width: 1080px) {
+	.top {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.brandColumn {
+		grid-column: 1 / -1;
+		max-width: 52ch;
+	}
+}
+
+@media (max-width: 640px) {
+	.top {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.middle,
+	.bottom {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
