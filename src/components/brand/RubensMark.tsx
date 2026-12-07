@@ -1,35 +1,54 @@
-import Seal from './Seal';
+import Emblem from './Emblem';
 import styles from './RubensMark.module.css';
 import {mergeClassNames} from './types';
 
-export type RubensMarkLayout = 'wordmark' | 'lockup' | 'seal';
+export type RubensMarkLayout =
+	| 'horizontal'
+	| 'stacked'
+	| 'wordmark'
+	| 'emblem'
+	// Backwards-compatible aliases from the previous brand layer:
+	| 'lockup'
+	| 'seal';
 export type RubensMarkTone = 'ink' | 'inverse' | 'accent';
 export type RubensMarkSize = 'sm' | 'md' | 'lg';
 
 type RubensMarkProps = {
-	/** `wordmark` = serif РУБЕНС + hairline rule; `lockup` = seal above wordmark; `seal` = seal only. */
+	/**
+	 * `horizontal` (default primary lockup), `stacked`, `wordmark`, `emblem`.
+	 * Legacy aliases: `lockup` → `stacked`, `seal` → `emblem`.
+	 */
 	layout?: RubensMarkLayout;
-	/** `ink` on ivory, `inverse` in black rooms, `accent` for stamped contexts. */
+	/** `ink` on ivory/paper, `inverse` in black rooms, `accent` for rare red contexts. */
 	tone?: RubensMarkTone;
 	size?: RubensMarkSize;
 	/** Wordmark text — the agency name is the only copy this component carries. */
 	wordmark?: string;
-	/** Shows the catalogue micro-line under the rule (default: true for wordmark/lockup). */
+	/** Catalogue microline under the rule (default true). */
 	microline?: boolean;
-	/** Latin catalogue subtitle; override only for a different brand line. */
 	microlineText?: string;
 	/** Hides the mark from assistive tech, e.g. inside a link that already has an aria-label. */
 	decorative?: boolean;
 	className?: string;
 };
 
+const LEGACY_LAYOUTS: Record<string, 'horizontal' | 'stacked' | 'wordmark' | 'emblem'> = {
+	horizontal: 'horizontal',
+	stacked: 'stacked',
+	wordmark: 'wordmark',
+	emblem: 'emblem',
+	lockup: 'stacked',
+	seal: 'emblem',
+};
+
 /**
- * The Rubens wordmark: Prata all-caps «РУБЕНС» with wide tracking, a hairline
- * rule and the small catalogue line. The seal is the engraved R monogram used
- * by the header, footer, favicon and social cards.
+ * «The Portal» lockup: the archway emblem beside (or above) the Prata wordmark,
+ * a hairline rule and the catalogue microline. The wordmark is HTML text set in
+ * the site's Prata webfont; the emblem is inline vector geometry (no ids, no
+ * font dependency) and matches the print SVGs in `public/brand/logo/`.
  */
 export function RubensMark({
-	layout = 'wordmark',
+	layout = 'horizontal',
 	tone = 'ink',
 	size = 'md',
 	wordmark = 'РУБЕНС',
@@ -38,14 +57,18 @@ export function RubensMark({
 	decorative = false,
 	className,
 }: RubensMarkProps) {
-	const showSeal = layout !== 'wordmark';
-	const showWordmark = layout !== 'seal';
+	const resolved = LEGACY_LAYOUTS[layout] ?? 'horizontal';
+	const showEmblem = resolved !== 'wordmark';
+	const showWordmark = resolved !== 'emblem';
+	const latin = !/[\u0400-\u04FF]/.test(wordmark);
 	const layoutClass =
-		layout === 'wordmark'
-			? styles.layoutWordmark
-			: layout === 'lockup'
-				? styles.layoutLockup
-				: styles.layoutSeal;
+		resolved === 'horizontal'
+			? styles.layoutHorizontal
+			: resolved === 'stacked'
+				? styles.layoutStacked
+				: resolved === 'wordmark'
+					? styles.layoutWordmark
+					: styles.layoutEmblem;
 
 	return (
 		<span
@@ -56,18 +79,26 @@ export function RubensMark({
 				styles[size],
 				className,
 			)}
+			data-layout={resolved}
 			aria-hidden={decorative || undefined}
 		>
-			{showSeal ? (
-				<Seal
+			{showEmblem ? (
+				<Emblem
+					className={styles.emblemSize}
 					tone={tone === 'inverse' ? 'inverse' : tone === 'accent' ? 'accent' : 'ink'}
-					className={styles.sealSize}
 					size={64}
 				/>
 			) : null}
 			{showWordmark ? (
 				<span className={styles.wordBlock}>
-					<span className={styles.wordmark}>{wordmark}</span>
+					<span
+						className={mergeClassNames(
+							styles.wordmark,
+							latin ? styles.latin : styles.cyrillic,
+						)}
+					>
+						{wordmark}
+					</span>
 					<span className={styles.rule} aria-hidden="true" />
 					{microline ? <span className={styles.microline}>{microlineText}</span> : null}
 				</span>

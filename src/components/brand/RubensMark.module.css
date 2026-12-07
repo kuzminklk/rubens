@@ -1,68 +1,74 @@
 .mark {
 	display: inline-flex;
-	align-items: center;
 	color: var(--fg);
-	font-style: normal;
 	line-height: 1;
-}
-
-.sm {
-	--mark-word: 0.9375rem;
-	--mark-rule-gap: 0.35rem;
-	--mark-micro: 0.5625rem;
-	--mark-seal: 2rem;
-}
-
-.md {
-	--mark-word: 1.25rem;
-	--mark-rule-gap: 0.45rem;
-	--mark-micro: 0.625rem;
-	--mark-seal: 2.75rem;
-}
-
-.lg {
-	--mark-word: 2rem;
-	--mark-rule-gap: 0.65rem;
-	--mark-micro: 0.6875rem;
-	--mark-seal: 4rem;
-}
-
-.inverse {
-	color: var(--fg-inverse);
-	--mark-rule: rgb(242 237 227 / 32%);
-}
-
-.ink {
-	--mark-rule: rgb(20 18 16 / 26%);
-}
-
-.accent {
-	color: var(--accent);
-	--mark-rule: color-mix(in srgb, var(--accent) 40%, transparent);
-}
-
-.sealSize {
-	width: var(--mark-seal);
-	height: var(--mark-seal);
-}
-
-.layoutWordmark {
-	gap: 0;
-}
-
-.layoutSeal {
-	justify-content: center;
-}
-
-/* Wordmark layout: type — rule — catalogue line. */
-.wordmark {
 	min-width: 0;
 }
 
+/* Sizes --------------------------------------------------------------- */
+
+.sm {
+	--mark-emblem: 1.5rem;
+	--mark-word: 0.8125rem;
+	--mark-micro: 0.5rem;
+	--mark-gap: var(--space-2);
+	--mark-stack-gap: var(--space-2);
+}
+
+.md {
+	--mark-emblem: 2rem;
+	--mark-word: 1.0625rem;
+	--mark-micro: 0.5625rem;
+	--mark-gap: var(--space-3);
+	--mark-stack-gap: 0.625rem;
+}
+
+.lg {
+	--mark-emblem: 3rem;
+	--mark-word: 1.5rem;
+	--mark-micro: 0.625rem;
+	--mark-gap: var(--space-4);
+	--mark-stack-gap: var(--space-3);
+}
+
+/* Layouts ------------------------------------------------------------- */
+
+.layoutHorizontal {
+	flex-direction: row;
+	align-items: center;
+	gap: var(--mark-gap);
+}
+
+.layoutStacked {
+	flex-direction: column;
+	align-items: center;
+	gap: var(--mark-stack-gap);
+	text-align: center;
+}
+
+.layoutWordmark {
+	flex-direction: row;
+	align-items: center;
+}
+
+.layoutEmblem {
+	justify-content: center;
+}
+
+/* Emblem -------------------------------------------------------------- */
+
+.emblemSize {
+	flex: none;
+	width: var(--mark-emblem);
+	height: var(--mark-emblem);
+}
+
+/* Wordmark ------------------------------------------------------------ */
+
 .wordBlock {
 	display: grid;
-	gap: var(--mark-rule-gap);
-	justify-items: stretch;
+	gap: 0.3em;
+	min-width: 0;
 }
 
 .wordmark {
@@ -70,15 +76,24 @@
 	font-size: var(--mark-word);
 	font-weight: 400;
 	line-height: 1;
-	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.cyrillic {
+	letter-spacing: 0.085em;
+}
+
+.latin {
+	letter-spacing: 0.095em;
 }
 
 .rule {
 	display: block;
 	width: 100%;
 	height: 1px;
-	background: var(--mark-rule);
+	background: currentColor;
+	opacity: 0.28;
 }
 
 .microline {
@@ -86,30 +101,46 @@
 	font-size: var(--mark-micro);
 	font-weight: 500;
 	line-height: 1.4;
-	letter-spacing: var(--tracking-wide);
+	letter-spacing: 0.22em;
 	text-transform: uppercase;
 	opacity: 0.72;
 	white-space: nowrap;
 }
 
-/* Vertical lockup: seal above the wordmark block. */
-.layoutLockup {
-	flex-direction: column;
-	align-items: center;
-	gap: var(--space-3);
-	text-align: center;
-}
-
-.layoutLockup .wordBlock {
+/* Stacked lockups centre the type block and keep the rule to the word width. */
+.layoutStacked .wordBlock {
 	justify-items: center;
 }
 
-.layoutLockup .rule {
-	width: min(100%, 12rem);
+.layoutStacked .rule {
+	width: min(100%, 10rem);
 }
 
-@media (max-width: 26rem) {
-	.md {
-		--mark-word: 1.0625rem;
+/* Tones --------------------------------------------------------------- */
+
+.ink {
+	color: var(--fg);
+}
+
+.inverse {
+	color: var(--fg-inverse);
+}
+
+.accent {
+	color: var(--accent);
+}
+
+/* Header/footer contexts: the mark is frequently wrapped in a link. */
+.mark:hover .emblemSize {
+	opacity: 0.85;
+}
+
+.emblemSize {
+	transition: opacity var(--dur) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mark:hover .emblemSize {
+		opacity: 1;
 	}
 }

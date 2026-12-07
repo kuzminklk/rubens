@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import html
 import json
+import subprocess
 from pathlib import Path
 from typing import Iterable
 
@@ -431,6 +432,20 @@ def main() -> int:
     print("✓ public/brand/favicon.svg, public/brand/mark.svg")
 
     build_icons()
+
+    # Format the generated TypeScript module with the repo's Prettier so the
+    # committed file stays `pnpm format:check` clean. Optional: if Prettier is
+    # not installed (e.g. docs-only checkout) the module is still valid TS.
+    prettier = ROOT / "node_modules" / ".bin" / "prettier"
+    if prettier.exists():
+        subprocess.run(
+            [str(prettier), "--write", str(OUT_TS)],
+            check=False,
+            capture_output=True,
+        )
+    else:
+        print("note: Prettier not found — icon-paths.ts left unformatted")
+
     return 0
 
 

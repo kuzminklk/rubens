@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the per-locale Open Graph images: public/og/{ru,be,en}.png (1200x630).
 
-Classical-gallery composition: ivory wall, hairline frame, the engraved seal and
+Classical-gallery composition: ivory wall, hairline frame, the Portal emblem and
 Prata wordmark, the locale tagline in large Prata caps, and a framed plate of
 Rubens' «Landscape with a Rainbow» with its Latin museum-label caption in
 Cormorant Garamond italic. No cartoon, no gradients, no external requests.
@@ -13,15 +13,15 @@ a directory containing prata.ttf, golos.ttf, cormorant.ttf and
 cormorant-italic.ttf to build offline. Fonts are only used at generation time —
 the website serves its own webfonts via next/font.
 
-Seal geometry is imported from ``scripts/generate-brand-assets.py`` so the OG
-seal, the favicon and ``src/components/brand/Seal.tsx`` stay one drawing.
+The Portal emblem geometry mirrors ``scripts/generate-logo-svgs.py`` and
+``src/components/brand/Emblem.tsx``; the painting plate metadata comes from
+``src/content/art.ts``.
 
 Run:  python3 scripts/generate-og.py
 """
 
 from __future__ import annotations
 
-import importlib.util
 import math
 import os
 import re
@@ -34,20 +34,26 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "og"
 CACHE = ROOT / ".cache" / "og-fonts"
 
-# Shared seal geometry (single source of truth).
-_spec = importlib.util.spec_from_file_location(
-    "rubens_brand_assets", ROOT / "scripts" / "generate-brand-assets.py"
-)
-assert _spec and _spec.loader
-brand = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(brand)
-
 IVORY = (242, 237, 227)
 IVORY_WARM = (233, 225, 210)
 INK = (20, 18, 16)
 INK_MUTED = (110, 100, 86)
 RED = (138, 46, 34)
 GILT = (169, 133, 79)
+
+# Portal emblem geometry (frozen; mirror of generate-logo-svgs.py / Emblem.tsx).
+ARCH_OUTER_R = 24.0
+ARCH_INNER_R = 16.0
+ARCH_SPRING = 30.0
+HORIZON_Y = 44.0
+SUN_R = 7.2
+RAYS = [
+    ((32.0, 16.6), (32.0, 23.0)),
+    ((23.6, 20.2), (27.0, 25.4)),
+    ((40.4, 20.2), (37.0, 25.4)),
+    ((18.4, 30.2), (23.3, 33.3)),
+    ((45.6, 30.2), (40.7, 33.3)),
+]
 
 WIDTH, HEIGHT = 1200, 630
 MARGIN = 28
@@ -216,30 +222,81 @@ def read_hero() -> dict:
     }
 
 
-def draw_seal(canvas: Image.Image, x: int, y: int, size: int) -> None:
-    """Paint the engraved seal at (x, y) with the given square size."""
-    draw = ImageDraw.Draw(canvas)
-    scale = size / 64
+def arch_mask(size: int, *, inner: bool) -> Image.Image:
+    """L mask of the arch wall (outer arch minus inner opening)."""
+    mask = Image.new("L", (size, size), 0)
+    draw = ImageDraw.Draw(mask)
+    unit = size / 64
 
-    def point(px: float, py: float) -> tuple[float, float]:
-        return (x + px * scale, y + py * scale)
-
-    centre = point(32, 32)
-    for radius, width in ((30, 1.1), (26.6, 0.6)):
-        radius_px = radius * scale
-        draw.ellipse(
-            [
-                centre[0] - radius_px,
-                centre[1] - radius_px,
-                centre[0] + radius_px,
-                centre[1] + radius_px,
-            ],
-            outline=INK,
-            width=max(1, round(width * scale)),
+    def shape(x0: float, x1: float, radius: float, fill: int) -> None:
+        draw.rectangle(
+            [x0 * unit, ARCH_SPRING * unit, x1 * unit, 58.0 * unit],
+            fill=fill,
         )
-    for poly in brand.monogram_fills():
-        draw.polygon([point(px, py) for px, py in poly], fill=INK)
-    draw.polygon([point(px, py) for px, py in brand.LOZENGE], fill=RED)
+        cx = (x0 + x1) / 2
+        draw.pieslice(
+            [
+                (cx - radius) * unit,
+                (ARCH_SPRING - radius) * unit,
+                (cx + radius) * unit,
+                (ARCH_SPRING + radius) * unit,
+            ],
+            start=180,
+            end=360,
+            fill=fill,
+        )
+
+    shape(8.0, 56.0, ARCH_OUTER_R, 255)
+    if inner:
+        return mask
+    inner_mask = arch_mask(size, inner=True)
+    return Image.composite(Image.new("L", (size, size), 0), mask, inner_mask)
+
+
+def draw_emblem(canvas: Image.Image, x: int, y: int, size: int) -> None:
+    """Paint the Portal emblem (ink wall/horizon/rays, gallery-red sun) at (x, y)."""
+    unit = size / 64
+    layer = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    wall = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    wall.paste(INK + (255,), (0, 0), arch_mask(size, inner=False))
+    layer.alpha_composite(wall)
+
+    draw = ImageDraw.Draw(layer)
+    draw.pieslice(
+        [
+            (32 - SUN_R) * unit,
+            (HORIZON_Y - SUN_R) * unit,
+            (32 + SUN_R) * unit,
+            (HORIZON_Y + SUN_R) * unit,
+        ],
+        start=180,
+        end=360,
+        fill=RED + (255,),
+    )
+    draw.line(
+        [16 * unit, HORIZON_Y * unit, 48 * unit, HORIZON_Y * unit],
+        fill=INK + (255,),
+        width=max(1, round(1.7 * unit)),
+    )
+    ray_width = max(1, round(1.1 * unit))
+    for (x0, y0), (x1, y1) in RAYS:
+        draw.line(
+            [x0 * unit, y0 * unit, x1 * unit, y1 * unit],
+            fill=INK + (255,),
+            width=ray_width,
+        )
+        radius = ray_width / 2
+        for px, py in ((x0, y0), (x1, y1)):
+            draw.ellipse(
+                [
+                    px * unit - radius,
+                    py * unit - radius,
+                    px * unit + radius,
+                    py * unit + radius,
+                ],
+                fill=INK + (255,),
+            )
+    canvas.paste(layer, (x, y), layer)
 
 
 def focal_crop(image: Image.Image, width: int, height: int, focal: str) -> Image.Image:
@@ -265,19 +322,19 @@ def render(locale: str, paths: dict[str, Path], hero: dict) -> None:
     )
 
     # Header: seal + wordmark + rule + catalogue micro-line.
-    draw_seal(canvas, LEFT, 70, 62)
+    draw_emblem(canvas, LEFT, 66, 78)
     font_wordmark = load(paths, "prata", 40, 400)
-    tracked_text(draw, (LEFT + 82, 116), copy["wordmark"], font_wordmark, INK, 6.2)
+    tracked_text(draw, (LEFT + 100, 116), copy["wordmark"], font_wordmark, INK, 6.2)
     rule_width = tracked_width(draw, copy["wordmark"], font_wordmark, 6.2)
     draw.line(
-        [(LEFT + 82, 132), (LEFT + 82 + rule_width, 132)],
+        [(LEFT + 100, 132), (LEFT + 100 + rule_width, 132)],
         fill=mix(1, 0.32),
         width=1,
     )
     font_label = load(paths, "golos", 10, 500)
     tracked_text(
         draw,
-        (LEFT + 84, 152),
+        (LEFT + 102, 152),
         "VOLKOVYSK · BELARUS · SINCE 2012",
         font_label,
         INK_MUTED,
@@ -360,7 +417,7 @@ def render(locale: str, paths: dict[str, Path], hero: dict) -> None:
     )
     tracked_text_right(
         draw,
-        (PLATE_X + frame_w, PLATE_Y + frame_h + 46),
+        (PLATE_X + frame_w - 4, PLATE_Y + frame_h + 46),
         "PLATE I",
         font_credit,
         INK_MUTED,

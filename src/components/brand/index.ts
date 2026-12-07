@@ -1,16 +1,19 @@
 /**
- * Brand layer — «The Classical Gallery» (v2).
+ * Brand layer — «The Classical Gallery» (v2) with the Portal logo system (v2.1).
  *
- *   import {RubensMark, Seal, Plate, Fleuron, Grain} from '@/components/brand';
+ *   import {RubensMark, Emblem, Icon, Plate, MuseumCaption, Fleuron, Grain} from '@/components/brand';
  *   import {ART} from '@/content/art';
  *
- * The cartoon illustration set of v1 is retired; gallery imagery now comes from
- * public-domain paintings through <Plate>.
+ * Lockups: <RubensMark layout="horizontal|stacked|wordmark|emblem"> (legacy
+ * `lockup`/`seal` aliases still work). Mark-only: <Emblem>. Interface set:
+ * <Icon name="phone" />. Gallery imagery: <Plate art={ART.turkey} />.
  */
 export {RubensMark} from './RubensMark';
 export type {RubensMarkLayout, RubensMarkSize, RubensMarkTone} from './RubensMark';
-export {Seal} from './Seal';
-export type {SealTone} from './Seal';
+export {Emblem} from './Emblem';
+export type {EmblemTone} from './Emblem';
+export {Icon} from './Icon';
+export type {IconName} from './Icon';
 export {Plate, MuseumCaption} from './Plate';
 export type {PlateVariant} from './Plate';
 export {Fleuron} from './Fleuron';

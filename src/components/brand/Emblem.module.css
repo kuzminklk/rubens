@@ -1,0 +1,59 @@
+.emblem {
+	display: block;
+	flex: none;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	overflow: visible;
+}
+
+.wall {
+	fill: currentColor;
+}
+
+.sun {
+	fill: var(--accent);
+}
+
+.horizon {
+	stroke: currentColor;
+	stroke-width: 1.7;
+	stroke-linecap: butt;
+}
+
+.rays {
+	stroke: currentColor;
+	stroke-width: 1.1;
+	stroke-linecap: round;
+}
+
+.ink {
+	color: var(--fg);
+}
+
+.inverse {
+	color: var(--fg-inverse);
+}
+
+.mono,
+.mono-inverse {
+	color: var(--fg);
+}
+
+.mono .sun,
+.mono-inverse .sun {
+	fill: currentColor;
+}
+
+.accent {
+	color: var(--accent);
+}
+
+.accent .sun {
+	fill: currentColor;
+}
+
+/* In black rooms the emblem inherits the ivory text colour. */
+:global(.on-ink) .ink {
+	color: var(--fg-inverse);
+}
