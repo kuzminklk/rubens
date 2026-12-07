@@ -6,7 +6,8 @@ automated gates and by headless-Chrome screenshots of every route in all three l
 
 | Report | Scope |
 | --- | --- |
-| [2026-12-07-classical-redesign.md](2026-12-07-classical-redesign.md) | **Current (v2)** — final verification of the classical-gallery redesign on production commit `f35b16c`: 42 routes × 3 locales, single-source CANTO typography/palette, local public-domain painting plates with credits, metadata/crawl/JSON-LD, security/privacy, keyboard accessibility (CDP), responsive layout (42 routes × 360–1440 px, 0 overflow), content-fact audit, 92-frame v2 evidence set |
+| [2026-12-08-logo-system.md](2026-12-08-logo-system.md) | **Current (v2.1)** — «The Portal» logo + icon set release on production commit `074343f`: 45-SVG asset pack validity, raster/OG/favicon checks, 16/32 px legibility, header/footer/mobile-menu integration, icon semantics, footer target sizes, no old seal, plus the full route/metadata/crawl/a11y/responsive regression sweep and the recaptured 92-frame evidence set |
+| [2026-12-07-classical-redesign.md](2026-12-07-classical-redesign.md) | v2 classical-gallery redesign on commit `f35b16c` (screenshot evidence refreshed in place by the logo-system release; findings remain valid for that commit) |
 | [2026-12-07-launch.md](2026-12-07-launch.md) | Superseded (v1) — launch verification of the Art-of-Travel design before the classical redesign |
 
 ## Automated gates
@@ -22,12 +23,15 @@ node tests/audit/http-audit.mjs --base https://rubens-eight.vercel.app \
   --site https://rubens-eight.vercel.app --require-art --accept-404-client-render
 node tests/audit/cdp-capture.mjs --mode measure --base https://rubens-eight.vercel.app
 node tests/audit/a11y-audit.mjs --base https://rubens-eight.vercel.app
+node tests/audit/logo-audit.mjs --base https://rubens-eight.vercel.app --shots .cache/logo-pre
+python3 tests/audit/assets-audit.py                # brand SVG/PNG pack + 16/32 legibility sheet
 node tests/audit/cdp-capture.mjs --base https://rubens-eight.vercel.app --out .cache/shots
 ```
 
 `pnpm check` is the gate every commit must pass. The current report is
-[2026-12-07-classical-redesign.md](2026-12-07-classical-redesign.md); the v1
-[2026-12-07-launch.md](2026-12-07-launch.md) is kept for history. The Vitest suite is dependency-free and
+[2026-12-08-logo-system.md](2026-12-08-logo-system.md); the v2
+[2026-12-07-classical-redesign.md](2026-12-07-classical-redesign.md) and the v1
+[2026-12-07-launch.md](2026-12-07-launch.md) are kept for history. The Vitest suite is dependency-free and
 asserts the contracts in [AGENTS.md](../../AGENTS.md) and
 [docs/content/business-data.md](../content/business-data.md): frozen catalogue schema,
 route/slug/sitemap consistency, SEO helpers, verified contact facts and delivery hygiene
@@ -37,8 +41,9 @@ route/slug/sitemap consistency, SEO helpers, verified contact facts and delivery
 
 `bash scripts/screenshots.sh` captures every public route in `ru`, `be` and `en` at
 1440×2400 desktop and true 390×2600 mobile, then optimises the PNGs to quality-78
-progressive JPEGs. The current evidence set is the **v2 classical-gallery** capture (92 frames,
-16.3 MB, production commit `f35b16c`); it fully replaced the v1 Art-of-Travel frames. Mobile captures **must** use the Chrome DevTools Protocol
+progressive JPEGs. The current evidence set is the **v2.1 «The Portal» logo-system** capture
+(92 frames, 16.5 MB, production commit `074343f`); it was recaptured in place because the new
+mark appears in the header/footer of every page. Older v1/v2 frames are fully replaced. Mobile captures **must** use the Chrome DevTools Protocol
 (`tests/audit/cdp-capture.mjs`): plain `--window-size=390` does not emulate a 390 px
 layout viewport (headless Chrome clamps it to ~500 px) and produces misleading frames.
 
