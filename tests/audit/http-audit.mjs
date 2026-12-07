@@ -43,6 +43,8 @@ const REPORT_PATH = arg('--report', '.cache/qa-audit/http-audit.json');
 // Accepted launch limitation (docs/specs/i18n-and-seo.md): the localized 404 body
 // is client-rendered, so raw HTML has no <h1> even though status/title/noindex are correct.
 const ACCEPT_404_CLIENT_RENDER = args.includes('--accept-404-client-render');
+// Classical-gallery redesign: artwork plates must be local /art/ files served by the site.
+const REQUIRE_ART = args.includes('--require-art');
 const NOT_FOUND_TITLE = {
 	ru: 'Страница уехала',
 	be: 'Старонка паехала',
@@ -128,6 +130,51 @@ function jsonLdBlocks(content) {
 }
 
 /** URLs the browser would actually fetch while loading the document. */
+function imageTags(content) {
+	return all(content, /<img\b[^>]*>/gi).map((match) => match[0]);
+}
+
+function tagAttribute(tag, name) {
+	return tag.match(new RegExp(`${name}="([^"]*)"`, 'i'))?.[1] ?? null;
+}
+
+/** Pages that must show at least one painting plate in the classical redesign. */
+function requiresPlate(path) {
+	return path === '' || path === '/about' || path.startsWith('/destinations/');
+}
+
+function requiresCredit(path) {
+	return path === '/about' || path.startsWith('/destinations/');
+}
+
+function auditPlates(body, route, path) {
+	const plates = imageTags(body).filter((tag) => /\/art\//.test(`${tagAttribute(tag, 'src') ?? ''} ${tagAttribute(tag, 'srcset') ?? ''}`));
+	if (requiresPlate(path)) {
+		check(plates.length > 0, route, 'plates: painting visible', 'no /art/ plate on this page');
+	}
+	for (const tag of plates) {
+		check(Boolean(tagAttribute(tag, 'width') && tagAttribute(tag, 'height')), route, 'plates: width/height attributes', 'plate without width/height (CLS risk)', tag.slice(0, 160));
+		check(tagAttribute(tag, 'alt') !== null, route, 'plates: alt attribute', 'plate without an alt attribute', tag.slice(0, 160));
+		check(
+			Boolean(tagAttribute(tag, 'alt')?.trim()) || /<figcaption\b/i.test(body),
+			route,
+			'plates: text alternative',
+			'plate has empty alt and no figure caption in the same document',
+			tag.slice(0, 160),
+		);
+		check(Boolean(tagAttribute(tag, 'loading')), route, 'plates: loading strategy', 'plate without loading attribute', tag.slice(0, 160));
+		check(Boolean(tagAttribute(tag, 'srcset') && tagAttribute(tag, 'sizes')), route, 'plates: responsive srcset/sizes', 'plate without srcset/sizes', tag.slice(0, 160));
+	}
+	const captionMarkup = all(body, /<(?:figcaption\b[^>]*|\w+[^>]*class="[^"]*(?:caption|credit)[^"]*")/gi);
+	if (requiresPlate(path)) {
+		check(captionMarkup.length > 0, route, 'plates: caption rendered', 'no caption/credit element on a plate page');
+	}
+	if (requiresCredit(path)) {
+		check(/public domain|wikimedia commons/i.test(body), route, 'plates: credit line rendered', 'no "Public domain"/Wikimedia credit visible');
+	}
+	return plates.length;
+}
+
 function externalResourceTags(content) {
 	const resources = [];
 	for (const match of content.matchAll(/<script[^>]+src="([^"]+)"/gi)) resources.push(match[1]);
@@ -269,6 +316,10 @@ async function auditRoute(locale, path, response, body) {
 		checkRoute('json-ld: present', ld.length > 0, 'no JSON-LD block on home/contact');
 	}
 
+	if (REQUIRE_ART) {
+		auditPlates(body, route, path);
+	}
+
 	const external = externalResourceTags(body).filter((url) => /^https?:\/\//i.test(url));
 	checkRoute('performance: no external runtime requests', external.length === 0, 'external requests', external);
 
@@ -276,6 +327,49 @@ async function auditRoute(locale, path, response, body) {
 		return {route, locale, path, title: title.trim(), description: description.trim(), h1: stripTags(h1s[0]?.[1] ?? ''), ldCount: ld.length};
 	}
 	return null;
+}
+
+async function auditLocalImages(pages) {
+	const urls = new Set();
+	for (const {body} of pages) {
+		for (const match of body.matchAll(/<(?:img|source)\b[^>]*\bsrc="([^"]+)"/gi)) urls.add(match[1]);
+		for (const match of body.matchAll(/\bsrcset="([^"]+)"/gi)) {
+			for (const candidate of match[1].split(',')) {
+				const url = candidate.trim().split(/\s+/)[0];
+				if (url) urls.add(url);
+			}
+		}
+		for (const match of body.matchAll(/<link[^>]+rel="preload"[^>]+as="image"[^>]+href="([^"]+)"/gi)) {
+			urls.add(match[1]);
+		}
+	}
+	// Also catch plates referenced from same-origin stylesheets (CSS background/url()).
+	const stylesheets = new Set();
+	for (const {body} of pages) {
+		for (const match of body.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/gi)) {
+			if (match[1].startsWith('/')) stylesheets.add(match[1]);
+		}
+	}
+	for (const stylesheet of stylesheets) {
+		const {body, response} = await get(stylesheet);
+		if (response.status !== 200) continue;
+		for (const match of body.matchAll(/url\(\s*['"]?(\/art\/[^'")\s]+)['"]?\s*\)/gi)) urls.add(match[1]);
+	}
+
+	const local = [...urls].filter((url) => url.startsWith('/'));
+	for (const path of local.sort()) {
+		const asset = await get(path);
+		check(asset.response.status === 200, path, 'image asset status', `image returns ${asset.response.status}`);
+		const type = asset.response.headers.get('content-type') ?? '';
+		check(/^image\//.test(type), path, 'image asset content-type', `got ${type}`);
+	}
+	const art = local.filter((url) => url.startsWith('/art/'));
+	if (REQUIRE_ART) {
+		check(art.length > 0, '/art/', 'artwork assets present', 'no /art/ plates referenced by any page', art);
+	} else if (art.length === 0) {
+		record('warn', '/art/', 'artwork assets present', 'no /art/ plates referenced by any page');
+	}
+	return {checked: local.length, artwork: art.length};
 }
 
 async function auditInternalLinks(pages) {
@@ -376,6 +470,9 @@ async function auditNotFound() {
 				'404 localized copy',
 				`missing localized 404 title «${NOT_FOUND_TITLE[locale]}»`,
 			);
+			if (REQUIRE_ART && !/public domain|wikimedia commons|\/art\//i.test(body)) {
+				warn(false, route, 'plates: 404 credit (client-rendered)', 'no plate credit found in the client payload; verify visually');
+			}
 			const h1 = one(body, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
 			if (ACCEPT_404_CLIENT_RENDER && !h1) {
 				warn(false, route, '404 h1 (accepted)', '404 body is client-rendered; see i18n-and-seo spec');
@@ -410,6 +507,8 @@ async function main() {
 
 	console.log('  internal links …');
 	const linkStats = await auditInternalLinks(pages);
+	console.log('  image assets …');
+	const imageStats = await auditLocalImages(pages);
 	console.log(`  crawl surface …`);
 	const crawlStats = await auditCrawlSurface();
 	console.log('  404 pages …');
@@ -421,6 +520,7 @@ async function main() {
 		siteOrigin: SITE_ORIGIN,
 		routes: summaries.length,
 		links: linkStats,
+		images: imageStats,
 		crawl: crawlStats,
 		failures: findings,
 		warnings,
@@ -430,6 +530,8 @@ async function main() {
 
 	console.log(`\nRoutes audited: ${summaries.length}/${LOCALES.length * PUBLIC_PATHS.length}`);
 	console.log(`Internal links: ${linkStats.checked} checked`);
+	console.log(`Image assets: ${imageStats.checked} checked (${imageStats.artwork} artwork plates)`);
+	console.log(`Image assets: ${imageStats.checked} checked (${imageStats.artwork} artwork plates)`);
 	console.log(`Sitemap URLs: ${crawlStats.sitemapUrls}`);
 	console.log(`Warnings: ${warnings.length}`);
 	for (const warning of warnings.slice(0, 20)) {

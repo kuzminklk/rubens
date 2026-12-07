@@ -199,6 +199,68 @@ function measureExpression() {
     width: Math.round(element.getBoundingClientRect().width),
   } : null;
   const spans = h1 ? [...h1.querySelectorAll('span')].map((span) => rect(span)) : [];
+  const fonts = {
+    display: h1 ? getComputedStyle(h1).fontFamily : null,
+    body: getComputedStyle(document.body).fontFamily,
+  };
+  const legacyFontElements = [...document.querySelectorAll('h1,h2,h3,h4,p,a,button,blockquote')].filter(
+    (element) => /Unbounded|Caveat/i.test(getComputedStyle(element).fontFamily),
+  ).length;
+  const images = [...document.images].map((image) => {
+    const rect = image.getBoundingClientRect();
+    return {
+      src: image.getAttribute('src'),
+      currentSrc: image.currentSrc,
+      loaded: image.complete && image.naturalWidth > 0,
+      alt: image.alt,
+      width: image.naturalWidth,
+      height: image.naturalHeight,
+      renderedWidth: Math.round(rect.width),
+      renderedHeight: Math.round(rect.height),
+      loading: image.loading,
+      fetchPriority: image.fetchPriority,
+      widthAttr: image.getAttribute('width'),
+      heightAttr: image.getAttribute('height'),
+      sizes: image.getAttribute('sizes'),
+      hasSrcSet: image.hasAttribute('srcset'),
+    };
+  });
+  const plates = images.filter((image) => String(image.src || '').indexOf('/art/') !== -1 || String(image.currentSrc || '').indexOf('/art/') !== -1);
+  const captionNodes = [...document.querySelectorAll('[class*="caption" i], [class*="credit" i], figcaption')];
+  const plateInfo = {
+    count: plates.length,
+    captionElements: captionNodes.length,
+    credits: captionNodes.map((node) => node.innerText.replace(/\\s+/g, ' ').trim()).filter(Boolean).slice(0, 6),
+  };
+  const firstBackground = (element) => {
+    let node = element;
+    while (node) {
+      const color = getComputedStyle(node).backgroundColor;
+      if (color && color !== 'transparent' && !/rgba\\(0, 0, 0, 0\\)/.test(color)) return color;
+      node = node.parentElement;
+    }
+    return 'rgb(242, 237, 227)';
+  };
+  const contrastSamples = [...document.querySelectorAll(
+    'figcaption, [class*="caption" i], [class*="credit" i], [class*="label" i], [class*="eyebrow" i], [class*="muted" i]',
+  )]
+    .slice(0, 40)
+    .map((element) => {
+      const style = getComputedStyle(element);
+      return {
+        text: (element.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 80),
+        color: style.color,
+        background: firstBackground(element),
+        fontSize: style.fontSize,
+      };
+    })
+    .filter((sample) => sample.text.length > 0);
+  const usedFamilies = [...new Set(
+    [...document.querySelectorAll('h1,h2,h3,h4,p,span,figcaption,blockquote,button,a,em,strong')]
+      .slice(0, 800)
+      .map((element) => getComputedStyle(element).fontFamily.split(',')[0].replace(/["']/g, '').trim())
+      .filter(Boolean),
+  )];
   return JSON.stringify({
     viewport,
     pageWidth,
@@ -208,6 +270,12 @@ function measureExpression() {
     h1Font: h1 ? getComputedStyle(h1).fontSize : null,
     h1Lines: spans,
     clientWidth: doc.clientWidth,
+    fonts,
+    legacyFontElements,
+    images,
+    plates: plateInfo,
+    usedFamilies,
+    contrastSamples,
   });
 })()`;
 }
@@ -256,7 +324,7 @@ async function measure(browserPort, routesList) {
 					deviceScaleFactor: 1,
 					mobile: width < 600,
 				});
-				await sleep(250);
+				await sleep(450);
 				const result = await cdp.send('Runtime.evaluate', {
 					expression: measureExpression(),
 					returnByValue: true,

@@ -6,7 +6,8 @@ automated gates and by headless-Chrome screenshots of every route in all three l
 
 | Report | Scope |
 | --- | --- |
-| [2026-12-07-launch.md](2026-12-07-launch.md) | Final launch verification of the production deployment: 42 routes × 3 locales, metadata/crawl surface, structured data, security/privacy, accessibility, responsive layout (CDP, 360–1440 px), content-fact audit, screenshots |
+| [2026-12-07-classical-redesign.md](2026-12-07-classical-redesign.md) | **Current (v2)** — final verification of the classical-gallery redesign on production commit `f35b16c`: 42 routes × 3 locales, single-source CANTO typography/palette, local public-domain painting plates with credits, metadata/crawl/JSON-LD, security/privacy, keyboard accessibility (CDP), responsive layout (42 routes × 360–1440 px, 0 overflow), content-fact audit, 92-frame v2 evidence set |
+| [2026-12-07-launch.md](2026-12-07-launch.md) | Superseded (v1) — launch verification of the Art-of-Travel design before the classical redesign |
 
 ## Automated gates
 
@@ -18,13 +19,15 @@ bash scripts/screenshots.sh # every route × locale, desktop 1440 + true mobile 
 
 # Browser-level audits against a running server or the deployment
 node tests/audit/http-audit.mjs --base https://rubens-eight.vercel.app \
-  --site https://rubens-eight.vercel.app --accept-404-client-render
+  --site https://rubens-eight.vercel.app --require-art --accept-404-client-render
 node tests/audit/cdp-capture.mjs --mode measure --base https://rubens-eight.vercel.app
+node tests/audit/a11y-audit.mjs --base https://rubens-eight.vercel.app
 node tests/audit/cdp-capture.mjs --base https://rubens-eight.vercel.app --out .cache/shots
 ```
 
-`pnpm check` is the gate every commit must pass. The dated launch report is
-[2026-12-07-launch.md](2026-12-07-launch.md). The Vitest suite is dependency-free and
+`pnpm check` is the gate every commit must pass. The current report is
+[2026-12-07-classical-redesign.md](2026-12-07-classical-redesign.md); the v1
+[2026-12-07-launch.md](2026-12-07-launch.md) is kept for history. The Vitest suite is dependency-free and
 asserts the contracts in [AGENTS.md](../../AGENTS.md) and
 [docs/content/business-data.md](../content/business-data.md): frozen catalogue schema,
 route/slug/sitemap consistency, SEO helpers, verified contact facts and delivery hygiene
@@ -34,12 +37,14 @@ route/slug/sitemap consistency, SEO helpers, verified contact facts and delivery
 
 `bash scripts/screenshots.sh` captures every public route in `ru`, `be` and `en` at
 1440×2400 desktop and true 390×2600 mobile, then optimises the PNGs to quality-78
-progressive JPEGs. Mobile captures **must** use the Chrome DevTools Protocol
+progressive JPEGs. The current evidence set is the **v2 classical-gallery** capture (92 frames,
+16.3 MB, production commit `f35b16c`); it fully replaced the v1 Art-of-Travel frames. Mobile captures **must** use the Chrome DevTools Protocol
 (`tests/audit/cdp-capture.mjs`): plain `--window-size=390` does not emulate a 390 px
 layout viewport (headless Chrome clamps it to ~500 px) and produces misleading frames.
 
 ```text
 docs/qa/screenshots/<locale>/<route>-<desktop|mobile>.jpg
+docs/qa/screenshots/<locale>/404-<desktop|mobile>.jpg   # with --include-404
 docs/qa/screenshots/desktop-hero.jpg   # ru home, desktop — used by README.md
 docs/qa/screenshots/mobile-hero.jpg    # ru home, mobile
 ```

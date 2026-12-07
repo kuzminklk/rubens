@@ -11,7 +11,7 @@ import {DESTINATION_SLUGS, HUB_PATHS} from '@/content/pages';
 import {locales} from '@/i18n/routing';
 import {languageAlternates} from '@/lib/seo';
 import {site} from '@/lib/site';
-import {catalogues, requireObject} from './helpers';
+import {catalogues, readProjectFile, requireObject} from './helpers';
 
 /** Public, indexable paths. Keep in sync with page.tsx files and the sitemap. */
 export const EXPECTED_SITE_PATHS = [
@@ -101,8 +101,11 @@ describe('web app manifest', () => {
 		expect(result.start_url).toBe('/ru');
 		expect(result.display).toBe('standalone');
 		expect(result.lang).toBe('ru');
-		expect(result.theme_color).toBe('#f2e9da');
-		expect(result.background_color).toBe('#f2e9da');
+		// The manifest paint follows the closed palette of the current design system.
+		const tokens = readProjectFile('src/styles/tokens.css');
+		const ivory = /--raw-ivory:\s*(#[0-9a-f]{6})/i.exec(tokens)?.[1] ?? '#f2ede3';
+		expect(result.theme_color, 'manifest theme colour must use the canvas ivory').toBe(ivory);
+		expect(result.background_color, 'manifest background must use the canvas ivory').toBe(ivory);
 
 		const icons = result.icons ?? [];
 		expect(icons.length).toBeGreaterThanOrEqual(3);
