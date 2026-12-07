@@ -235,3 +235,11 @@ hierarchy distinct from `--fg-soft`. The earlier per-component `--fg-soft` fixes
 page and MapCard stay (they read as captions, not tertiary labels). Re-verified after deployment
 with computed-style contrast measurements: every rendered caption on the contact page and mobile
 menu now measures ≥5.04:1 on warm ivory; no accepted contrast exceptions remain.
+
+### Evidence note
+
+The committed screenshot set was captured from production build `f35b16c`, before the final
+contrast token darkening (`94839ac`/`92ac362` are CSS/a11y-only). The visual delta is a single
+step in tertiary-text shade (`#6e6456` → `#665c4e`) with no layout, type, image or copy change, so
+the evidence remains representative; the final deployment was re-verified with the automated
+route matrix, artwork checks and computed-contrast/a11y audits after the fix.
