@@ -1,0 +1,22 @@
+.svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.animated .route {
+	animation: route-march 24s linear infinite;
+}
+
+@keyframes route-march {
+	to {
+		stroke-dashoffset: -140;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animated .route {
+		animation: none;
+	}
+}

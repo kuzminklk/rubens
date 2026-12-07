@@ -53,12 +53,32 @@
 	color: var(--accent);
 }
 
+/* Handwritten annotation: Caveat + the small tilt, for one or two notes per
+   page. `script` stays the plain, unrotated version. */
+.annotation {
+	display: inline-block;
+	font-family: var(--font-script);
+	font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+	font-weight: 500;
+	line-height: var(--leading-script);
+	color: var(--accent);
+	transform: rotate(-2deg);
+}
+
 .rule {
 	display: block;
 	width: 100%;
 	height: 1px;
 	background: var(--line);
 	border: 0;
+}
+
+.rule--strong {
+	background: var(--line-strong);
+}
+
+.rule--accent {
+	background: var(--accent-2);
 }
 
 .mono-label {
@@ -160,6 +180,12 @@
 	color: var(--accent);
 }
 
+.btn:disabled,
+.btn[aria-disabled='true'] {
+	pointer-events: none;
+	opacity: 0.55;
+}
+
 /* Tags & stamps ----------------------------------------------------------- */
 
 .tag {
@@ -203,6 +229,29 @@
 	text-align: center;
 	color: var(--accent);
 	transform: rotate(-8deg);
+}
+
+.stamp--solid {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-contrast);
+}
+
+.stamp--ochre {
+	border-color: var(--accent-2);
+	color: var(--accent-2-text);
+}
+
+.stamp--sm {
+	width: 4rem;
+	height: 4rem;
+	font-size: 0.5rem;
+}
+
+.stamp--lg {
+	width: 7.5rem;
+	height: 7.5rem;
+	font-size: 0.625rem;
 }
 
 /* Panels & frames --------------------------------------------------------- */
@@ -276,6 +325,24 @@
 .field textarea {
 	min-height: 7rem;
 	resize: vertical;
+}
+
+.field input[aria-invalid='true'],
+.field textarea[aria-invalid='true'],
+.field select[aria-invalid='true'] {
+	border-color: var(--accent);
+}
+
+.field-hint,
+.field-error {
+	font-family: var(--font-body);
+	font-size: var(--text-small);
+	line-height: 1.4;
+	color: var(--fg-muted);
+}
+
+.field-error {
+	color: var(--accent);
 }
 
 /* Inline links ------------------------------------------------------------ */

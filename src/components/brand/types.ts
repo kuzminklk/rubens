@@ -14,8 +14,6 @@ export type IllustrationProps = {
 };
 
 /** Merge a component's own class with an optional consumer class. */
-export function mergeClassNames(
-	...values: Array<string | false | null | undefined>
-): string {
+export function mergeClassNames(...values: Array<string | false | null | undefined>): string {
 	return values.filter((value): value is string => Boolean(value)).join(' ');
 }

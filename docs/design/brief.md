@@ -29,17 +29,17 @@ as a false art-history claim.
 
 ## Palette
 
-| Token | Value | Role |
-| --- | --- | --- |
-| Parchment | `#F2E9DA` | main canvas |
-| Paper warm | `#EDE1CD` | alternating sections, cards |
-| Ink | `#17130E` | text, inverse surfaces |
-| Ink soft | `#3A3128` | secondary text |
-| Rubens crimson | `#A63D2A` | primary accent, links, stamps |
-| Ochre | `#D9A33B` | highlight, sun, seals |
-| Deep pine | `#1F3B33` | secondary accent surface, illustrations |
-| Olive | `#5E6247` | duotone photography, muted elements |
-| Sky | `#BFD3D9` | rare cool note, illustration sky |
+| Token          | Value     | Role                                    |
+| -------------- | --------- | --------------------------------------- |
+| Parchment      | `#F2E9DA` | main canvas                             |
+| Paper warm     | `#EDE1CD` | alternating sections, cards             |
+| Ink            | `#17130E` | text, inverse surfaces                  |
+| Ink soft       | `#3A3128` | secondary text                          |
+| Rubens crimson | `#A63D2A` | primary accent, links, stamps           |
+| Ochre          | `#D9A33B` | highlight, sun, seals                   |
+| Deep pine      | `#1F3B33` | secondary accent surface, illustrations |
+| Olive          | `#5E6247` | duotone photography, muted elements     |
+| Sky            | `#BFD3D9` | rare cool note, illustration sky        |
 
 Rules: parchment and ink carry the layout; crimson and ochre are spices; pine/olive are
 used for illustration bodies and duotone photos. No more than two accents per section.

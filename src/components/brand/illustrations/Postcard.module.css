@@ -1,0 +1,10 @@
+.svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.hand {
+	stroke-dasharray: 1 0;
+}

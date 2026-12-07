@@ -39,7 +39,13 @@ export function RubensMark({
 
 	return (
 		<span
-			className={mergeClassNames(styles.mark, styles[layout], styles[tone], styles[size], className)}
+			className={mergeClassNames(
+				styles.mark,
+				styles[layout],
+				styles[tone],
+				styles[size],
+				className,
+			)}
 			aria-hidden={decorative || undefined}
 		>
 			{showSeal ? (

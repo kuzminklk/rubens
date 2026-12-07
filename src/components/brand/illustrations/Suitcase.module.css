@@ -1,0 +1,17 @@
+.svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+	transition: transform var(--dur-slow) var(--ease-spring);
+}
+
+.animated:hover {
+	transform: rotate(-2deg) translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animated:hover {
+		transform: none;
+	}
+}

@@ -1,0 +1,44 @@
+.svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.crimson {
+	--sparkle-body: var(--illustration-crimson);
+	--sparkle-dot: var(--illustration-ochre);
+}
+
+.ochre {
+	--sparkle-body: var(--illustration-ochre);
+	--sparkle-dot: var(--illustration-crimson);
+}
+
+.ink {
+	--sparkle-body: var(--illustration-ink);
+	--sparkle-dot: var(--illustration-ochre);
+}
+
+.animated {
+	transform-origin: 50% 50%;
+	animation: sparkle-twinkle 6s ease-in-out infinite;
+}
+
+@keyframes sparkle-twinkle {
+	0%,
+	100% {
+		transform: scale(1) rotate(0deg);
+		opacity: 1;
+	}
+	50% {
+		transform: scale(0.92) rotate(6deg);
+		opacity: 0.7;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animated {
+		animation: none;
+	}
+}

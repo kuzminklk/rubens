@@ -1,0 +1,53 @@
+.svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.orbit {
+	fill: none;
+	stroke: var(--illustration-ink);
+	stroke-width: 1.4;
+	stroke-dasharray: 2 6;
+	opacity: 0.45;
+}
+
+.ticks {
+	fill: none;
+	stroke: var(--illustration-ink);
+	stroke-width: 2;
+}
+
+.animated .orbit {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: compass-orbit 140s linear infinite;
+}
+
+.animated .sparkle {
+	animation: compass-twinkle 7s ease-in-out infinite;
+}
+
+@keyframes compass-orbit {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes compass-twinkle {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.45;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animated .orbit,
+	.animated .sparkle {
+		animation: none;
+	}
+}
