@@ -8,7 +8,7 @@
 .ticker .marquee {
 	padding-block: clamp(0.9rem, 1.6vw, 1.4rem);
 	/* Align the resting ticker with the page container edge. */
-	padding-inline-start: max(var(--gutter), calc((100vw - var(--container)) / 2));
+	padding-inline-start: max(var(--gutter), calc((100% - var(--container)) / 2));
 	border-block: 0;
 	-webkit-mask-image: linear-gradient(
 		90deg,
