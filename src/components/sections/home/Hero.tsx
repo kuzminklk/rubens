@@ -37,7 +37,7 @@ export default async function Hero() {
 
 				<h1
 					id="hero-title"
-					className={`hero-title ${styles.title}`}
+					className={styles.title}
 					aria-label={`${t('titleLine1')} ${t('titleLine2')}`}
 				>
 					<span className={styles.titleLine}>{t('titleLine1')}</span>{' '}
