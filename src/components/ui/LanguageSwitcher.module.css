@@ -51,9 +51,12 @@
 }
 
 .footer .link {
-	min-width: 0;
-	height: auto;
-	padding: var(--space-1) 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 24px;
+	min-height: 24px;
+	padding: var(--space-1) 3px;
 	border: 0;
 	border-radius: 0;
 	border-bottom: 1px solid transparent;
