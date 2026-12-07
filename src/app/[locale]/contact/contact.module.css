@@ -47,11 +47,25 @@
 }
 
 .channelLabel {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
 	font-family: var(--font-body);
 	font-size: var(--text-nano);
 	font-weight: 500;
 	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.channelIcon {
+	flex: none;
+}
+
+.sectionIcon {
+	display: inline-block;
+	margin-right: var(--space-2);
+	vertical-align: -0.12em;
 	color: var(--fg-muted);
 }
 
@@ -195,6 +209,9 @@
 }
 
 .socialLink {
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--space-2);
 	font-family: var(--font-accent);
 	font-size: var(--text-caption);
 	font-style: italic;
@@ -202,6 +219,11 @@
 	text-decoration: none;
 	border-bottom: 1px solid var(--line);
 	padding-bottom: 1px;
+}
+
+.socialIcon {
+	flex: none;
+	color: var(--fg-muted);
 }
 
 .socialLink:hover {

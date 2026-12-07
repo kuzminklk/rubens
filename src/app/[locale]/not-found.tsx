@@ -1,7 +1,7 @@
 import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {ART} from '@/content/art';
-import {Plate} from '@/components/brand';
+import {Emblem, Plate} from '@/components/brand';
 import styles from './not-found.module.css';
 
 /** Localized 404 — an empty gallery wall with the hero plate and two ways back. */
@@ -12,6 +12,7 @@ export default async function NotFound() {
 		<section className={styles.wrap} aria-labelledby="not-found-title">
 			<div className={`container ${styles.inner}`}>
 				<div className={styles.plaque}>
+					<Emblem size={44} className={styles.emblem} />
 					<p className={styles.code}>{t('code')}</p>
 					<h1 id="not-found-title" className={styles.title}>
 						{t('title')}
@@ -31,6 +32,7 @@ export default async function NotFound() {
 					<Plate
 						art={ART.hero}
 						ratio="16 / 9"
+						priority
 						credit
 						sizes="(min-width: 1024px) 52vw, 100vw"
 					/>

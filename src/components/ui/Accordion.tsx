@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useId, useRef, useState} from 'react';
+import {Icon} from '@/components/brand';
 import {toRoman} from './numerals';
 import styles from './Accordion.module.css';
 
@@ -90,10 +91,12 @@ export default function Accordion({
 									{toRoman(String(index + 1))}
 								</span>
 								<span className={styles.question}>{item.question}</span>
-								<span className={styles.indicator} aria-hidden="true">
-									<span className={styles.indicatorBar} />
-									<span className={styles.indicatorBar} />
-								</span>
+								<Icon
+									name="chevron-down"
+									size={16}
+									className={styles.indicator}
+									decorative
+								/>
 							</button>
 						</h3>
 						<div

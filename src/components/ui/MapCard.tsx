@@ -1,6 +1,6 @@
 import {getTranslations} from 'next-intl/server';
+import {Icon} from '@/components/brand';
 import {site} from '@/lib/site';
-import ArrowIcon from './ArrowIcon';
 import styles from './MapCard.module.css';
 
 type MapCardProps = {
@@ -100,7 +100,7 @@ export default async function MapCard({className}: MapCardProps) {
 						aria-label={`${t('mapCta')}. ${a11y('mapLink')}`}
 					>
 						{t('mapCta')}
-						<ArrowIcon size={12} />
+						<Icon name="map" size={14} />
 					</a>
 				</span>
 			</figcaption>

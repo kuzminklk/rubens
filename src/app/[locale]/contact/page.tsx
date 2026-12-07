@@ -3,6 +3,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import type {Locale} from '@/i18n/routing';
 import {Link} from '@/i18n/navigation';
 import {site} from '@/lib/site';
+import {Icon} from '@/components/brand';
 import {pageMetadata} from '@/lib/seo';
 import {
 	ArrowIcon,
@@ -135,7 +136,18 @@ export default async function ContactPage({params}: ContactPageProps) {
 					<ul className={styles.channelGrid} role="list">
 						{channels.map((channel) => (
 							<li key={channel.href} className={styles.channel}>
-								<p className={styles.channelLabel}>{channel.label}</p>
+								<p className={styles.channelLabel}>
+									<Icon
+										name={
+											channel.href.startsWith('tel:')
+												? 'phone'
+												: 'mail'
+										}
+										size={13}
+										className={styles.channelIcon}
+									/>
+									{channel.label}
+								</p>
 								<a href={channel.href} className={styles.channelValue}>
 									{channel.value}
 								</a>
@@ -152,13 +164,17 @@ export default async function ContactPage({params}: ContactPageProps) {
 					<div className={styles.visitLayout}>
 						<div className={styles.visitInfo}>
 							<h2 id="contact-visit" className={styles.sectionTitle}>
+								<Icon name="pin" size={22} className={styles.sectionIcon} />
 								{t('addressTitle')}
 							</h2>
 							<p className={styles.addressValue}>{t('addressValue')}</p>
 							<p className={styles.addressNote}>{t('addressNote')}</p>
 
 							<div className={styles.hoursBlock}>
-								<p className={styles.hoursLabel}>{t('hoursTitle')}</p>
+								<p className={styles.hoursLabel}>
+									<Icon name="clock" size={12} />
+									{t('hoursTitle')}
+								</p>
 								<p className={styles.hoursValue}>{t('hoursValue')}</p>
 								<p className={styles.hoursValue}>{t('hoursValue2')}</p>
 								<p className={styles.hoursNote}>{t('hoursNote')}</p>
@@ -193,6 +209,11 @@ export default async function ContactPage({params}: ContactPageProps) {
 											rel="noopener noreferrer"
 											className={styles.socialLink}
 										>
+											<Icon
+												name="instagram"
+												size={14}
+												className={styles.socialIcon}
+											/>
 											Instagram · {site.instagramHandle}
 											<span className="sr-only">
 												{' '}
@@ -207,6 +228,11 @@ export default async function ContactPage({params}: ContactPageProps) {
 											rel="noopener noreferrer"
 											className={styles.socialLink}
 										>
+											<Icon
+												name="vk"
+												size={14}
+												className={styles.socialIcon}
+											/>
 											VK · vk.ru/rubens_tour
 											<span className="sr-only">
 												{' '}

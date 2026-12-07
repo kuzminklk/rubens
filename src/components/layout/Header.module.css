@@ -35,6 +35,14 @@
 	text-decoration: none;
 }
 
+.brandWide {
+	display: inline-flex;
+}
+
+.brandNarrow {
+	display: none;
+}
+
 .brand:hover {
 	color: var(--fg);
 }
@@ -166,8 +174,8 @@
 .toggle {
 	position: relative;
 	display: none;
-	width: 2.6rem;
-	height: 2.6rem;
+	width: 2.75rem;
+	height: 2.75rem;
 	border: 1px solid var(--line-strong);
 	border-radius: 50%;
 	transition:
@@ -178,32 +186,8 @@
 .toggle:hover {
 	border-color: var(--fg);
 }
-
-.toggleBar {
-	position: absolute;
-	top: 50%;
-	left: 50%;
+.toggle :global(svg) {
 	display: block;
-	width: 0.95rem;
-	height: 1px;
-	background: var(--fg);
-	transition: transform var(--dur) var(--ease-out);
-}
-
-.toggleBar:first-child {
-	transform: translate(-50%, calc(-50% - 3px));
-}
-
-.toggleBar:last-child {
-	transform: translate(-50%, calc(-50% + 3px));
-}
-
-.header[data-open='true'] .toggleBar:first-child {
-	transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.header[data-open='true'] .toggleBar:last-child {
-	transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 /* Responsive ---------------------------------------------------------------- */
@@ -211,6 +195,16 @@
 @media (max-width: 1399px) {
 	.phoneLabel {
 		display: none;
+	}
+}
+
+@media (max-width: 520px) {
+	.brandWide {
+		display: none;
+	}
+
+	.brandNarrow {
+		display: inline-flex;
 	}
 }
 
@@ -226,8 +220,8 @@
 	.phoneIcon {
 		display: grid;
 		place-items: center;
-		width: 2.6rem;
-		height: 2.6rem;
+		width: 2.75rem;
+		height: 2.75rem;
 		border: 1px solid var(--line);
 		border-radius: 50%;
 	}

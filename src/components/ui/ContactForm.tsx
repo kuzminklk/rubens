@@ -4,6 +4,7 @@ import {useId, useState, type FormEvent} from 'react';
 import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 import {site} from '@/lib/site';
+import {Icon} from '@/components/brand';
 import styles from './ContactForm.module.css';
 
 type FormStatus = 'idle' | 'copied' | 'error';
@@ -161,15 +162,22 @@ export default function ContactForm() {
 
 				<div className={styles.actions}>
 					<button type="submit" className="btn btn--solid">
+						<Icon name="send" size={14} />
 						{t('formSubmit')}
 					</button>
 					<button type="button" className="btn btn--ghost" onClick={copyRequest}>
+						<Icon name="copy" size={14} />
 						{t('formCopy')}
 					</button>
 				</div>
 
 				<p className={styles.status} role="status" aria-live="polite">
-					{status === 'copied' ? t('formCopied') : null}
+					{status === 'copied' ? (
+						<>
+							<Icon name="check" size={14} className={styles.statusIcon} />
+							{t('formCopied')}
+						</>
+					) : null}
 					{status === 'error' ? t('formError') : null}
 				</p>
 

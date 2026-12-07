@@ -4,33 +4,12 @@ import {useCallback, useEffect, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {Link, usePathname} from '@/i18n/navigation';
 import {mainNav, site} from '@/lib/site';
-import {RubensMark} from '@/components/brand';
+import {Icon, RubensMark} from '@/components/brand';
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 import MobileMenu from '@/components/ui/MobileMenu';
 import styles from './Header.module.css';
 
 const MENU_ID = 'site-menu';
-
-function PhoneIcon({className}: {className?: string}) {
-	return (
-		<svg
-			className={className}
-			width="15"
-			height="15"
-			viewBox="0 0 16 16"
-			fill="none"
-			aria-hidden="true"
-			focusable="false"
-		>
-			<path
-				d="M3.2 2.2h2.3l1 2.6-1.5 1.1a9.7 9.7 0 0 0 4.1 4.1l1.1-1.5 2.6 1v2.3c0 .7-.6 1.2-1.3 1.1A12.6 12.6 0 0 1 2.1 3.5c-.1-.7.4-1.3 1.1-1.3Z"
-				stroke="currentColor"
-				strokeWidth="1"
-				strokeLinejoin="round"
-			/>
-		</svg>
-	);
-}
 
 /**
  * Gallery header: serif wordmark over a hairline rule, small-caps catalogue
@@ -69,11 +48,20 @@ export default function Header() {
 					onClick={closeMenu}
 				>
 					<RubensMark
-						layout="wordmark"
+						layout="horizontal"
+						size="md"
+						wordmark={t('common.brand')}
+						microline
+						decorative
+						className={styles.brandWide}
+					/>
+					<RubensMark
+						layout="horizontal"
 						size="md"
 						wordmark={t('common.brand')}
 						microline={false}
 						decorative
+						className={styles.brandNarrow}
 					/>
 				</Link>
 
@@ -107,7 +95,7 @@ export default function Header() {
 						className={styles.phone}
 						aria-label={`${t('nav.phoneLabel')}: ${site.phoneDisplay}`}
 					>
-						<PhoneIcon className={styles.phoneIcon} />
+						<Icon name="phone" size={16} className={styles.phoneIcon} />
 						<span className={styles.phoneText}>
 							<span className={styles.phoneNumber}>{site.phoneDisplay}</span>
 							<span className={styles.phoneLabel}>{site.cityRu}</span>
@@ -122,8 +110,7 @@ export default function Header() {
 						aria-label={open ? t('a11y.closeMenu') : t('a11y.openMenu')}
 						onClick={() => setOpen((value) => !value)}
 					>
-						<span className={styles.toggleBar} aria-hidden="true" />
-						<span className={styles.toggleBar} aria-hidden="true" />
+						<Icon name={open ? 'close' : 'menu'} size={20} />
 					</button>
 				</div>
 			</div>

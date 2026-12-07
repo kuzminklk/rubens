@@ -3,6 +3,7 @@
 import {useEffect, useRef} from 'react';
 import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
+import {Icon, RubensMark} from '@/components/brand';
 import {mainNav, site} from '@/lib/site';
 import ArrowIcon from './ArrowIcon';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -108,6 +109,17 @@ export default function MobileMenu({open, onClose, id}: MobileMenuProps) {
 			aria-label={common('menu')}
 		>
 			<div className={styles.inner}>
+				<header className={styles.panelHead}>
+					<RubensMark
+						layout="horizontal"
+						size="sm"
+						wordmark={common('brand')}
+						microline={false}
+						decorative
+					/>
+					<span className={styles.panelHeadRule} aria-hidden="true" />
+				</header>
+
 				<nav aria-label={a11y('mainNav')} className={styles.nav}>
 					<ul className={styles.navList} role="list">
 						{mainNav.map((item, index) => (
@@ -152,7 +164,10 @@ export default function MobileMenu({open, onClose, id}: MobileMenuProps) {
 					</div>
 
 					<div className={styles.locales}>
-						<p className={styles.localesLabel}>{footer('languageLabel')}</p>
+						<p className={styles.localesLabel}>
+							<Icon name="globe" size={12} />
+							{footer('languageLabel')}
+						</p>
 						<LanguageSwitcher variant="panel" />
 					</div>
 				</div>

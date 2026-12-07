@@ -53,30 +53,13 @@
 }
 
 .indicator {
-	position: relative;
-	display: block;
-	width: 1rem;
-	height: 1rem;
 	flex: none;
 	align-self: center;
+	transition: transform var(--dur) var(--ease-out);
 }
 
-.indicatorBar {
-	position: absolute;
-	top: 50%;
-	left: 0;
-	width: 100%;
-	height: 1px;
-	background: currentColor;
-	transition: transform var(--dur-slow) var(--ease-out);
-}
-
-.indicatorBar:last-child {
-	transform: rotate(90deg);
-}
-
-.item[data-open='true'] .indicatorBar:last-child {
-	transform: rotate(0deg);
+.item[data-open='true'] .indicator {
+	transform: rotate(180deg);
 }
 
 .panel {

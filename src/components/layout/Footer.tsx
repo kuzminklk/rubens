@@ -1,7 +1,7 @@
 import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {mainNav, site} from '@/lib/site';
-import {RubensMark} from '@/components/brand';
+import {Icon, RubensMark} from '@/components/brand';
 import ArrowIcon from '@/components/ui/ArrowIcon';
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 import styles from './Footer.module.css';
@@ -20,7 +20,7 @@ export default async function Footer() {
 	const year = new Date().getFullYear();
 
 	return (
-		<footer className={styles.footer}>
+		<footer className={`on-ink ${styles.footer}`}>
 			<div className={`container ${styles.inner}`}>
 				<div className={styles.top}>
 					<div className={styles.brandColumn}>
@@ -53,28 +53,37 @@ export default async function Footer() {
 					<div className={styles.column}>
 						<p className={styles.columnTitle}>{t('contactsLabel')}</p>
 						<ul className={styles.list} role="list">
-							<li>
+							<li className={styles.contactItem}>
+								<Icon name="phone" size={14} className={styles.icon} />
 								<a href={`tel:${site.phone}`} className={styles.link}>
 									{site.phoneDisplay}
 								</a>
 							</li>
-							<li>
+							<li className={styles.contactItem}>
+								<Icon name="phone" size={14} className={styles.icon} />
 								<a href={`tel:${site.phoneCity}`} className={styles.link}>
 									{site.phoneCityDisplay}
 								</a>
 							</li>
-							<li>
+							<li className={styles.contactItem}>
+								<Icon name="mail" size={14} className={styles.icon} />
 								<a href={`mailto:${site.email}`} className={styles.link}>
 									{site.email}
 								</a>
 							</li>
-							<li className={styles.muted}>{t('addressShort')}</li>
+							<li className={`${styles.contactItem} ${styles.muted}`}>
+								<Icon name="pin" size={14} className={styles.icon} />
+								{t('addressShort')}
+							</li>
 						</ul>
 					</div>
 
 					<div className={styles.column}>
 						<p className={styles.columnTitle}>{t('hoursLabel')}</p>
-						<p className={styles.hours}>{t('hours')}</p>
+						<p className={styles.hours}>
+							<Icon name="clock" size={14} className={styles.icon} />
+							{t('hours')}
+						</p>
 
 						<p className={`${styles.columnTitle} ${styles.socialTitle}`}>
 							{t('socialLabel')}
@@ -85,8 +94,9 @@ export default async function Footer() {
 									href={site.instagram}
 									target="_blank"
 									rel="noopener noreferrer"
-									className={styles.link}
+									className={`${styles.link} ${styles.socialLink}`}
 								>
+									<Icon name="instagram" size={14} className={styles.icon} />
 									Instagram · {site.instagramHandle}
 									<span className="sr-only"> ({common('external')})</span>
 								</a>
@@ -96,8 +106,9 @@ export default async function Footer() {
 									href={site.vk}
 									target="_blank"
 									rel="noopener noreferrer"
-									className={styles.link}
+									className={`${styles.link} ${styles.socialLink}`}
 								>
+									<Icon name="vk" size={14} className={styles.icon} />
 									VK · vk.ru/rubens_tour
 									<span className="sr-only"> ({common('external')})</span>
 								</a>
@@ -125,6 +136,7 @@ export default async function Footer() {
 							className={styles.creditLink}
 						>
 							{t('creditBrand')}
+							<Icon name="external" size={11} className={styles.externalIcon} />
 							<span className="sr-only"> ({common('external')})</span>
 						</a>
 						<span className={styles.separator} aria-hidden="true">
@@ -137,6 +149,7 @@ export default async function Footer() {
 							className={styles.creditLink}
 						>
 							{t('creditAuthor')}
+							<Icon name="external" size={11} className={styles.externalIcon} />
 							<span className="sr-only"> ({common('external')})</span>
 						</a>
 					</p>

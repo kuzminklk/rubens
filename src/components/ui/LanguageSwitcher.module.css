@@ -5,6 +5,7 @@
 }
 
 .link {
+	position: relative;
 	display: grid;
 	place-items: center;
 	min-width: 1.9rem;
@@ -23,6 +24,13 @@
 		color var(--dur) var(--ease),
 		border-color var(--dur) var(--ease),
 		background-color var(--dur) var(--ease);
+}
+
+.link::after {
+	position: absolute;
+	inset: -0.4rem;
+	border-radius: 50%;
+	content: '';
 }
 
 .link:hover {
