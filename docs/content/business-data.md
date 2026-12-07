@@ -16,7 +16,7 @@ website as fact until the agency's owners confirm it.
 | Legal address | 231900, Belarus, Grodno Region, Volkovysk District, Volkovysk, Zholudeva St. 5 | ЕГР via checko.ru, gsz.gov.by |
 | Registered activity | Tour operator activity (код 79120) | ЕГР via checko.ru |
 | Phone | +375 33 654-44-40 | checko.ru, relaxby.su, Volkovysk District tourism list |
-| Second mobile | +375 33 617-44-40 — **to confirm**: listed in the district tourism list, not on the agency's own VK/Instagram cards | [volkovysk.gov.by — Туристические предприятия](https://volkovysk.gov.by/ru/Tur_predpr-ru/) |
+| Second mobile | +375 33 617-44-40 — **verified via the district tourism list; shipped on the site** (Lead decision 2026-12-07). Owners should still confirm it is current. Not listed on the agency's own VK/Instagram cards | [volkovysk.gov.by — Туристические предприятия](https://volkovysk.gov.by/ru/Tur_predpr-ru/) |
 | City phone | +375 1512 4-44-40 | Volkovysk District tourism list (volkovysk.gov.by), relaxby.su |
 | E-mail | rubens.2012@mail.ru | checko.ru, relaxby.su |
 | Working hours | Mon–Fri 10:00–18:00; Sat 11:00–15:00; Sun closed | Volkovysk District tourism list PDF |
@@ -69,10 +69,9 @@ the agency that are not in this document's verified sections.
 - **City phone.** The district list, the old VP.BY card and the site constants use
   +375 1512 4-44-40; the VK group card still shows «8-01512-6-66-6». Treat the VK number
   as outdated, keep 4-44-40 on the site and ask the owners to confirm.
-- **Second mobile.** +375 33 617-44-40 appears only in the district tourism list. The
-  owners must confirm it is current and may be published; until then it is a *to confirm*
-  channel (the site adds it as a third contact channel on the Lead's decision, subject to
-  the owners' confirmation before launch).
+- **Second mobile.** +375 33 617-44-40 appears only in the district tourism list. The site
+  ships it as a third contact channel on the Lead's decision (2026-12-07); the owners must
+  still confirm it is current before launch.
 - **Instagram handle.** @rubens_tour_by is referenced by partners and clients through
   2026 and by Evgeni Latushko's bio ("14 лет в @rubens_tour_by"), but a public profile
   scraper returned "not found" on 2026-12-07 (account may be private, renamed or
@@ -110,15 +109,17 @@ the agency that are not in this document's verified sections.
 
 - Confirm the current office address and entrance (Zholudeva 5 / «Passage» vs Sofyi
   Pankovoy Street), plus Saturday hours and lunch break.
-- Confirm that the second mobile +375 33 617-44-40 is current and may be published, and
-  whether the VK card's city phone 8-01512-6-66-6 is retired.
+- Confirm that the second mobile +375 33 617-44-40 is current (it is already shipped on the
+  site), and whether the VK card's city phone 8-01512-6-66-6 is retired.
 - Confirm the official Instagram handle and that @rubens_tour_by is public; the site
   currently links instagram.com/rubens_tour_by.
 - Which insurance/operator partnerships, licences or certificates may be shown?
 - The definitive list of travel directions, formats and seasonal offers for 2027.
 - Are there real client reviews or photos we may publish? Any preferred brand
   spelling/slogan? Are both Instagram accounts official and active?
-- Preferred enquiry channel: phone, Viber/WhatsApp, Telegram, Instagram DM, e-mail?
+- Preferred enquiry channel: phone, Viber, Telegram, Instagram DM, e-mail? (Only Viber is
+  publicly confirmed — the VK card lists +375 33 654-44-40 as Viber; WhatsApp is no longer
+  claimed in the site copy.)
 - Team page: names, roles, portraits, short bios.
 - Payment and document workflow details (deposit, contract, visa support, insurance).
 - Do they want prices/"from" amounts on the website, or only "on request"?

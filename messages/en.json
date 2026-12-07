@@ -1,778 +1,780 @@
 {
 	"meta": {
-		"siteName": "Рубенс",
-		"title": "Рубенс — турагентство в Волковыске. Искусство путешествовать",
-		"description": "Турагентство «Рубенс» в Волковыске: подбор туров по всему миру, экскурсии, шоп-туры, помощь с документами и визами. Работаем с 2012 года.",
-		"keywords": "турагентство Волковыск, туры Волковыск, Рубенс, путешествия Беларусь, экскурсии, визы, шоп-туры, горящие туры",
-		"ogAlt": "Рубенс — турагентство в Волковыске, искусство путешествовать"
+		"siteName": "Rubens",
+		"title": "Rubens — travel agency in Volkovysk. The art of travel",
+		"description": "Rubens travel agency in Volkovysk: worldwide tour selection, excursions, shopping trips, visa and document support. Working since 2012.",
+		"keywords": "travel agency Volkovysk, tours Volkovysk, Rubens, travel Belarus, excursions, visas, shopping tours, package holidays",
+		"ogAlt": "Rubens — travel agency in Volkovysk, the art of travel"
 	},
 	"common": {
-		"brand": "Рубенс",
+		"brand": "Rubens",
 		"brandLatin": "Rubens",
-		"tagline": "Искусство путешествовать",
-		"since": "с 2012 года",
-		"city": "Волковыск, Беларусь",
-		"ctaSelect": "Подобрать путешествие",
-		"ctaDestinations": "Смотреть направления",
-		"ctaContact": "Связаться с нами",
-		"ctaCall": "Позвонить",
-		"ctaWrite": "Написать",
-		"ctaDetails": "Подробнее",
-		"ctaAll": "Все направления",
-		"ctaMore": "Узнать больше",
-		"ctaBackHome": "На главную",
-		"close": "Закрыть",
-		"menu": "Меню",
-		"loading": "Загрузка",
-		"copied": "Скопировано",
-		"copy": "Скопировать",
-		"external": "Откроется в новой вкладке",
-		"learnMore": "Подробнее"
+		"tagline": "The art of travel",
+		"since": "since 2012",
+		"city": "Volkovysk, Belarus",
+		"ctaSelect": "Find my journey",
+		"ctaDestinations": "Browse destinations",
+		"ctaContact": "Get in touch",
+		"ctaCall": "Call us",
+		"ctaWrite": "Write to us",
+		"ctaDetails": "Learn more",
+		"ctaAll": "All destinations",
+		"ctaMore": "Find out more",
+		"ctaBackHome": "Back to home",
+		"close": "Close",
+		"menu": "Menu",
+		"loading": "Loading",
+		"copied": "Copied",
+		"copy": "Copy",
+		"external": "Opens in a new tab",
+		"learnMore": "Learn more"
 	},
 	"nav": {
-		"home": "Главная",
-		"tours": "Туры",
-		"destinations": "Направления",
-		"excursions": "Экскурсии",
-		"about": "О нас",
-		"faq": "Вопросы",
-		"contact": "Контакты",
-		"languageLabel": "Язык сайта",
-		"phoneLabel": "Позвонить в агентство"
+		"home": "Home",
+		"tours": "Tours",
+		"destinations": "Destinations",
+		"excursions": "Excursions",
+		"about": "About",
+		"faq": "FAQ",
+		"contact": "Contact",
+		"languageLabel": "Site language",
+		"phoneLabel": "Call the agency"
 	},
 	"a11y": {
-		"skipToContent": "Перейти к содержанию",
-		"mainNav": "Основная навигация",
-		"footerNav": "Навигация в подвале",
-		"languageSwitcher": "Выбор языка",
-		"openMenu": "Открыть меню",
-		"closeMenu": "Закрыть меню",
-		"breadcrumb": "Навигационная цепочка",
-		"decorative": "Декоративное изображение",
-		"currentPage": "Текущая страница",
-		"formStatus": "Статус формы",
-		"mapLink": "Открыть адрес на карте",
-		"toTop": "Наверх",
-		"notFound": "Страница не найдена"
+		"skipToContent": "Skip to content",
+		"mainNav": "Main navigation",
+		"footerNav": "Footer navigation",
+		"languageSwitcher": "Choose language",
+		"openMenu": "Open menu",
+		"closeMenu": "Close menu",
+		"breadcrumb": "Breadcrumb",
+		"decorative": "Decorative image",
+		"currentPage": "Current page",
+		"formStatus": "Form status",
+		"mapLink": "Open the address on the map",
+		"toTop": "Back to top",
+		"notFound": "Page not found"
 	},
 	"hero": {
-		"eyebrow": "Турагентство в Волковыске · с 2012 года",
-		"titleLine1": "Искусство",
-		"titleLine2": "путешествовать",
-		"description": "Подбираем туры по всему миру, помогаем с документами и провожаем в дорогу. Небольшое агентство в центре Волковыска — и большой мир за его порогом.",
-		"primaryCta": "Подобрать путешествие",
-		"secondaryCta": "Смотреть направления",
-		"note": "Подбор тура, экскурсии, документы и визы — с живым человеком на связи.",
-		"stampText": "Рубенс · Волковыск · с 2012",
-		"scroll": "Листайте вниз"
+		"eyebrow": "Travel agency in Volkovysk · since 2012",
+		"titleLine1": "The art",
+		"titleLine2": "of travel",
+		"description": "We select tours around the world, help with documents and see you off on your way. A small agency in the centre of Volkovysk — and a whole world beyond its door.",
+		"primaryCta": "Find my journey",
+		"secondaryCta": "Browse destinations",
+		"note": "Tour selection, excursions, documents and visas — with a real person on the line.",
+		"stampText": "Rubens · Volkovysk · since 2012",
+		"scroll": "Scroll down"
 	},
 	"marquee": {
 		"items": [
-			"Турция",
-			"Египет",
-			"Польша",
-			"Грузия",
-			"Европа",
-			"Беларусь",
-			"Пляжный отдых",
-			"Экскурсии",
-			"Шоп-туры",
-			"Визы и документы"
+			"Turkey",
+			"Egypt",
+			"Poland",
+			"Georgia",
+			"Europe",
+			"Belarus",
+			"Beach holidays",
+			"Excursions",
+			"Shopping trips",
+			"Visas and documents"
 		]
 	},
 	"manifesto": {
 		"index": "01",
-		"label": "Манифест",
-		"titleLine1": "Маленькое агентство.",
-		"titleLine2": "Большой мир.",
-		"body1": "«Рубенс» — это агентство в Волковыске, где вас знают по имени и помнят, что вы любите: тихий пляж или шумный город, палатку под звёздами или отель с завтраком на террасе.",
-		"body2": "Мы верим, что путешествие начинается не с покупки тура, а с разговора о том, как вы хотите провести время. Поэтому сначала слушаем, потом подбираем — и остаёмся рядом до самого возвращения домой.",
-		"signature": "Команда «Рубенса»",
-		"signatureRole": "Волковыск · с 2012 года",
-		"aside": "Пляжи, города, горы, паломнические маршруты, шоп-туры и короткие поездки на выходные."
+		"label": "Manifesto",
+		"titleLine1": "A small agency.",
+		"titleLine2": "A big world.",
+		"body1": "Rubens is a travel agency in Volkovysk where people know you by name and remember what you love: a quiet beach or a lively city, a tent under the stars or a hotel with breakfast on the terrace.",
+		"body2": "We believe a journey begins not with buying a tour but with a conversation about how you want to spend your time. So we listen first, then choose — and stay with you until you are home again.",
+		"signature": "The Rubens team",
+		"signatureRole": "Volkovysk · since 2012",
+		"aside": "Beaches, cities, mountains, pilgrimage routes, shopping trips and short weekend escapes."
 	},
 	"formats": {
 		"index": "02",
-		"label": "Форматы",
-		"title": "Как можно",
-		"titleAccent": "путешествовать",
-		"intro": "Шесть форматов — от недели на море до одного дня в соседнем городе. Точную программу, даты и цену подтверждаем после консультации.",
-		"note": "Условия и наличие мест уточняйте у менеджера — расписание меняется по сезону.",
+		"label": "Formats",
+		"title": "Ways to",
+		"titleAccent": "travel",
+		"intro": "Six formats — from a week by the sea to a single day in a neighbouring city. We confirm the exact programme, dates and price after a consultation.",
+		"note": "Check terms and availability with our manager — schedules change with the season.",
 		"items": [
 			{
 				"id": "beach",
-				"title": "Пляжный отдых",
-				"text": "Море, отели и всё включено: подберём страну, курорт и отель под ваш бюджет и ритм.",
-				"tag": "Самый популярный"
+				"title": "Beach holidays",
+				"text": "Sea, hotels and all-inclusive: we match a country, resort and hotel to your budget and pace.",
+				"tag": "Most popular"
 			},
 			{
 				"id": "bus",
-				"title": "Автобусные туры",
-				"text": "Несколько городов за одну поездку, ночные переезды и насыщенные программы по Европе.",
-				"tag": "Без перелёта"
+				"title": "Coach tours",
+				"text": "Several cities in one trip, overnight journeys and packed programmes across Europe.",
+				"tag": "No flights"
 			},
 			{
 				"id": "excursion",
-				"title": "Экскурсионные туры",
-				"text": "Города, музеи и памятники с гидом — от коротких поездок до насыщенных маршрутов по Египту и Европе.",
-				"tag": "С гидом"
+				"title": "Excursion tours",
+				"text": "Cities, museums and landmarks with a guide — from short trips to full itineraries in Egypt and Europe.",
+				"tag": "With a guide"
 			},
 			{
 				"id": "shopping",
-				"title": "Шоп-туры",
-				"text": "Поездки за покупками в Белосток и другие города — с трансфером и свободным временем.",
-				"tag": "Из Волковыска"
+				"title": "Shopping trips",
+				"text": "Trips for shopping in Białystok and other cities — with transfers and free time.",
+				"tag": "From Volkovysk"
 			},
 			{
 				"id": "sanatorium",
-				"title": "Санатории и оздоровление",
-				"text": "Отдых с лечением в Беларуси и за рубежом: подберём санаторий, программу и трансфер.",
-				"tag": "Для двоих и семьи"
+				"title": "Health resorts",
+				"text": "Rest with treatment in Belarus and abroad: we find the sanatorium, programme and transfer.",
+				"tag": "For couples and families"
 			},
 			{
 				"id": "individual",
-				"title": "Индивидуальные путешествия",
-				"text": "Маршрут под вас: даты, города, темп и уровень комфорта. Можно с детьми или большой компанией.",
-				"tag": "Только для вас"
+				"title": "Tailor-made travel",
+				"text": "An itinerary built around you: dates, cities, pace and comfort level. Travelling with children or a large group is fine too.",
+				"tag": "Just for you"
 			}
 		]
 	},
 	"destinations": {
 		"index": "03",
-		"label": "Направления",
-		"title": "Куда",
-		"titleAccent": "поедем",
-		"intro": "Не каталог с ценами, а карта наших возможностей. Направления, с которыми работаем чаще всего, — и это далеко не весь мир.",
-		"note": "Наличие туров, даты и цены зависят от сезона и туроператора. Запросите подбор — покажем актуальные варианты.",
-		"viewAll": "Все направления",
-		"seasonLabel": "Когда",
-		"formatLabel": "Формат",
-		"requestCta": "Запросить подбор",
-		"backToAll": "Все направления"
+		"label": "Destinations",
+		"title": "Where",
+		"titleAccent": "to next",
+		"intro": "Not a price catalogue but a map of what we can arrange. The destinations we work with most often — and there is far more to the world than this.",
+		"note": "Tour availability, dates and prices depend on the season and the tour operator. Ask us to select — we will show you current options.",
+		"viewAll": "All destinations",
+		"seasonLabel": "When",
+		"formatLabel": "Format",
+		"requestCta": "Request a selection",
+		"backToAll": "All destinations",
+		"durationLabel": "Duration",
+		"bestForLabel": "Best for"
 	},
 	"destinationPages": {
 		"turkey": {
-			"title": "Турция",
-			"tagline": "Море, отели и всё включено",
-			"intro": "Классика пляжного отдыха: тёплое море с мая по октябрь, отели на любой бюджет и перелёт из Минска или Гродно.",
-			"season": "Май — октябрь",
-			"duration": "7–14 ночей",
-			"bestFor": "Семьи с детьми, пары, первый отдых за границей",
+			"title": "Turkey",
+			"tagline": "Sea, hotels and all-inclusive",
+			"intro": "The classic beach holiday: warm sea from May to October, hotels for every budget and flights from Minsk.",
+			"season": "May — October",
+			"duration": "7–14 nights",
+			"bestFor": "Families with children, couples, first holidays abroad",
 			"highlights": [
-				"Анталья, Кемер, Бодрум и другие курорты",
-				"Отели 3–5★ с питанием «всё включено»",
-				"Семейные отели с аквапарками и детскими клубами",
-				"Экскурсии и морские прогулки по желанию"
+				"Antalya, Kemer, Bodrum and other resorts",
+				"3–5★ hotels with all-inclusive board",
+				"Family hotels with water parks and kids’ clubs",
+				"Optional excursions and boat trips"
 			],
-			"body1": "Турция остаётся самым простым способом увидеть море: без визы, с понятным сервисом и большим выбором отелей. Мы подбираем не «первый попавшийся» отель, а тот, что подходит вашей семье — по питанию, пляжу, удалённости от шума и детской инфраструктуре.",
-			"body2": "Расскажите, когда хотите поехать и на какой бюджет ориентируетесь, — пришлём несколько вариантов и объясним разницу между ними. Если поездка первая, поможем с документами, страховкой и правилами перелёта.",
-			"note": "Виза не требуется. Нужен загранпаспорт, срок действия — уточняйте у менеджера."
+			"body1": "Turkey remains the easiest way to see the sea: no visa, familiar service and a wide choice of hotels. We do not pick just any hotel — we pick the one that suits your family: board, beach, distance from noise and children’s facilities.",
+			"body2": "Tell us when you want to travel and what your budget is, and we will send several options with an explanation of the differences. If it is your first trip, we will help with documents, insurance and flight rules.",
+			"note": "No visa required. You need a valid passport — check the expiry date with our manager."
 		},
 		"egypt": {
-			"title": "Египет",
-			"tagline": "Красное море и древние города",
-			"intro": "Купаться круглый год, смотреть пирамиды и ехать в пустыню — Египет умеет удивлять и тех, кто едет за морем, и тех, кто едет за историей.",
-			"season": "Круглый год",
-			"duration": "7–12 ночей",
-			"bestFor": "Любители моря, дайверы, семьи и путешественники за впечатлениями",
+			"title": "Egypt",
+			"tagline": "The Red Sea and ancient cities",
+			"intro": "Swim all year round, see the pyramids and head into the desert — Egypt surprises both those who come for the sea and those who come for history.",
+			"season": "All year round",
+			"duration": "7–12 nights",
+			"bestFor": "Sea lovers, divers, families and travellers seeking experiences",
 			"highlights": [
-				"Хургада, Шарм-эль-Шейх и другие курорты",
-				"Каир, пирамиды, музей и рынок Хан-эль-Халили",
-				"Монастырь Святой Екатерины и гора Моисея",
-				"Дайвинг и снорклинг на Красном море"
+				"Hurghada, Sharm El-Sheikh and other resorts",
+				"Cairo, the pyramids, the museum and Khan el-Khalili bazaar",
+				"St Catherine’s Monastery and Mount Moses",
+				"Diving and snorkelling on the Red Sea"
 			],
-			"body1": "Египет — направление, с которым мы работаем не первый год: организуем и пляжный отдых, и насыщенные экскурсионные поездки. Можно провести неделю у моря, а можно добавить Каир или монастырь Святой Екатерины — это разные по ритму путешествия, и мы поможем выбрать.",
-			"body2": "Подскажем, в какой сезон лучше ехать в выбранный город, чем отличаются курорты и какие экскурсии стоит бронировать заранее. По запросу включим в поездку трансферы и сопровождение.",
-			"note": "Нужна виза (оформляется по прибытии для туристов). Точные правила подтверждаем на дату поездки."
+			"body1": "Egypt is a destination we have worked with for years: we arrange both beach holidays and full excursion trips. You can spend a week by the sea, or add Cairo or St Catherine’s Monastery — these are journeys with a different rhythm, and we will help you choose.",
+			"body2": "We will advise on the best season for your chosen city, the differences between resorts and the excursions worth booking in advance. On request, we can include transfers and support in your trip.",
+			"note": "A visa is required (issued on arrival for tourists). We confirm the exact rules for your travel date."
 		},
 		"poland": {
-			"title": "Польша",
-			"tagline": "Шоп-туры и короткие поездки",
-			"intro": "Белосток, Варшава, Гданьск — до Польши рукой подать, особенно из западной Беларуси. Удобный формат на выходные и не только.",
-			"season": "Круглый год",
-			"duration": "1–4 дня",
-			"bestFor": "Поездки на выходные, покупки, экскурсии и первый выезд за границу",
+			"title": "Poland",
+			"tagline": "Shopping trips and short breaks",
+			"intro": "Białystok, Warsaw, Gdańsk — Poland is close at hand, especially from western Belarus. A convenient format for a weekend and beyond.",
+			"season": "All year round",
+			"duration": "1–4 days",
+			"bestFor": "Weekend trips, shopping, excursions and first trips abroad",
 			"highlights": [
-				"Шоп-туры в Белосток и другие города",
-				"Экскурсии по Варшаве, Гданьску и Кракову",
-				"Поездки на 1–4 дня без долгого перелёта",
-				"Помощь с визой и документами"
+				"Shopping trips to Białystok and other cities",
+				"Excursions to Warsaw, Gdańsk and Kraków",
+				"Trips of 1–4 days with no long flight",
+				"Visa and document support"
 			],
-			"body1": "Польша — один из самых доступных маршрутов для путешественников из Волковыска. Мы собираем шоп-туры, короткие экскурсионные поездки и поездки на выходные, подбираем транспорт и помогаем подготовить документы.",
-			"body2": "В зависимости от даты и состава группы возможны варианты с ночёвкой или однодневные выезды. Уточните у менеджера расписание — оно обновляется по мере набора групп.",
-			"note": "Поездка в Польшу требует действующей визы. Помогаем собрать документы и подготовиться."
+			"body1": "Poland is one of the most accessible routes for travellers from Volkovysk. We arrange shopping trips, short excursion breaks and weekend trips, choose transport and help prepare documents.",
+			"body2": "Depending on the date and the group, we offer options with an overnight stay or day trips. Check the schedule with our manager — it is updated as groups fill up.",
+			"note": "Travel to Poland requires a valid visa. We help you gather documents and prepare."
 		},
 		"georgia": {
-			"title": "Грузия",
-			"tagline": "Горы, вино и гостеприимство",
-			"intro": "Тбилиси, Кахетия, Батуми и море — Грузия стала любимым направлением белорусских путешественников, и этому есть причина: короткий перелёт, яркая кухня и горы рядом.",
-			"season": "Апрель — сентябрь",
-			"duration": "5–10 ночей",
-			"bestFor": "Друзья, пары, гастрономические и горные путешествия",
+			"title": "Georgia",
+			"tagline": "Mountains, wine and hospitality",
+			"intro": "Tbilisi, Kakheti, Batumi and the sea: Georgia is a favourite with Belarusian travellers for good reason — a short flight, vivid cuisine and mountains nearby.",
+			"season": "April — September",
+			"duration": "5–10 nights",
+			"bestFor": "Friends, couples, culinary and mountain journeys",
 			"highlights": [
-				"Тбилиси: Старый город и серные бани",
-				"Кахетия: винодельни и дегустации",
-				"Батуми: море и набережная",
-				"Казбеги и горные маршруты"
+				"Tbilisi: the Old Town and sulphur baths",
+				"Kakheti: wine and tastings",
+				"Batumi: the sea and the promenade",
+				"Kazbegi and mountain routes"
 			],
-			"body1": "Грузия хорошо заходит и тем, кто едет впервые, и тем, кто возвращается. Мы собираем маршруты под ваш интерес: городской отдых, гастрономию, море или горы — и подсказываем, как распределить дни между регионами.",
-			"body2": "Для поездки нужно посмотреть актуальные правила въезда и перелёта. Расскажем, как добраться, где остановиться и что стоит увидеть, если вы едете впервые.",
-			"note": "Виза для граждан Беларуси не требуется на короткие поездки. Правила въезда уточняйте на дату поездки."
+			"body1": "Georgia works well both for first-timers and for those returning. We build itineraries around your interests: city time, food, the sea or the mountains — and advise how to divide your days between regions.",
+			"body2": "Before travelling, check the current entry and flight rules. We will explain how to get there, where to stay and what is worth seeing on a first visit.",
+			"note": "Belarusian citizens do not need a visa for short stays. Check the entry rules for your travel date."
 		},
 		"europe-by-bus": {
-			"title": "Европа на автобусе",
-			"tagline": "Несколько городов за одну поездку",
-			"intro": "Прага, Вена, Будапешт, Краков и другие города — автобусные туры дают много впечатлений за разумные деньги и не требуют перелёта.",
-			"season": "Круглый год",
-			"duration": "4–8 дней",
-			"bestFor": "Тем, кто хочет увидеть больше городов за одну поездку",
+			"title": "Europe by coach",
+			"tagline": "Several cities in one trip",
+			"intro": "Prague, Vienna, Budapest, Kraków and other cities — coach tours deliver plenty of impressions for reasonable money and need no flight.",
+			"season": "All year round",
+			"duration": "4–8 days",
+			"bestFor": "Those who want to see more cities in one trip",
 			"highlights": [
-				"Прага, Вена, Будапешт, Краков и другие города",
-				"Экскурсии с гидом по маршруту",
-				"Отели и ночные переезды — по программе тура",
-				"Групповой формат, доступная цена"
+				"Prague, Vienna, Budapest, Kraków and other cities",
+				"Guided excursions along the route",
+				"Hotels and overnight journeys — as per the tour programme",
+				"Group format at an affordable price"
 			],
-			"body1": "Автобусный тур — хороший способ познакомиться с Европой без сложной логистики. Маршруты собирают так, чтобы вы увидели больше за меньшее время: городские экскурсии, свободное время и вечерние прогулки.",
-			"body2": "Скажите, какие города интересны и на сколько дней вы готовы поехать, — подберём программу и объясним, что входит в стоимость. Наличие мест и даты уточняйте у менеджера.",
-			"note": "Требуется виза и действующий загранпаспорт. Состав маршрутов зависит от набора группы."
+			"body1": "A coach tour is a good way to discover Europe without complicated logistics. Routes are planned so you see more in less time: city tours, free time and evening walks.",
+			"body2": "Tell us which cities interest you and how many days you have, and we will find a programme and explain what is included. Check availability and dates with our manager.",
+			"note": "A visa and a valid passport are required. Route composition depends on the group."
 		},
 		"belarus": {
-			"title": "Беларусь",
-			"tagline": "Ближе, чем кажется",
-			"intro": "Наша страна умеет удивлять: замки, леса, озёра, ремёсла и места, о которых знают немногие. Отличный вариант на выходные и для гостей.",
-			"season": "Круглый год",
-			"duration": "1–3 дня",
-			"bestFor": "Выходные, семейные поездки и знакомство с Беларусью",
+			"title": "Belarus",
+			"tagline": "Closer than you think",
+			"intro": "Our country has plenty of surprises: castles, forests, lakes, crafts and places few people know. A great option for a weekend or for guests.",
+			"season": "All year round",
+			"duration": "1–3 days",
+			"bestFor": "Weekends, family trips and discovering Belarus",
 			"highlights": [
-				"Мир, Несвиж, Гродно и другие города",
-				"Беловежская пуща и природа Беларуси",
-				"Волковыск и Волковысский район",
-				"Экскурсии для гостей и групп"
+				"Mir, Nesvizh, Grodno and other cities",
+				"Białowieża Forest and Belarusian nature",
+				"Volkovysk and the Volkovysk district",
+				"Excursions for guests and groups"
 			],
-			"body1": "Беларусь — это не только «по пути». Здесь есть что посмотреть и чем гордиться: замки и усадьбы, леса и карьеры, музеи и места памяти. Мы организуем поездки по стране и экскурсии по Волковыску и району.",
-			"body2": "Можно собрать короткую поездку на выходные или маршрут на несколько дней. Расскажите, сколько у вас времени и какой опыт хочется получить, — предложим программу и транспорт.",
-			"note": "Путешествие по Беларуси доступно без визы и загранпаспорта."
+			"body1": "Belarus is not just somewhere on the way. There is much to see and be proud of: castles and manors, forests and quarries, museums and memorial sites. We arrange trips around the country and excursions in Volkovysk and the district.",
+			"body2": "Put together a short weekend trip or an itinerary for several days. Tell us how much time you have and what you would like to experience, and we will suggest a programme and transport.",
+			"note": "Travel in Belarus needs no visa or passport."
 		}
 	},
 	"why": {
 		"index": "04",
-		"label": "Почему мы",
-		"title": "Надёжно, по-человечески,",
-		"titleAccent": "по делу",
-		"intro": "Мы не продаём «первый попавшийся» тур и не исчезаем после оплаты. Вот что значит работать с «Рубенсом».",
+		"label": "Why us",
+		"title": "Reliable, human,",
+		"titleAccent": "and practical",
+		"intro": "We do not sell the first tour that comes along, and we do not disappear after payment. Here is what working with Rubens means.",
 		"items": [
 			{
 				"num": "01",
-				"title": "С 2012 года",
-				"text": "Агентство работает в Волковыске больше десяти лет: опыт, знакомые направления и проверенные туроператоры."
+				"title": "Since 2012",
+				"text": "The agency has worked in Volkovysk for more than ten years: experience, familiar destinations and trusted tour operators."
 			},
 			{
 				"num": "02",
-				"title": "Один менеджер",
-				"text": "Вас ведёт один человек от первого разговора до возвращения домой — без переключений и повторных объяснений."
+				"title": "One manager",
+				"text": "One person guides you from the first conversation to your return home — no handovers, no repeating yourself."
 			},
 			{
 				"num": "03",
-				"title": "Документы без паники",
-				"text": "Помогаем собрать документы, разобраться с визой, страховкой и правилами перелёта."
+				"title": "Paperwork without panic",
+				"text": "We help you gather documents and get to grips with visas, insurance and flight rules."
 			},
 			{
 				"num": "04",
-				"title": "Офис в центре",
-				"text": "Мы в Волковыске, в ТЦ «Пассаж»: можно прийти, поговорить и задать все вопросы лично."
+				"title": "An office in the centre",
+				"text": "We are in Volkovysk, in the Passage shopping centre: come in, talk to us and ask anything in person."
 			},
 			{
 				"num": "05",
-				"title": "Подбор, а не навязывание",
-				"text": "Показываем разные варианты и объясняем разницу, чтобы решение было вашим."
+				"title": "Guidance, not pressure",
+				"text": "We show you different options and explain the differences, so the decision stays yours."
 			},
 			{
 				"num": "06",
-				"title": "На связи в пути",
-				"text": "Если планы меняются или возникают вопросы в поездке, вы знаете, к кому обратиться."
+				"title": "With you on the road",
+				"text": "If plans change or questions come up during your trip, you know who to turn to."
 			}
 		]
 	},
 	"process": {
 		"index": "05",
-		"label": "Как это работает",
-		"title": "Четыре шага",
-		"titleAccent": "до путешествия",
-		"intro": "Без длинных анкет и обязательств. Сначала разговор — потом варианты и решение.",
+		"label": "How it works",
+		"title": "Four steps",
+		"titleAccent": "to your journey",
+		"intro": "No long forms and no obligations. A conversation first — then options and a decision.",
 		"steps": [
 			{
 				"num": "01",
-				"title": "Расскажите о поездке",
-				"text": "Когда хотите поехать, с кем, что важно — море, города, горы или просто сменить обстановку.",
-				"duration": "10–20 минут"
+				"title": "Tell us about your trip",
+				"text": "When you want to go, who with, what matters — the sea, cities, mountains or simply a change of scene.",
+				"duration": "10–20 minutes"
 			},
 			{
 				"num": "02",
-				"title": "Подберём варианты",
-				"text": "Пришлём несколько предложений и объясним разницу: отели, даты, перелёт и что входит в стоимость.",
-				"duration": "1–2 дня"
+				"title": "We find options",
+				"text": "We send several offers and explain the differences: hotels, dates, flights and what is included.",
+				"duration": "1–2 days"
 			},
 			{
 				"num": "03",
-				"title": "Оформим документы",
-				"text": "Поможем с бронью, оплатой, визой, страховкой и подготовкой к выезду.",
-				"duration": "по маршруту"
+				"title": "We handle the documents",
+				"text": "We help with booking, payment, visas, insurance and preparing for departure.",
+				"duration": "by itinerary"
 			},
 			{
 				"num": "04",
-				"title": "Вы в пути",
-				"text": "Вы отдыхаете, а мы остаёмся на связи, если что-то понадобится.",
-				"duration": "вся поездка"
+				"title": "You are on your way",
+				"text": "You enjoy the trip; we stay in touch if anything comes up.",
+				"duration": "throughout the trip"
 			}
 		]
 	},
 	"local": {
 		"index": "06",
-		"label": "Ближе к дому",
-		"title": "Волковыск и",
-		"titleAccent": "окрестности",
-		"intro": "Иногда для путешествия не нужен самолёт. Волковысский край — это меловые карьеры, Шведская гора, усадьбы и места, куда стоит съездить на выходные.",
-		"body": "Мы живём здесь и любим этот край. Если вы приезжаете в Волковыск или хотите провести выходные рядом — поможем собрать короткую поездку и расскажем, что посмотреть.",
+		"label": "Closer to home",
+		"title": "Volkovysk and",
+		"titleAccent": "beyond",
+		"intro": "Sometimes a journey needs no plane. The Volkovysk area has chalk quarries, Swedish Hill, manors and places worth a weekend trip.",
+		"body": "We live here and love this region. If you are visiting Volkovysk or want to spend a weekend nearby, we will help you plan a short trip and tell you what to see.",
 		"places": [
 			{
-				"name": "Красносельские меловые карьеры",
-				"text": "Бирюзовая вода и белые склоны — самое известное место района."
+				"name": "Krasnoselsk chalk quarries",
+				"text": "Turquoise water and white slopes — the district’s best-known sight."
 			},
 			{
-				"name": "Шведская гора",
-				"text": "Древнее городище с видом на город и историей, которая старше летописей."
+				"name": "Swedish Hill",
+				"text": "An ancient hillfort with views over the town and a history older than the chronicles."
 			},
 			{
-				"name": "Гродно и Мир",
-				"text": "Замки, набережные и музеи — в паре часов от Волковыска."
+				"name": "Grodno and Mir",
+				"text": "Castles, embankments and museums — a couple of hours from Volkovysk."
 			}
 		],
-		"cta": "Смотреть экскурсии",
-		"note": "Маршруты и программы уточняйте у менеджера."
+		"cta": "See excursions",
+		"note": "Check routes and programmes with our manager."
 	},
 	"faqTeaser": {
 		"index": "07",
-		"label": "Вопросы",
-		"title": "Коротко о",
-		"titleAccent": "важном",
-		"intro": "Собрали то, о чём спрашивают чаще всего. Если вашего вопроса нет — просто позвоните или напишите.",
-		"more": "Все вопросы",
+		"label": "FAQ",
+		"title": "The short",
+		"titleAccent": "version",
+		"intro": "The questions we hear most often. If yours is not here, just call or write to us.",
+		"more": "All questions",
 		"items": [
 			{
-				"question": "Сколько стоит подбор тура?",
-				"answer": "Консультация и подбор вариантов — часть работы агентства. Стоимость самой поездки зависит от сезона, отеля, дат и туроператора; итоговую цену и условия подтверждаем до бронирования."
+				"question": "What does tour selection cost?",
+				"answer": "Consultation and finding options are part of the agency’s work. The cost of the trip itself depends on the season, hotel, dates and tour operator; we confirm the final price and terms before booking."
 			},
 			{
-				"question": "Можно ли прийти в офис без записи?",
-				"answer": "Да, мы работаем в Волковыске, в ТЦ «Пассаж» (ул. Жолудева, 5). Но если хотите, чтобы менеджер был свободен именно для вас, лучше позвонить заранее."
+				"question": "Can I come to the office without an appointment?",
+				"answer": "Yes, we work in Volkovysk, in the Passage shopping centre (5 Zholudeva Street). But if you want the manager to be free for you, it is better to call ahead."
 			},
 			{
-				"question": "Вы помогаете с визой?",
-				"answer": "Да, помогаем собрать документы и подготовиться к подаче. Виза — отдельный процесс, сроки зависят от страны и загруженности посольства."
+				"question": "Do you help with visas?",
+				"answer": "Yes, we help you gather documents and prepare to apply. A visa is a separate process; timelines depend on the country and how busy the embassy is."
 			}
 		]
 	},
 	"ctaBand": {
-		"kicker": "Начнём?",
-		"title": "Расскажите, куда",
-		"titleAccent": "хочется",
-		"text": "Позвоните, напишите на почту или приходите в офис. Разберёмся с направлением, датами и бюджетом — без обязательств.",
-		"primary": "Связаться с нами",
-		"secondary": "Позвонить",
-		"note": "Ответим в рабочее время агентства."
+		"kicker": "Shall we start?",
+		"title": "Tell us where",
+		"titleAccent": "you dream of",
+		"text": "Call, write an e-mail or come to the office. We will work out the destination, dates and budget — with no obligation.",
+		"primary": "Get in touch",
+		"secondary": "Call us",
+		"note": "We reply during the agency’s opening hours."
 	},
 	"faq": {
 		"index": "08",
-		"label": "Вопросы и ответы",
-		"title": "Всё, что важно",
-		"titleAccent": "знать",
-		"intro": "Коротко о том, как мы работаем, что нужно для поездки и как забронировать тур.",
-		"more": "Не нашли ответ?",
-		"moreLink": "Напишите нам",
+		"label": "Questions and answers",
+		"title": "Everything worth",
+		"titleAccent": "knowing",
+		"intro": "The essentials: how we work, what you need for a trip and how to book a tour.",
+		"more": "Didn’t find an answer?",
+		"moreLink": "Write to us",
 		"items": [
 			{
-				"question": "Как подобрать тур?",
-				"answer": "Позвоните, напишите на почту или зайдите в офис. Расскажите, когда хотите поехать, с кем и какой отдых предпочитаете. Мы подберём несколько вариантов и объясним разницу — решение всегда остаётся за вами."
+				"question": "How do I choose a tour?",
+				"answer": "Call us, write an e-mail or drop into the office. Tell us when you want to travel, who with and what kind of holiday you prefer. We will select several options and explain the differences — the decision is always yours."
 			},
 			{
-				"question": "Сколько стоит тур и услуги агентства?",
-				"answer": "Стоимость поездки зависит от направления, сезона, отеля, дат и туроператора. Итоговую цену и состав услуг подтверждаем до бронирования. Консультация и подбор вариантов — часть работы агентства."
+				"question": "How much does a tour and the agency’s service cost?",
+				"answer": "The cost of the trip depends on the destination, season, hotel, dates and tour operator. We confirm the final price and what is included before booking. Consultation and finding options are part of the agency’s work."
 			},
 			{
-				"question": "Как забронировать и оплатить тур?",
-				"answer": "После выбора варианта мы расскажем, как проходит бронирование у туроператора, какие документы нужны и в какие сроки вносится оплата. Все условия фиксируются до подтверждения брони."
+				"question": "How do I book and pay for a tour?",
+				"answer": "Once you have chosen an option, we explain how booking with the tour operator works, which documents are needed and when payment is due. All terms are fixed before the booking is confirmed."
 			},
 			{
-				"question": "Нужна ли виза?",
-				"answer": "Зависит от направления и гражданства. Для Турции, Египта, Грузии и Беларуси виза на короткие поездки обычно не нужна или оформляется по прибытии; для Польши и большинства стран Европы нужна шенгенская виза. Точные правила проверяем на дату поездки."
+				"question": "Do I need a visa?",
+				"answer": "It depends on the destination and your citizenship. For Turkey, Egypt, Georgia and Belarus, short trips usually need no visa, or a visa is issued on arrival; for Poland and most European countries you need a Schengen visa. We check the exact rules for your travel date."
 			},
 			{
-				"question": "Какие документы нужны для поездки?",
-				"answer": "Обычно нужен действующий загранпаспорт, страховка и документы по требованиям направления. Для визовых стран — анкета, фото, подтверждение брони и другие документы. Пришлём точный список под ваш маршрут."
+				"question": "What documents do I need for a trip?",
+				"answer": "You usually need a valid passport, insurance and the documents required by the destination. For visa countries, an application form, a photo, booking confirmation and other documents may be needed. We will send you the exact list for your itinerary."
 			},
 			{
-				"question": "Что делать, если планы изменятся?",
-				"answer": "Свяжитесь с нами как можно раньше. Возможность переноса или возврата зависит от условий туроператора и авиакомпании — поможем разобраться и найти лучшее решение."
+				"question": "What if my plans change?",
+				"answer": "Contact us as early as possible. Whether a transfer or refund is possible depends on the tour operator’s and airline’s terms — we will help you understand the options and find the best solution."
 			},
 			{
-				"question": "Можно ли поехать с детьми?",
-				"answer": "Да, большинство направлений подходит для семей. Подберём отель с детской инфраструктурой, удобный перелёт и экскурсии, которые будут интересны детям. Скажите возраст детей — учтём при подборе."
+				"question": "Can I travel with children?",
+				"answer": "Yes, most destinations suit families. We will find a hotel with children’s facilities, a convenient flight and excursions that children will enjoy. Tell us their ages and we will take that into account."
 			},
 			{
-				"question": "Вы работаете только с путешественниками из Волковыска?",
-				"answer": "Мы находимся в Волковыске, но помогаем путешественникам из других городов: консультация по телефону, почте и в переписке. Документы можно передать удобным способом."
+				"question": "Do you only work with travellers from Volkovysk?",
+				"answer": "We are based in Volkovysk, but we help travellers from other towns too: consultations by phone, e-mail and messages. Documents can be handed over in whatever way is convenient."
 			},
 			{
-				"question": "Что если в поездке что-то случилось?",
-				"answer": "Свяжитесь с нами по телефону. Если вопрос касается отеля, перелёта или туроператора, поможем найти контакты и разобраться в ситуации. В экстренных случаях всегда действует страховка и экстренные службы страны."
+				"question": "What if something happens during my trip?",
+				"answer": "Call us. If the issue concerns a hotel, flight or tour operator, we will help find the right contacts and sort out the situation. In emergencies, insurance and the country’s emergency services always apply."
 			},
 			{
-				"question": "Как записаться на консультацию?",
-				"answer": "Позвоните по телефонам +375 33 654-44-40 или +375 1512 4-44-40, напишите на rubens.2012@mail.ru, зайдите в офис или воспользуйтесь формой на сайте."
+				"question": "How do I book a consultation?",
+				"answer": "Call +375 33 654-44-40, +375 1512 4-44-40 or +375 33 617-44-40, write to rubens.2012@mail.ru, come to the office or use the form on this site."
 			}
 		]
 	},
 	"toursPage": {
-		"title": "Туры",
-		"intro": "Подберём путешествие под ваш бюджет, сезон и настроение: пляж, автобусный тур, экскурсии, шоп-тур или поездка по Беларуси.",
-		"heroEyebrow": "Туры · подбор по запросу",
-		"heroTitle": "Туры под",
-		"heroTitleAccent": "вас",
-		"heroLead": "Не готовый список с ценами, а индивидуальный подбор: вы рассказываете о планах — мы присылаем варианты и объясняем разницу.",
-		"heroAside": "Работаем с проверенными туроператорами и подбираем направления для любого сезона.",
-		"formatsTitle": "Форматы путешествий",
-		"formatsIntro": "С чего обычно начинается выбор. Нажмите на формат, чтобы узнать, как мы его собираем.",
-		"includedTitle": "Что мы берём на себя",
+		"title": "Tours",
+		"intro": "We will find a journey to suit your budget, season and mood: a beach holiday, a coach tour, excursions, a shopping trip or a break in Belarus.",
+		"heroEyebrow": "Tours · selection on request",
+		"heroTitle": "Tours built",
+		"heroTitleAccent": "around you",
+		"heroLead": "Not a ready-made price list but an individual selection: you tell us your plans — we send options and explain the differences.",
+		"heroAside": "We work with trusted tour operators and find destinations for any season.",
+		"formatsTitle": "Ways to travel",
+		"formatsIntro": "How the choice usually begins. Click a format to see how we put it together.",
+		"includedTitle": "What we take care of",
 		"included": [
 			{
-				"title": "Подбор направления и отеля",
-				"text": "Сравниваем варианты по цене, расположению, питанию и отзывам — и объясняем, чем они отличаются."
+				"title": "Choosing the destination and hotel",
+				"text": "We compare options by price, location, board and reviews — and explain how they differ."
 			},
 			{
-				"title": "Документы и визы",
-				"text": "Подскажем список документов, поможем с анкетой, страховкой и подготовкой к выезду."
+				"title": "Documents and visas",
+				"text": "We will list the documents you need and help with the application form, insurance and departure preparation."
 			},
 			{
-				"title": "Бронирование и оплата",
-				"text": "Сопровождаем бронь у туроператора, подскажем сроки и порядок оплаты."
+				"title": "Booking and payment",
+				"text": "We guide you through booking with the tour operator and explain the deadlines and payment process."
 			},
 			{
-				"title": "Поддержка до и после",
-				"text": "Остаёмся на связи до возвращения домой и помогаем, если планы поменялись."
+				"title": "Support before and after",
+				"text": "We stay in touch until you are home and help if your plans change."
 			}
 		],
-		"requestTitle": "Не знаете, с чего начать?",
-		"requestText": "Расскажите, когда и с кем хотите поехать, — предложим несколько вариантов.",
-		"requestNote": "Подбор бесплатный и ни к чему не обязывает.",
-		"destinationsLink": "Смотреть направления"
+		"requestTitle": "Not sure where to start?",
+		"requestText": "Tell us when and with whom you want to travel — we will suggest several options.",
+		"requestNote": "Selection is free and comes with no obligation.",
+		"destinationsLink": "Browse destinations"
 	},
 	"destinationsPage": {
-		"title": "Направления",
-		"intro": "Шесть направлений, с которыми работаем чаще всего, — от пляжей Турции до коротких поездок по Беларуси.",
-		"heroEyebrow": "Направления · карта возможностей",
-		"heroTitle": "Куда",
-		"heroTitleAccent": "поедем",
-		"heroLead": "Выберите направление, чтобы узнать о сезонах, форматах и вариантах поездки. Если нужного нет в списке — спросите: работаем и с другими странами.",
-		"heroAside": "Наличие туров и цены уточняйте у менеджера: подбор индивидуальный.",
-		"note": "Направления описаны как ориентир. Точные программы, даты и стоимость подтверждаем после консультации."
+		"title": "Destinations",
+		"intro": "Six destinations we work with most often — from the beaches of Turkey to short trips around Belarus.",
+		"heroEyebrow": "Destinations · a map of possibilities",
+		"heroTitle": "Where",
+		"heroTitleAccent": "to next",
+		"heroLead": "Choose a destination to learn about seasons, formats and travel options. If yours is not listed, ask — we work with other countries too.",
+		"heroAside": "Check tour availability and prices with our manager: selection is individual.",
+		"note": "Destinations are described as a guide. We confirm exact programmes, dates and prices after a consultation."
 	},
 	"excursionsPage": {
-		"title": "Экскурсии",
-		"intro": "Короткие поездки по Беларуси и экскурсионные программы за рубежом: от одного дня в Гродно до насыщенных маршрутов по Египту и Европе.",
-		"heroEyebrow": "Экскурсии · рядом и далеко",
-		"heroTitle": "Один день",
-		"heroTitleAccent": "или больше",
-		"heroLead": "Если хочется уехать ненадолго, но с впечатлениями, — экскурсия подойдёт лучше долгого тура. Собираем группы и подбираем программы.",
-		"heroAside": "Расписание и состав групп обновляются по сезону — уточняйте у менеджера.",
-		"itemsTitle": "Куда можно отправиться",
-		"itemsIntro": "Это ориентиры, а не жёсткое расписание. Скажите, что интересно, — предложим программу и даты.",
-		"note": "Наличие экскурсии, даты и стоимость уточняйте у менеджера.",
-		"howTitle": "Как это устроено",
+		"title": "Excursions",
+		"intro": "Short trips around Belarus and excursion programmes abroad: from a day in Grodno to full itineraries in Egypt and Europe.",
+		"heroEyebrow": "Excursions · near and far",
+		"heroTitle": "A day out",
+		"heroTitleAccent": "or more",
+		"heroLead": "If you want to get away for a short while but come back with impressions, an excursion is a better fit than a long tour. We form groups and choose programmes.",
+		"heroAside": "Schedules and group composition change with the season — check with our manager.",
+		"itemsTitle": "Where you can go",
+		"itemsIntro": "These are starting points, not a fixed timetable. Tell us what interests you and we will suggest a programme and dates.",
+		"note": "Check excursion availability, dates and prices with our manager.",
+		"howTitle": "How it works",
 		"howSteps": [
 			{
 				"num": "01",
-				"title": "Выберите направление",
-				"text": "Один день рядом или поездка на несколько дней дальше — начните с идеи."
+				"title": "Choose a destination",
+				"text": "A day nearby or a trip of several days further afield — start with an idea."
 			},
 			{
 				"num": "02",
-				"title": "Уточним программу",
-				"text": "Расскажем, что входит, сколько длится поездка и что взять с собой."
+				"title": "We clarify the programme",
+				"text": "We explain what is included, how long the trip takes and what to bring."
 			},
 			{
 				"num": "03",
-				"title": "Соберём группу",
-				"text": "Даты и состав групп зависят от сезона — предложим ближайшие варианты."
+				"title": "We form the group",
+				"text": "Dates and group composition depend on the season — we offer the next available options."
 			},
 			{
 				"num": "04",
-				"title": "Поехали",
-				"text": "Встречаемся и отправляемся. В дороге расскажем и покажем всё, что важно."
+				"title": "Off we go",
+				"text": "We meet and set off. On the way we will tell you and show you everything that matters."
 			}
 		],
-		"ctaTitle": "Хотите свою программу?",
-		"ctaText": "Соберём экскурсию под вашу компанию, семью или гостей города.",
+		"ctaTitle": "Want a programme of your own?",
+		"ctaText": "We will build an excursion for your company, family or guests in town.",
 		"items": [
 			{
-				"title": "Волковыск с историей",
-				"text": "Пешеходная прогулка по городу: Шведская гора, старые кварталы, костёл и музей. Хороший способ увидеть Волковыск глазами местного.",
-				"tag": "Пешком",
-				"meta": "1 день · из Волковыска"
+				"title": "Volkovysk through history",
+				"text": "A walking tour of the town: Swedish Hill, the old quarters, the church and the museum. A good way to see Volkovysk through a local’s eyes.",
+				"tag": "On foot",
+				"meta": "1 day · from Volkovysk"
 			},
 			{
-				"title": "Красносельские меловые карьеры",
-				"text": "Бирюзовая вода, белые склоны и смотровые площадки. Самое фотогеничное место района — и совсем рядом.",
-				"tag": "Природа",
-				"meta": "1 день · из Волковыска"
+				"title": "Krasnoselsk chalk quarries",
+				"text": "Turquoise water, white slopes and viewing platforms. The district’s most photogenic spot — and it is close by.",
+				"tag": "Nature",
+				"meta": "1 day · from Volkovysk"
 			},
 			{
-				"title": "Гродно: замки и набережная",
-				"text": "Старый и Новый замки, Коложская церковь, уютные улицы и кофе на набережной. Классика на один день.",
-				"tag": "Один день",
-				"meta": "1 день · из Волковыска"
+				"title": "Grodno: castles and the embankment",
+				"text": "The Old and New castles, Kolozha Church, charming streets and coffee by the river. A classic day out.",
+				"tag": "A day out",
+				"meta": "1 day · from Volkovysk"
 			},
 			{
-				"title": "Мир и Несвиж",
-				"text": "Два знаменитых замка за одну поездку: дворцовые залы, парки и истории магнатских родов.",
-				"tag": "Классика",
-				"meta": "1–2 дня · группой"
+				"title": "Mir and Nesvizh",
+				"text": "Two famous castles in one trip: palace halls, parks and the stories of magnate families.",
+				"tag": "Classic",
+				"meta": "1–2 days · as a group"
 			},
 			{
-				"title": "Беловежская пуща",
-				"text": "Зубры, древний лес, музей природы и прогулки по заповеднику. Поездка для тех, кто любит природу.",
-				"tag": "Природа",
-				"meta": "1–2 дня · группой"
+				"title": "Białowieża Forest",
+				"text": "Bison, ancient woodland, a nature museum and walks through the reserve. A trip for those who love nature.",
+				"tag": "Nature",
+				"meta": "1–2 days · as a group"
 			},
 			{
-				"title": "Августовский канал",
-				"text": "Шлюзы, вода и зелень: летняя прогулка по каналу, который соединяет Беларусь и Польшу.",
-				"tag": "Лето",
-				"meta": "1 день · сезонно"
+				"title": "Augustów Canal",
+				"text": "Locks, water and greenery: a summer walk along the canal that links Belarus and Poland.",
+				"tag": "Summer",
+				"meta": "1 day · seasonal"
 			}
 		]
 	},
 	"aboutPage": {
-		"title": "О нас",
-		"intro": "«Рубенс» — турагентство в Волковыске, которое с 2012 года помогает людям путешествовать: без лишней суеты, с вниманием к деталям и живым человеком на связи.",
-		"heroEyebrow": "Агентство · Волковыск",
-		"heroTitle": "Люди, которые",
-		"heroTitleAccent": "путешествуют с вами",
-		"heroLead": "Мы небольшая команда, и это наше преимущество: вы общаетесь напрямую с теми, кто подбирает вашу поездку.",
-		"heroAside": "ООО «Рубенс» · УНП 591407841 · зарегистрировано в 2012 году",
-		"storyTitle": "Наша история",
+		"title": "About",
+		"intro": "Rubens is a travel agency in Volkovysk that has been helping people travel since 2012: without unnecessary fuss, with attention to detail and a real person at the other end of the line.",
+		"heroEyebrow": "The agency · Volkovysk",
+		"heroTitle": "People who",
+		"heroTitleAccent": "travel with you",
+		"heroLead": "We are a small team, and that is our advantage: you talk directly to the people who put your trip together.",
+		"heroAside": "Rubens LLC · UNP 591407841 · registered in 2012",
+		"storyTitle": "Our story",
 		"story": [
-			"«Рубенс» появился в Волковыске в 2012 году как небольшое агентство, где каждому клиенту уделяют время. За эти годы мы помогли организовать отдых у моря, экскурсионные поездки, шоп-туры и путешествия по Беларуси.",
-			"Мы работаем с проверенными туроператорами и не считаем, что путешествие должно быть сложным. Наша задача — чтобы вы вернулись с хорошими воспоминаниями, а не с историей о том, как запутались в документах.",
-			"Мы живём здесь же, в Волковыске: знаем регион, аэропорты, маршруты и то, как удобнее выехать из нашего города."
+			"Rubens began in Volkovysk in 2012 as a small agency where every client is given time. Over the years we have helped arrange seaside holidays, excursion trips, shopping tours and journeys around Belarus.",
+			"We work with trusted tour operators and do not believe a trip should be complicated. Our job is for you to come back with good memories, not a story about getting lost in paperwork.",
+			"We live here in Volkovysk too: we know the region, the airports, the routes and the easiest way to set off from our town."
 		],
-		"valuesTitle": "Во что мы верим",
+		"valuesTitle": "What we believe",
 		"values": [
 			{
 				"num": "01",
-				"title": "Внимание важнее скорости",
-				"text": "Нам важно понять, чего вы на самом деле хотите, прежде чем предлагать тур."
+				"title": "Care over speed",
+				"text": "We want to understand what you really want before we suggest a tour."
 			},
 			{
 				"num": "02",
-				"title": "Честно о цене и условиях",
-				"text": "Объясняем, что входит в стоимость и от чего она зависит, до бронирования."
+				"title": "Honest about price and terms",
+				"text": "Before booking, we explain what is included in the price and what it depends on."
 			},
 			{
 				"num": "03",
-				"title": "Детали решают",
-				"text": "Питание, трансфер, время выезда, соседство с шумной улицей — мелочей не бывает."
+				"title": "Details matter",
+				"text": "Board, transfers, departure time, a quiet street — no detail is too small."
 			},
 			{
 				"num": "04",
-				"title": "Мы рядом",
-				"text": "Офис в центре города, работающий телефон и человек, который помнит вашу поездку."
+				"title": "We are here",
+				"text": "An office in the town centre, a phone that is answered and a person who remembers your trip."
 			}
 		],
-		"teamTitle": "Команда",
-		"teamIntro": "Агентство ведут Мария и Евгений Латушко. Рассказы о поездках — к ним.",
+		"teamTitle": "The team",
+		"teamIntro": "The agency is run by Mariya and Yevgeni Latushko. Talk to them about trips.",
 		"team": [
 			{
-				"name": "Мария Латушко",
-				"role": "Туризм, сервис, дизайн",
-				"note": "Помогает с подбором, оформлением и тем, чтобы путешествие было красивым и спокойным."
+				"name": "Mariya Latushko",
+				"role": "Tourism, service, design",
+				"note": "Helps with selection, arrangements and making a trip beautiful and calm."
 			},
 			{
-				"name": "Евгений Латушко",
-				"role": "Туры и сопровождение",
-				"note": "Более 14 лет в агентстве: направления, группы, документы и дорога."
+				"name": "Yevgeni Latushko",
+				"role": "Tours and support",
+				"note": "More than 14 years with the agency: destinations, groups, documents and the road."
 			}
 		],
-		"legalTitle": "Реквизиты",
-		"legalNote": "Всю информацию о работе агентства можно уточнить по телефону или в офисе.",
-		"introTitle": "Как мы работаем",
+		"legalTitle": "Legal details",
+		"legalNote": "You can confirm any information about the agency by phone or at the office.",
+		"introTitle": "How we work",
 		"introParagraphs": [
-			"Вы можете прийти в офис, позвонить или написать. Мы зададим несколько простых вопросов о поездке, а потом пришлём варианты — с ценами, условиями и нашим комментарием.",
-			"Если нужно, поможем с документами, визой и страховкой. Если планы изменятся — подскажем, что можно сделать по условиям туроператора."
+			"You can come to the office, call or write. We will ask a few simple questions about your trip and then send options — with prices, terms and our comments.",
+			"If you need it, we will help with documents, visas and insurance. If plans change, we will advise what is possible under the tour operator’s terms."
 		]
 	},
 	"contactPage": {
-		"title": "Контакты",
-		"intro": "Позвоните, напишите или зайдите в офис в Волковыске — ул. Жолудева, 5, ТЦ «Пассаж».",
-		"heroEyebrow": "Контакты · Волковыск",
-		"heroTitle": "Будем",
-		"heroTitleAccent": "на связи",
-		"heroLead": "Самый быстрый способ — телефон. Если удобнее письменно, напишите на почту или оставьте заявку через форму.",
-		"heroAside": "Ответим в рабочее время агентства: пн–пт 10:00–18:00, сб 11:00–15:00.",
-		"addressTitle": "Адрес",
-		"addressValue": "г. Волковыск, ул. Жолудева, 5, ТЦ «Пассаж»",
-		"addressNote": "231900, Гродненская область, Беларусь",
-		"hoursTitle": "Время работы",
-		"hoursValue": "пн–пт: 10:00–18:00",
-		"hoursValue2": "сб: 11:00–15:00",
-		"hoursNote": "воскресенье — выходной; перерыв пн–пт: 14:00–15:00",
-		"phoneTitle": "Телефоны",
-		"phoneNote": "Звоните или напишите в Viber/WhatsApp на городской или мобильный номер.",
-		"emailTitle": "Почта",
-		"emailNote": "Для документов, вопросов и запросов на подбор.",
-		"socialTitle": "Соцсети",
-		"socialNote": "Новости и поездки агентства.",
-		"mapTitle": "Как нас найти",
-		"mapNote": "Офис в центре города, рядом с городским парком. Нажмите, чтобы открыть карту.",
-		"mapCta": "Открыть на Яндекс Картах",
-		"formTitle": "Заявка на подбор",
-		"formIntro": "Заполните форму — мы подготовим письмо с заявкой. Оно откроется в вашей почтовой программе; данные не отправляются на сервер сайта.",
-		"formName": "Как к вам обращаться",
-		"formNamePlaceholder": "Имя",
-		"formContact": "Телефон или e-mail",
-		"formContactPlaceholder": "+375 ... или e-mail",
-		"formFormat": "Что интересует",
-		"formFormatPlaceholder": "Выберите формат",
+		"title": "Contact",
+		"intro": "Call, write or visit our office in Volkovysk — 5 Zholudeva Street, Passage shopping centre.",
+		"heroEyebrow": "Contact · Volkovysk",
+		"heroTitle": "Let’s stay",
+		"heroTitleAccent": "in touch",
+		"heroLead": "The fastest way is a phone call. If you prefer writing, send an e-mail or leave a request via the form.",
+		"heroAside": "We reply during the agency’s opening hours: Mon–Fri 10:00–18:00, Sat 11:00–15:00.",
+		"addressTitle": "Address",
+		"addressValue": "5 Zholudeva Street, Passage shopping centre, Volkovysk",
+		"addressNote": "231900, Grodno Region, Belarus",
+		"hoursTitle": "Opening hours",
+		"hoursValue": "Mon–Fri: 10:00–18:00",
+		"hoursValue2": "Sat: 11:00–15:00",
+		"hoursNote": "closed on Sunday; lunch break Mon–Fri: 14:00–15:00",
+		"phoneTitle": "Phones",
+		"phoneNote": "Call or message us on Viber via the city or mobile number.",
+		"emailTitle": "E-mail",
+		"emailNote": "For documents, questions and selection requests.",
+		"socialTitle": "Social media",
+		"socialNote": "News and trips from the agency.",
+		"mapTitle": "How to find us",
+		"mapNote": "The office is in the town centre, next to the town park. Click to open the map.",
+		"mapCta": "Open in Yandex Maps",
+		"formTitle": "Request a selection",
+		"formIntro": "Fill in the form and we will prepare an enquiry e-mail. It will open in your e-mail programme; no data is sent to this website’s server.",
+		"formName": "What should we call you?",
+		"formNamePlaceholder": "Your name",
+		"formContact": "Phone or e-mail",
+		"formContactPlaceholder": "+375 ... or e-mail",
+		"formFormat": "What are you interested in?",
+		"formFormatPlaceholder": "Choose a format",
 		"formFormatOptions": [
-			"Пляжный отдых",
-			"Автобусный тур",
-			"Экскурсии",
-			"Шоп-тур",
-			"Санаторий",
-			"Индивидуальное путешествие",
-			"Пока не знаю — подскажите"
+			"Beach holidays",
+			"Coach tour",
+			"Excursions",
+			"Shopping trip",
+			"Health resort",
+			"Tailor-made travel",
+			"Not sure yet — please advise"
 		],
-		"formDates": "Даты или сезон",
-		"formDatesPlaceholder": "Например, июль, 7 ночей",
-		"formMessage": "Комментарий",
-		"formMessagePlaceholder": "С кем едете, что важно, бюджет — всё, что поможет подобрать тур",
-		"formSubmit": "Подготовить письмо",
-		"formCopy": "Скопировать заявку",
-		"formCopied": "Заявка скопирована — можно вставить в письмо или мессенджер.",
-		"formError": "Не удалось открыть почтовую программу. Скопируйте заявку и отправьте её на rubens.2012@mail.ru.",
-		"formPrivacy": "Отправляя заявку, вы соглашаетесь с политикой обработки данных.",
-		"formAlternative": "Или напишите нам напрямую:",
-		"subject": "Заявка на подбор тура с сайта",
-		"channelsTitle": "Как с нами связаться",
+		"formDates": "Dates or season",
+		"formDatesPlaceholder": "For example, July, 7 nights",
+		"formMessage": "Comment",
+		"formMessagePlaceholder": "Who you are travelling with, what matters, your budget — anything that helps us find the right tour",
+		"formSubmit": "Prepare the e-mail",
+		"formCopy": "Copy the request",
+		"formCopied": "Request copied — paste it into an e-mail or messenger.",
+		"formError": "We could not open your e-mail programme. Copy the request and send it to rubens.2012@mail.ru.",
+		"formPrivacy": "By sending a request, you agree to the data processing policy.",
+		"formAlternative": "Or write to us directly:",
+		"subject": "Tour selection request from the website",
+		"channelsTitle": "How to reach us",
 		"channels": [
 			{
-				"label": "Телефон",
+				"label": "Phone",
 				"value": "+375 33 654-44-40",
 				"href": "tel:+375336544440"
 			},
 			{
-				"label": "Городской",
+				"label": "City number",
 				"value": "+375 1512 4-44-40",
 				"href": "tel:+375151244440"
 			},
 			{
-				"label": "Мобильный",
+				"label": "Mobile",
 				"value": "+375 33 617-44-40",
 				"href": "tel:+375336174440"
 			},
 			{
-				"label": "Почта",
+				"label": "E-mail",
 				"value": "rubens.2012@mail.ru",
 				"href": "mailto:rubens.2012@mail.ru"
 			}
 		]
 	},
 	"privacyPage": {
-		"title": "Политика обработки данных",
-		"intro": "Мы уважаем вашу приватность. На этом сайте нет аналитики, рекламных скриптов и серверного хранения заявок.",
-		"updated": "Обновлено: декабрь 2026",
+		"title": "Data processing policy",
+		"intro": "We respect your privacy. This website has no analytics, advertising scripts or server-side storage of enquiries.",
+		"updated": "Updated: December 2026",
 		"sections": [
 			{
-				"title": "Кто мы",
-				"text": "Сайт принадлежит ООО «Рубенс» (УНП 591407841, г. Волковыск, ул. Жолудева, 5). По вопросам обработки данных свяжитесь с нами по телефону +375 33 654-44-40 или по почте rubens.2012@mail.ru."
+				"title": "Who we are",
+				"text": "This website belongs to Rubens LLC (UNP 591407841, 5 Zholudeva Street, Volkovysk). For questions about data processing, contact us on +375 33 654-44-40 or at rubens.2012@mail.ru."
 			},
 			{
-				"title": "Какие данные мы получаем",
-				"text": "Сайт не отправляет данные на сервер. Если вы заполняете форму заявки, текст остаётся в вашем браузере и передаётся только в вашу почтовую программу по кнопке «Подготовить письмо» или копируется по вашей команде."
+				"title": "What data we receive",
+				"text": "The website does not send data to a server. If you fill in the enquiry form, the text stays in your browser and is passed only to your e-mail programme by the “Prepare the e-mail” button, or copied at your command."
 			},
 			{
-				"title": "Как используется информация",
-				"text": "Данные, которые вы добровольно отправите по почте или сообщите по телефону, используются только для ответа на запрос и подбора путешествия. Мы не продаём и не передаём их третьим лицам, кроме случаев, необходимых для оказания услуги (туроператор, страховая компания, консульство)."
+				"title": "How the information is used",
+				"text": "Data you voluntarily send by e-mail or give us by phone is used only to answer your request and select a trip. We do not sell or pass it to third parties, except where necessary to provide the service (tour operator, insurance company, consulate)."
 			},
 			{
-				"title": "Cookies и аналитика",
-				"text": "Сайт не использует cookies для отслеживания, рекламные пиксели и сторонние счётчики. Язык сайта хранится в адресе страницы, поэтому выбор языка не требует cookies."
+				"title": "Cookies and analytics",
+				"text": "The website does not use tracking cookies, advertising pixels or third-party counters. The site language is stored in the page address, so choosing a language needs no cookies."
 			},
 			{
-				"title": "Ваши права",
-				"text": "Вы можете запросить информацию о своих данных, их исправление или удаление, обратившись по адресу rubens.2012@mail.ru. Мы ответим в рабочее время агентства."
+				"title": "Your rights",
+				"text": "You can request information about your data, its correction or deletion by writing to rubens.2012@mail.ru. We will reply during the agency’s opening hours."
 			},
 			{
-				"title": "Изменения",
-				"text": "Мы можем обновлять эту политику. Актуальная версия всегда опубликована на этой странице."
+				"title": "Changes",
+				"text": "We may update this policy. The current version is always published on this page."
 			}
 		]
 	},
 	"footer": {
-		"description": "Турагентство «Рубенс» в Волковыске: подбор туров, экскурсии, помощь с документами. Искусство путешествовать — с 2012 года.",
-		"navLabel": "Навигация",
-		"contactsLabel": "Контакты",
-		"legalLabel": "Документы",
-		"socialLabel": "Соцсети",
-		"hoursLabel": "Время работы",
-		"hours": "пн–пт 10:00–18:00 · сб 11:00–15:00",
-		"privacyLink": "Политика обработки данных",
-		"rights": "© {year} ООО «Рубенс». Все права защищены.",
-		"creditPrefix": "Сайт создан в",
-		"creditBrand": "«Цифровая Беларусь»",
-		"creditAuthor": "Автор — Даниил Кузьмин",
+		"description": "Rubens travel agency in Volkovysk: tour selection, excursions, document support. The art of travel — since 2012.",
+		"navLabel": "Navigation",
+		"contactsLabel": "Contacts",
+		"legalLabel": "Documents",
+		"socialLabel": "Social media",
+		"hoursLabel": "Opening hours",
+		"hours": "Mon–Fri 10:00–18:00 · Sat 11:00–15:00",
+		"privacyLink": "Data processing policy",
+		"rights": "© {year} Rubens LLC. All rights reserved.",
+		"creditPrefix": "Website created at",
+		"creditBrand": "Digital Belarus",
+		"creditAuthor": "Author — Daniel Kuzmin",
 		"creditAuthorLink": "kuzminklk.vercel.app",
-		"backToTop": "Наверх",
-		"languageLabel": "Язык",
-		"legalName": "ООО «Рубенс» · УНП 591407841",
-		"addressShort": "Волковыск, ул. Жолудева, 5, ТЦ «Пассаж»",
-		"status": "Работаем с 2012 года"
+		"backToTop": "Back to top",
+		"languageLabel": "Language",
+		"legalName": "Rubens LLC · UNP 591407841",
+		"addressShort": "Volkovysk, 5 Zholudeva Street, Passage shopping centre",
+		"status": "Working since 2012"
 	},
 	"notFound": {
 		"code": "404",
-		"title": "Страница уехала",
-		"description": "Кажется, этой страницы нет или она сменила маршрут. Вернитесь на главную — там начинаются все путешествия.",
-		"cta": "На главную",
-		"secondary": "Смотреть туры"
+		"title": "This page has left the itinerary",
+		"description": "It looks like this page does not exist or has changed route. Head back to the home page — that is where every journey begins.",
+		"cta": "Back to home",
+		"secondary": "Browse tours"
 	},
 	"pages": {
-		"home": "Главная",
+		"home": "Home",
 		"tours": {
-			"title": "Туры",
-			"intro": "Индивидуальный подбор путешествий: пляжный отдых, автобусные и экскурсионные туры, шоп-туры, санатории и поездки по Беларуси. Турагентство «Рубенс» в Волковыске."
+			"title": "Tours",
+			"intro": "Beach holidays, coach and excursion tours, shopping trips, health resorts and journeys around Belarus — individually selected by Rubens in Volkovysk."
 		},
 		"destinations": {
-			"title": "Направления",
-			"intro": "Турция, Египет, Польша, Грузия, Европа на автобусе и Беларусь — направления, с которыми работает турагентство «Рубенс» в Волковыске."
+			"title": "Destinations",
+			"intro": "Turkey, Egypt, Poland, Georgia, Europe by coach and Belarus — the destinations Rubens travel agency in Volkovysk works with."
 		},
 		"excursions": {
-			"title": "Экскурсии",
-			"intro": "Экскурсии по Волковыску и Беларуси, поездки в Гродно, Мир и Несвиж, Беловежскую пущу, а также экскурсионные программы за рубежом."
+			"title": "Excursions",
+			"intro": "Excursions around Volkovysk and Belarus, trips to Grodno, Mir and Nesvizh, Białowieża Forest, as well as excursion programmes abroad."
 		},
 		"about": {
-			"title": "О нас",
-			"intro": "Турагентство «Рубенс» в Волковыске: работаем с 2012 года, подбираем туры, помогаем с документами и остаёмся на связи в поездке."
+			"title": "About",
+			"intro": "Rubens travel agency in Volkovysk: working since 2012, selecting tours, helping with documents and staying in touch during your trip."
 		},
 		"faq": {
-			"title": "Вопросы и ответы",
-			"intro": "Как подобрать и забронировать тур, какие документы нужны для поездки, что делать при изменении планов — ответы на частые вопросы."
+			"title": "Questions and answers",
+			"intro": "How to choose and book a tour, which documents you need for a trip and what to do if plans change — answers to the most common questions."
 		},
 		"contact": {
-			"title": "Контакты",
-			"intro": "Свяжитесь с турагентством «Рубенс»: г. Волковыск, ул. Жолудева, 5, ТЦ «Пассаж». Телефоны +375 33 654-44-40 и +375 1512 4-44-40."
+			"title": "Contact",
+			"intro": "Get in touch with Rubens travel agency: 5 Zholudeva Street, Passage shopping centre, Volkovysk. Phone +375 33 654-44-40, +375 1512 4-44-40 or +375 33 617-44-40."
 		},
 		"privacy": {
-			"title": "Политика обработки данных",
-			"intro": "Как сайт турагентства «Рубенс» обращается с данными посетителей: без аналитики, cookies и серверного хранения заявок."
+			"title": "Data processing policy",
+			"intro": "How the Rubens travel agency website handles visitor data: no analytics, cookies or server-side storage of enquiries."
 		}
 	}
 }
