@@ -93,7 +93,7 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 			lang={locale}
 			className={`${prata.variable} ${golos.variable} ${cormorant.variable}`}
 		>
-			<body>
+			<body id="top">
 				<NextIntlClientProvider>
 					<a className="skip-link" href="#main">
 						{t('skipToContent')}

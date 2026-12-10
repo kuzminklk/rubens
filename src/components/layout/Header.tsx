@@ -35,7 +35,6 @@ export default function Header() {
 
 	return (
 		<header
-			id="top"
 			className={styles.header}
 			data-scrolled={scrolled ? 'true' : 'false'}
 			data-open={open ? 'true' : 'false'}
