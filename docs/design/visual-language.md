@@ -118,24 +118,24 @@ add per section.
 
 All in `src/styles/components.css` (+ layout helpers in `base.css`).
 
-| Class(es)                                                                                                                                    | Purpose                                                              |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `.container`, `.container--narrow`, `.section`, `.section--tight`, `.bleed`                                                                  | Layout                                                               |
-| `.on-ink`                                                                                                                                    | Black room: inverts semantic vars; links hover gilt                  |
-| `.label` (+ `--accent`, `--gilt`, `--rule`)                                                                                                  | Small-caps catalogue label; `.label--rule` adds a short hairline     |
-| `.numeral` (+ `--sm`, `--muted`)                                                                                                             | Cormorant italic catalogue/Roman numerals                            |
-| `.display`, `.hero-title`                                                                                                                    | Prata all-caps display presets                                       |
-| `.accent-italic`, `.quote`                                                                                                                   | Cormorant Garamond italic accents/quotes                             |
-| `.section-heading` + `__meta/__title/__intro`                                                                                                | Numbered catalogue section header                                    |
-| `.rule` (+ `--strong`, `--gilt`, `--short`)                                                                                                  | 1 px rules                                                           |
-| `.btn` base + `.btn--solid` (black fill, one primary per view), `.btn--outline`, `.btn--circle` (+ `--circle-sm/--circle-lg`), `.btn--small` | Actions; `:disabled` supported                                       |
-| `.link-arrow`                                                                                                                                | Default text CTA with arrow                                          |
-| `.tag` (+ `--accent`, `--solid`)                                                                                                             | Square catalogue meta chip                                           |
-| `.plate*` classes                                                                                                                            | Glass plate: frame, media, image, caption, credit, number, modifiers |
-| `.caption`, `.credit`                                                                                                                        | Standalone museum label / licence line                               |
-| `.panel`, `.frame`                                                                                                                           | Ivory block / double hairline frame                                  |
-| `.field` (+ `.field-hint`, `.field-error`)                                                                                                   | Underlined form row, Cormorant small-caps label                      |
-| `.sr-only`, `.skip-link`                                                                                                                     | Accessibility helpers                                                |
+| Class(es)                                                                                                                                    | Purpose                                                                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.container`, `.container--narrow`, `.section`, `.section--tight`, `.bleed`                                                                  | Layout                                                                                                                                                                                       |
+| `.on-ink`                                                                                                                                    | Black room: inverts semantic vars; links hover gilt                                                                                                                                          |
+| `.label` (+ `--accent`, `--gilt`, `--rule`)                                                                                                  | Small-caps catalogue label; `.label--rule` adds a short hairline                                                                                                                             |
+| `.numeral` (+ `--sm`, `--muted`)                                                                                                             | Cormorant italic catalogue/Roman numerals                                                                                                                                                    |
+| `.display`, `.hero-title`                                                                                                                    | Prata all-caps display presets                                                                                                                                                               |
+| `.accent-italic`, `.quote`                                                                                                                   | Cormorant Garamond italic accents/quotes                                                                                                                                                     |
+| `.section-heading` + `__meta/__title/__intro`                                                                                                | Numbered catalogue section header                                                                                                                                                            |
+| `.rule` (+ `--strong`, `--gilt`, `--short`)                                                                                                  | 1 px rules                                                                                                                                                                                   |
+| `.btn` base + `.btn--solid` (black fill, one primary per view), `.btn--outline`, `.btn--circle` (+ `--circle-sm/--circle-lg`), `.btn--small` | Actions; `:disabled` supported. The circular CTA is a true circle from 30 rem (480 px) up; on phones (≤30 rem) it becomes the rectangular gallery button with the full label inside — see §7 |
+| `.link-arrow`                                                                                                                                | Default text CTA with arrow                                                                                                                                                                  |
+| `.tag` (+ `--accent`, `--solid`)                                                                                                             | Square catalogue meta chip                                                                                                                                                                   |
+| `.plate*` classes                                                                                                                            | Glass plate: frame, media, image, caption, credit, number, modifiers                                                                                                                         |
+| `.caption`, `.credit`                                                                                                                        | Standalone museum label / licence line                                                                                                                                                       |
+| `.panel`, `.frame`                                                                                                                           | Ivory block / double hairline frame                                                                                                                                                          |
+| `.field` (+ `.field-hint`, `.field-error`)                                                                                                   | Underlined form row, Cormorant small-caps label                                                                                                                                              |
+| `.sr-only`, `.skip-link`                                                                                                                     | Accessibility helpers                                                                                                                                                                        |
 
 Compatibility aliases kept during the refactor: `.eyebrow` and `.mono-label` render as `.label`;
 `.btn--primary`/`.btn--ink` render as `.btn--solid`; `.btn--ghost` remains. Removed classes:
@@ -211,7 +211,10 @@ small-caps meta + `.link-arrow`; hairline frame, no shadow, hover only changes t
 
 `.on-ink` black room: Prata title with a gilt Cormorant italic accent, short body, one
 ivory-on-ink `.btn--solid` (it inverts automatically inside `.on-ink`) and a `.link-arrow`.
-Gallery red never carries text here.
+Gallery red never carries text here. A `.btn--circle` may replace the solid button for the single
+circular action: it is a hairline circle on tablet/desktop and an outlined rectangular button on
+phones (≤30 rem) so long RU/BE labels always wrap inside the control; in black rooms its
+border/text are ivory and hover turns gilt, never gallery red.
 
 ### Footer
 
@@ -253,6 +256,7 @@ anything that moves layout. Every animation needs a `prefers-reduced-motion: red
 - Use Prata for display, Cormorant italic for accents/quotes/captions, Golos for body/labels.
 - Render the brand through `RubensMark`/`Emblem`/`Icon`; keep logo colours ink/ivory/red only.
 - Keep one primary action per view (black filled button); everything else is text/circle.
+- Let the circle CTA become a rectangle on phones (≤30 rem) — the label must never leave the control.
 - Put artwork on ivory mats or in black rooms; keep captions and credits visible.
 
 **Don't**

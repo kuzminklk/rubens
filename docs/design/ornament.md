@@ -47,8 +47,12 @@ resurrect them under another name.
 `.btn--circle` is the signature CTA: a 1 px hairline circle with tiny uppercase label centred,
 `clamp(4.5rem, 7vw, 6.5rem)` diameter. Variants `--circle-sm` (inline link) and `--circle-lg`
 (hero). One circular CTA per view alongside a `.link-arrow`; hover changes border/text to gallery
-red (ivory/gilt in black rooms via `.on-ink`). The language switcher in the header is the same
-circle idea, smaller. Do not fill the circle.
+red (ivory/gilt in black rooms via `.on-ink`; the black-room hover is gilt only — gallery red on
+ink is 2.2:1). The language switcher in the header is the same circle idea, smaller. Do not fill
+the circle. **On phones (≤30 rem / 480 px) the primitive becomes the gallery's rectangular
+button**: `display:inline-flex`, full label wrapping inside, `min-height:3rem`, square corners,
+`--text-micro` label, 44 px+ tap target. The circle returns from 30 rem up; the home hero keeps
+its own filled mobile swap (higher-specificity module rule).
 
 ## 5. Labels and numerals
 

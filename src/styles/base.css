@@ -238,6 +238,14 @@ q {
 	box-shadow: var(--focus-ring-ink);
 }
 
+/* Gallery red on ink is 2.2:1: circular CTAs in black rooms hover to gilt. */
+.on-ink .btn--circle:hover,
+.on-ink .btn--circle-sm:hover,
+.on-ink .btn--circle-lg:hover {
+	border-color: var(--gilt);
+	color: var(--gilt);
+}
+
 @media print {
 	body {
 		background: #fff;

@@ -232,14 +232,16 @@
 	color: var(--fg);
 }
 
-/* CANTO circular outline CTA. Content is centred and tiny. */
+/* CANTO circular outline CTA. Content is centred and tiny.
+   Labels wrap inside the ring (hero does the same locally) so long RU/BE
+   strings stay inside the circle from 30 rem up; phones swap to a rectangle. */
 .btn--circle {
-	--btn-circle: clamp(4.5rem, 7vw, 6.5rem);
+	--btn-circle: clamp(5.5rem, 8vw, 7rem);
 	display: inline-grid;
 	place-items: center;
 	width: var(--btn-circle);
 	height: var(--btn-circle);
-	padding: 0;
+	padding: var(--space-2);
 	border: 1px solid var(--line-strong);
 	border-radius: 50%;
 	font-size: 0.5625rem;
@@ -247,7 +249,17 @@
 	letter-spacing: var(--tracking-label);
 	text-align: center;
 	text-transform: uppercase;
+	white-space: normal;
 	color: var(--fg);
+}
+
+/* Keep nested label spans inside the ring — page modules may set narrow
+   max-widths for a single-line circle, but the label must wrap, not overflow. */
+.btn--circle > span,
+.btn--circle-sm > span,
+.btn--circle-lg > span {
+	max-width: 100%;
+	white-space: normal;
 }
 
 .btn--circle:hover {
@@ -261,7 +273,7 @@
 }
 
 .btn--circle-lg {
-	--btn-circle: clamp(6rem, 10vw, 8.5rem);
+	--btn-circle: clamp(7rem, 10vw, 8.5rem);
 }
 
 .btn--small {
@@ -274,6 +286,42 @@
 .btn[aria-disabled='true'] {
 	pointer-events: none;
 	opacity: 0.5;
+}
+
+/* Phones (≤30 rem): the CANTO circle cannot hold the long RU/BE uppercase
+   labels, so the primitive becomes the gallery's rectangular button — full
+   label inside, normal wrapping, 44 px+ target. The circular identity returns
+   from 30 rem (480 px) up, and the hero keeps its own filled mobile swap (its
+   `.actions .circle` module rule outranks this base class). */
+@media (max-width: 30rem) {
+	.btn--circle,
+	.btn--circle-sm,
+	.btn--circle-lg {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		min-height: 3rem;
+		padding: 0.9rem 1.4rem;
+		border-radius: 0;
+		gap: var(--space-2);
+		font-size: var(--text-micro);
+		line-height: 1.35;
+		letter-spacing: var(--tracking-label);
+		text-align: center;
+		white-space: normal;
+	}
+
+	/* Release label constraints so e.g. Local.module.css `.ctaLabel{max-width:8ch}`
+	   cannot squeeze the text: the button wraps, not the fixed-width span. */
+	.btn--circle > span,
+	.btn--circle-sm > span,
+	.btn--circle-lg > span {
+		max-width: none;
+		white-space: normal;
+	}
 }
 
 /* Text link with an arrow — the default inline CTA. */
