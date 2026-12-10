@@ -151,9 +151,12 @@ Agent: <harness name>
 Model: <model id>
 ```
 
-For this project the harness is `DeepSeek Harness` and the model id is `deepseek-flash` (the model
-reported by the Agent Team runtime). Use the actual values for future sessions
-(e.g. `Agent: Claude Code` / `Model: claude-sonnet-4-5`). Do not duplicate trailers when amending.
+For this project the trailers are `Agent: DeepSeek Harness` and
+`Model: DeepSeek V4.1 Flash (Max)`; keep effort/tier qualifiers in parentheses
+(never `Flash Max`). `Orchestrator` is reserved for Antigravity plan/execute runs
+and is never added to DeepSeek Harness trailers. Use the actual values for future
+sessions (e.g. `Agent: Claude Code` / `Model: claude-sonnet-4-5`). Do not duplicate
+trailers when amending.
 Trailers are the final block of the message; never put a signature after them.
 
 **Deployment (Vercel).** Follow [docs/ops/vercel-deployment.md](docs/ops/vercel-deployment.md):
