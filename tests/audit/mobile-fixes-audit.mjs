@@ -42,15 +42,11 @@ const PRIMARY_LABELS = {
 	en: 'Find my journey',
 };
 const failures = [];
-const warnings = [];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function expect(condition, route, check, detail) {
 	if (!condition) failures.push({route, check, detail});
 	return condition;
-}
-function warn(route, check, detail) {
-	warnings.push({route, check, detail});
 }
 
 async function startChrome() {
@@ -201,7 +197,7 @@ async function screenshot(cdp, name, clip) {
 }
 
 const HEADER_PROBE = `(() => {
-  const header = document.querySelector('header#top');
+  const header = document.querySelector('header');
   const phone = header?.querySelector('a[href^="tel:"]');
   const toggle = header?.querySelector('button[aria-expanded]');
   const phoneSvg = phone?.querySelector('svg');
@@ -716,7 +712,7 @@ async function main() {
 			// profile cleanup is best-effort
 		}
 	}
-	const report = {generatedAt: new Date().toISOString(), base: BASE, failures, warnings};
+	const report = {generatedAt: new Date().toISOString(), base: BASE, failures};
 	mkdirSync(dirname(REPORT_PATH), {recursive: true});
 	writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 	if (failures.length > 0) {

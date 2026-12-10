@@ -4,12 +4,13 @@
 (strong main logo + print-ready SVG icon set) is fully implemented, integrated and verified on
 production; the previous minor target-size observation is closed in this deployment.
 
-**Date:** 2026-12-08 (initial verification 01:08–01:20; mobile follow-up 01:25–02:10 Europe/Minsk)
-**Release under test:** Vercel production, commit **`eb165cc`** — the logo release `074343f`
+**Date:** 2026-12-08 (initial verification 01:08–01:20; mobile follow-up 01:25–02:10), extended
+2026-12-10 (second client review: circular CTAs + footer back-to-top)
+**Release under test:** Vercel production, commit **`c86e6d0`** — the logo release `074343f`
 (brand asset pack → Portal components/assets → shell+UI integration → home formats → docs, plus the
-two polish fixes and the footer language-target fix) followed by the client-review mobile fixes
-`df51184`, `32403f1`, `eb165cc` (see §10), deployment **READY**, production alias
-**https://rubens-eight.vercel.app**
+two polish fixes and the footer language-target fix), the first client-review mobile fixes
+`df51184`, `32403f1`, `eb165cc` (§10), and the second client-review fixes `039398e`, `c86e6d0`
+(§11), deployment **READY**, production alias **https://rubens-eight.vercel.app**
 **Design contract:** [docs/design/logo.md](../design/logo.md), [docs/design/icons.md](../design/icons.md),
 ADR [0009](../decisions/0009-portal-logo-system.md).
 **Predecessor:** [2026-12-07-classical-redesign.md](2026-12-07-classical-redesign.md) (v2 classical
@@ -194,3 +195,40 @@ mobile 360/390 and desktop 768/1024/1440:
 The mobile evidence (and the home/404 desktop frames) was recaptured from `eb165cc`, so no mobile
 frame shows the pre-fix header, menu, language list or CTAs. Result: **PASS — client-reported
 mobile regressions closed.**
+
+## 11. Client mobile follow-up — circular CTAs and footer back-to-top (2026-12-10, commits `039398e`, `c86e6d0`)
+
+A second phone review of the live site reported two issues: the black-room circular CTAs
+(CtaBand «Связаться с нами», home Local «Смотреть экскурсии») rendered their labels outside the
+ring, and the footer «Наверх» control did nothing.
+
+**Root causes and fixes**
+
+| Finding                               | Cause                                                                                                                                                                                                                                     | Fix                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CTA labels outside the ring on phones | Only the hero had a local mobile swap. The shared `.btn--circle` primitive kept the base `.btn` `white-space: nowrap` and a ring smaller than the long RU/BE labels, so CtaBand and Local overflowed at 360/390 (and somewhat at 481–768) | Shared primitive: phones (≤30 rem) use the gallery rectangular button (48 px, full label, 44 px+ target, `.on-ink` gilt hover); from 30 rem up the circle is preserved but wraps its label inside the ring with internal padding and slightly larger clamps (112–136 px); nested label spans are released from narrow max-widths. The hero's local filled mobile swap is unchanged (`c86e6d0`) |
+| Footer «Go to top» did nothing        | `href="#top"` pointed at the **sticky header**: a sticky element is always in view, so the browser set the hash but never scrolled                                                                                                        | Moved `id="top"` to `<body>` (a real in-flow document top on every route), removed the stale header id; skip link `#main` and the contact `#enquiry` target untouched (`c86e6d0`)                                                                                                                                                                                                              |
+
+**Verification on production `c86e6d0` (CDP, true viewports)**
+
+- **CTA containment:** 3 locales × 360/390/768/1440 × CtaBand/Local/Hero = **36 measurements, 0
+  failures**: phone controls `border-radius 0`, 48 px tall (≥44), full label inside,
+  `document.scrollWidth === clientWidth`; from 481 px the circles return at radius 50 % with the
+  wrapped label and arrow inside the ring. Black-room hover is gilt `#a9854f` on both ring and
+  text, and keyboard focus paints the gilt ring on ink.
+- **Back-to-top:** real mouse click on faq, destinations and privacy at 390 and 1440 (6/6 runs) →
+  **scrollY 0 and `#top` in the URL**; exactly one `[id="top"]` (tag `BODY`), the header no longer
+  carries it, skip link `#main` and `/contact#enquiry` still resolve, no console errors or layout
+  shift.
+- **Gates:** `pnpm check` green (typecheck, lint 0 problems, i18n 532, vitest 183/183); production
+  build and routes unchanged otherwise.
+- **Evidence:** 78 affected frames were recaptured in place from the deployed commit — home, tours,
+  the destinations hub + six destination pages, excursions, about, faq and privacy, each in ru/be/en
+  at desktop 1440×2400 and true mobile 390×2600 (the hero pairs are derived from the ru home); 52
+  files changed content on disk, the rest were byte-identical because the CTA sits below the
+  captured fold there. The remaining frames are unchanged (contact and 404 carry no circular CTA,
+  and the header/footer visuals are identical). The responsive QA tool `tests/audit/mobile-fixes-audit.mjs` was updated to
+  stop assuming `header#top` (now `header`) after the anchor moved, and its unused-helper lint
+  warning was removed.
+
+Result: **PASS — both 2026-12-10 client findings are closed on production `c86e6d0`.**
